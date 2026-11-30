@@ -1,4 +1,4 @@
-﻿import * as React from "react";
+import * as React from "react";
 import { MessageSquareWarning, Inbox, Clock, CheckCircle2 } from "@/components/ui/icons";
 import { AdminStatCard } from "@/components/admin/ui/admin-stat-card";
 import type { ComplaintStats } from "./complaint-list-types";
