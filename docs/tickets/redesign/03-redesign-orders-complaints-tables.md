@@ -4,7 +4,22 @@
 
 **Blocked by:** 01, 02
 
-**Status:** ready-for-agent
+**Status:** done (implemented 2026-11-30)
+
+## Implementation Notes
+
+- `/admin/orders`:
+  - `app/(admin)/admin/orders/page.tsx` menggunakan `AdminPageHeader` dan error state baru `rounded-2xl border border-danger/20 bg-danger-bg/60 text-danger`.
+  - `OrderStatsGrid` diganti dengan 4 `AdminStatCard`: Total Pesanan (`blue`), Menunggu Dibayar (`yellow`), Perlu Diproses (`purple`), Selesai (`green`).
+  - `OrderFilters` dibungkus `AdminCard` compact, `AdminInput`, dan pill tab status `rounded-full` Outfit.
+  - `OrderTable` menggunakan `AdminTableShell` dengan kolom `No.` otomatis, badge status `AdminStatusDotBadge`, tombol Detail standalone + `AdminActionMenu` ("Edit Status" -> `OrderStatusDialog`), dan slot pagination terintegrasi di footer.
+  - `OrderStatusDialog` dibersihkan dari shadow lama.
+- `/admin/complaints`:
+  - `app/(admin)/admin/complaints/page.tsx` menggunakan `AdminPageHeader` dan error state baru.
+  - `ComplaintStatsGrid` diganti dengan 4 `AdminStatCard`: Total Klaim (`blue`), Terbuka (`peach`), Sedang Ditinjau (`yellow`), Terselesaikan (`green`).
+  - `ComplaintFilters` dibungkus `AdminCard` compact dengan `AdminInput` dan `AdminSelect`.
+  - `ComplaintTable` menggunakan `AdminTableShell` dengan kolom `No.` otomatis, `AdminStatusDotBadge`, tombol Detail standalone + `AdminActionMenu` ("Lihat Detail", "Update Status"), dan slot pagination di footer.
+- Verifikasi: `npx tsc --noEmit` clean (0 error); grep untuk `font-heading|neo-shadow|border-[#3D2900]` pada seluruh file orders & complaints = 0 match.
 
 ## `/admin/orders`
 
@@ -62,10 +77,10 @@
 
 ## Acceptance Criteria
 
-- [ ] `/admin/orders` menampilkan stats grid dengan 4 `AdminStatCard`
-- [ ] Tabel orders menggunakan `AdminTableShell`, ada kolom No., badge dot-pill, `AdminActionMenu` di kolom aksi
-- [ ] `/admin/complaints` menampilkan stats grid dengan 4 `AdminStatCard`
-- [ ] Tabel complaints menggunakan `AdminTableShell`, ada kolom No., badge dot-pill, `AdminActionMenu` di kolom aksi
-- [ ] Tidak ada `font-heading`, `neo-shadow`, atau `border-2 border-[#3D2900]` yang tertinggal di kedua halaman dan komponen terkaitnya
-- [ ] Semua fungsi (filter, search, pagination, update status) tetap berjalan seperti sebelumnya
-- [ ] TypeScript tidak ada error baru
+- [x] `/admin/orders` menampilkan stats grid dengan 4 `AdminStatCard`
+- [x] Tabel orders menggunakan `AdminTableShell`, ada kolom No., badge dot-pill, `AdminActionMenu` di kolom aksi
+- [x] `/admin/complaints` menampilkan stats grid dengan 4 `AdminStatCard`
+- [x] Tabel complaints menggunakan `AdminTableShell`, ada kolom No., badge dot-pill, `AdminActionMenu` di kolom aksi
+- [x] Tidak ada `font-heading`, `neo-shadow`, atau `border-2 border-[#3D2900]` yang tertinggal di kedua halaman dan komponen terkaitnya
+- [x] Semua fungsi (filter, search, pagination, update status) tetap berjalan seperti sebelumnya
+- [x] TypeScript tidak ada error baru

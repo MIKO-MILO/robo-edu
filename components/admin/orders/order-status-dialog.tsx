@@ -198,10 +198,10 @@ export function OrderStatusDialog({
                     disabled={isLoading}
                     onClick={() => setSelectedStatus(status)}
                     className={cn(
-                      "flex flex-col items-center justify-center gap-2 p-3 rounded-xl border-2 transition-all text-sm font-body cursor-pointer",
+                      "flex flex-col items-center justify-center gap-2 p-3 rounded-xl border transition-all text-sm font-body cursor-pointer",
                       selectedStatus === status
-                        ? "border-primary bg-primary/5 shadow-xs"
-                        : "border-border bg-card hover:border-primary/50 hover:bg-muted/50",
+                        ? "border-primary bg-primary/5 ring-1 ring-primary/30"
+                        : "border-border/40 bg-card hover:border-primary/50 hover:bg-muted/50",
                       isLoading && "opacity-50 cursor-not-allowed",
                     )}
                   >
@@ -297,7 +297,6 @@ export function OrderStatusDialog({
 
         <DialogFooter>
           <Button
-
             type="button"
             variant="outline"
             size="sm"
@@ -307,7 +306,6 @@ export function OrderStatusDialog({
             Batal
           </Button>
           <Button
-
             type="button"
             size="sm"
             onClick={handleSubmit}

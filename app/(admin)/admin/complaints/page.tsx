@@ -3,7 +3,8 @@
 import React, { useEffect, useState, useCallback, Suspense, useTransition } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import { MessageSquareWarning, AlertCircle } from "@/components/ui/icons";
+import { AlertCircle } from "@/components/ui/icons";
+import { AdminPageHeader } from "@/components/admin/ui/admin-page-header";
 import {
   ComplaintStatsGrid,
   ComplaintFilters,
@@ -150,17 +151,10 @@ function AdminComplaintsContent() {
   return (
     <div className="space-y-6 pt-1 pb-20 md:pb-24 max-h-[calc(100vh-6rem)] md:max-h-[calc(100vh-7rem)] lg:max-h-[calc(100vh-8rem)] overflow-y-auto [ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-body text-2xl font-extrabold text-foreground tracking-tight flex items-center gap-2.5">
-            <MessageSquareWarning className="size-6 text-primary" />
-            Manajemen Klaim &amp; Garansi
-          </h1>
-          <p className="font-body text-xs md:text-sm text-muted-foreground mt-0.5">
-            Tinjau pengajuan klaim, ubah status, dan catat hasil tindak lanjut manual.
-          </p>
-        </div>
-      </div>
+      <AdminPageHeader
+        title="Manajemen Klaim & Garansi"
+        subtitle="Tinjau pengajuan klaim, ubah status, dan catat hasil tindak lanjut manual."
+      />
 
       {/* KPI Stats */}
       <ComplaintStatsGrid stats={stats} />
@@ -175,31 +169,23 @@ function AdminComplaintsContent() {
 
       {/* Error state */}
       {error && (
-        <div className="flex items-center gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+        <div className="flex items-center gap-3 rounded-2xl border border-danger/20 bg-danger-bg/60 px-5 py-4 text-sm text-danger font-medium font-body">
           <AlertCircle className="size-4 shrink-0" />
           <span>{error}</span>
           <button
             onClick={fetchComplaints}
-            className="ml-auto underline underline-offset-2 hover:no-underline"
+            className="ml-auto underline underline-offset-2 hover:no-underline font-semibold"
           >
             Coba lagi
           </button>
         </div>
       )}
 
-      {/* Loading skeleton */}
-      {loading && (
-        <div className="space-y-3">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Skeleton key={i} className="h-14 w-full rounded-xl" />
-          ))}
-        </div>
-      )}
-
       {/* Main Table */}
-      {!loading && !error && (
+      {!error && (
         <ComplaintTable
           data={rows}
+          isLoading={loading}
           totalCount={totalCount}
           totalPages={totalPages}
           currentPage={currentPage}
