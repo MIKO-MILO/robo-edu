@@ -11,7 +11,7 @@ export interface CustomerKpiCardProps {
 
 /**
  * Atom — satu KPI card di halaman daftar pelanggan admin.
- * Menampilkan ikon + label + nilai dengan border neo-brutalist.
+ * Menampilkan ikon + label + nilai.
  */
 export function CustomerKpiCard({
   icon,

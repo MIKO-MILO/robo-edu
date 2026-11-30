@@ -4,7 +4,26 @@
 
 **Blocked by:** 01, 02
 
-**Status:** ready-for-agent
+**Status:** done (implemented 2026-11-30)
+
+## Implementation Notes
+
+- `app/(admin)/admin/customers/page.tsx`:
+  - Header diganti menggunakan `AdminPageHeader` dengan tombol Ekspor CSV di slot `action`.
+  - Error state diperbarui dengan container `rounded-2xl border border-danger/20 bg-danger-bg/60 text-danger`.
+  - Pagination eksternal diintegrasikan langsung ke footer slot `AdminTableShell` di `CustomerTable`.
+- `components/admin/customers/customer-stats.tsx`:
+  - Ganti `CustomerKpiCard` dengan 4 `AdminStatCard`: Total Pelanggan (`blue`), Member Plus Aktif (`purple`), Pengajuan Pending (`yellow`), Pelanggan Nonaktif (`peach`).
+  - Card tetap clickable via `onClick` handler untuk memfilter tipe membership.
+- `components/admin/customers/customer-kpi-card.tsx`:
+  - Komentar "border neo-brutalist" dihapus dari JSDoc.
+- `components/admin/customers/customer-filters.tsx`:
+  - Toolbar dibungkus `AdminCard` compact, `AdminInput`, dan `AdminSelect` untuk filter status.
+  - Tab membership diubah menjadi pill button group `rounded-full` font Outfit tanpa `shadow-xs`/border tebal.
+- `components/admin/customers/customer-table.tsx`:
+  - Desktop: Dibungkus `AdminTableShell` dengan kolom `No.` otomatis (total 9 kolom), badge status `AdminStatusDotBadge`, tombol Detail standalone + `AdminActionMenu` ("Lihat Profil", "Nonaktifkan Akun" / "Aktifkan Akun" via PATCH `/api/admin/users/[id]/status`), dan slot pagination terintegrasi di footer.
+  - Mobile: Card layout diperbarui dengan `rounded-3xl` soft shadow, typography Outfit, dan `AdminStatusDotBadge`.
+- Verifikasi: `npx tsc --noEmit` clean (0 error); grep untuk `font-heading|neo-shadow|border-[#3D2900]` pada seluruh file customers = 0 match.
 
 ## Halaman (`app/(admin)/admin/customers/page.tsx`)
 
@@ -52,10 +71,10 @@
 
 ## Acceptance Criteria
 
-- [ ] `/admin/customers` menampilkan `AdminStatCard` × 4 yang masih clickable untuk filter
-- [ ] Tabel desktop menggunakan `AdminTableShell`, kolom No. ditambahkan, semua badge dot-pill
-- [ ] Mobile card layout: `rounded-3xl` soft shadow, tanpa `border-2 border-border`, badge dot-pill
-- [ ] Export CSV tetap berfungsi (download file, nama file tanggal, BOM UTF-8)
-- [ ] `AdminActionMenu` di kolom aksi dengan item Lihat Profil dan Nonaktifkan Akun
-- [ ] Tidak ada `font-heading`, `neo-shadow`, atau `border-2` di komponen customers dan halaman
-- [ ] TypeScript tidak ada error baru
+- [x] `/admin/customers` menampilkan `AdminStatCard` × 4 yang masih clickable untuk filter
+- [x] Tabel desktop menggunakan `AdminTableShell`, kolom No. ditambahkan, semua badge dot-pill
+- [x] Mobile card layout: `rounded-3xl` soft shadow, tanpa `border-2 border-border`, badge dot-pill
+- [x] Export CSV tetap berfungsi (download file, nama file tanggal, BOM UTF-8)
+- [x] `AdminActionMenu` di kolom aksi dengan item Lihat Profil dan Nonaktifkan Akun
+- [x] Tidak ada `font-heading`, `neo-shadow`, atau `border-2` di komponen customers dan halaman
+- [x] TypeScript tidak ada error baru

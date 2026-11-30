@@ -1,6 +1,6 @@
 import * as React from "react";
-import { Users, UserCheck, Award, Clock } from "@/components/ui/icons";
-import { CustomerKpiCard } from "./customer-kpi-card";
+import { Users, Award, Clock, UserX } from "@/components/ui/icons";
+import { AdminStatCard } from "@/components/admin/ui/admin-stat-card";
 import type { CustomerStats } from "./customer-list-types";
 
 export interface CustomerStatsProps {
@@ -10,37 +10,42 @@ export interface CustomerStatsProps {
 
 /**
  * Molecule — grid 4 KPI cards ringkasan data pelanggan.
- * Menerima `stats` yang sudah dihitung di parent / hook.
+ * Menggunakan AdminStatCard dengan palet pastel Warm Minimal.
  */
 export function CustomerStatsGrid({ stats, onFilterMembership }: CustomerStatsProps) {
+  const inactiveCustomers = Math.max(0, stats.total_customers - stats.active_customers);
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-      <CustomerKpiCard
-        icon={<Users className="size-5" />}
+      <AdminStatCard
+        variant="blue"
         label="Total Pelanggan"
         value={stats.total_customers}
-        iconColorClass="bg-primary/10 text-primary"
+        icon={<Users className="size-5" />}
         onClick={onFilterMembership ? () => onFilterMembership("ALL") : undefined}
+        className={onFilterMembership ? "cursor-pointer" : undefined}
       />
-      <CustomerKpiCard
-        icon={<UserCheck className="size-5" />}
-        label="Pelanggan Aktif"
-        value={stats.active_customers}
-        iconColorClass="bg-success/10 text-success"
-      />
-      <CustomerKpiCard
-        icon={<Award className="size-5" />}
-        label="Member Aktif"
+      <AdminStatCard
+        variant="purple"
+        label="Member Plus Aktif"
         value={stats.approved_resellers}
-        iconColorClass="bg-purple-500/10 text-purple-600"
-        onClick={onFilterMembership ? () => onFilterMembership("APPROVED") : undefined}
+        icon={<Award className="size-5" />}
+        onClick={onFilterMembership ? () => onFilterMembership("MEMBER") : undefined}
+        className={onFilterMembership ? "cursor-pointer" : undefined}
       />
-      <CustomerKpiCard
-        icon={<Clock className="size-5" />}
-        label="Pengajuan Membership"
+      <AdminStatCard
+        variant="yellow"
+        label="Pengajuan Pending"
         value={stats.pending_resellers}
-        iconColorClass="bg-warning/10 text-warning"
+        icon={<Clock className="size-5" />}
         onClick={onFilterMembership ? () => onFilterMembership("PENDING") : undefined}
+        className={onFilterMembership ? "cursor-pointer" : undefined}
+      />
+      <AdminStatCard
+        variant="peach"
+        label="Pelanggan Nonaktif"
+        value={inactiveCustomers}
+        icon={<UserX className="size-5" />}
       />
     </div>
   );
