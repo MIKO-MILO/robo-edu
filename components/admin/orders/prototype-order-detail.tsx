@@ -24,7 +24,7 @@ import {
   Mail, Tag, ArrowLeft, RefreshCw, CheckCircle2, Clock,
   AlertTriangle, ChevronDown, Loader2, Upload, X, Calendar,
   Plus, ExternalLink,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 // ─────────────────────────────────────────────────────────────────────────────

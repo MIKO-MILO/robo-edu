@@ -9,7 +9,7 @@
 
 import React, { useEffect, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ChevronLeft, ChevronRight, FlaskConical } from "lucide-react";
+import { ChevronLeft, ChevronRight, FlaskConical } from "@/components/ui/icons";
 
 export interface VariantMeta {
   key: string;

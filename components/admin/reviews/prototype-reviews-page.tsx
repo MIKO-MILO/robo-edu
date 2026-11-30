@@ -24,7 +24,7 @@ import {
   CheckCircle2, Filter, Inbox, AlertTriangle,
   Loader2, ChevronLeft, ChevronRight,
   MoreHorizontal, Pencil, Bookmark, BookmarkCheck,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
