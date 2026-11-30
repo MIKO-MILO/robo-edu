@@ -37,6 +37,7 @@ import {
   Camera01Icon as Huge_Camera01Icon,
   Cancel01Icon as Huge_Cancel01Icon,
   CancelCircleIcon as Huge_CancelCircleIcon,
+  CheckIcon as Huge_CheckIcon,
   CheckmarkBadge01Icon as Huge_CheckmarkBadge01Icon,
   CheckmarkCircle01Icon as Huge_CheckmarkCircle01Icon,
   CheckmarkCircle02Icon as Huge_CheckmarkCircle02Icon,
@@ -227,8 +228,8 @@ export const ChevronUpIcon = createIcon(Huge_ArrowUp01Icon, "ChevronUpIcon");
 export const ChevronDown = createIcon(Huge_ArrowDown01Icon, "ChevronDown");
 export const ChevronDownIcon = createIcon(Huge_ArrowDown01Icon, "ChevronDownIcon");
 export const ChevronsUpDown = createIcon(Huge_Sorting01Icon, "ChevronsUpDown");
-export const Check = createIcon(Huge_CheckmarkBadge01Icon, "Check");
-export const CheckIcon = createIcon(Huge_CheckmarkBadge01Icon, "CheckIcon");
+export const Check = createIcon(Huge_CheckIcon, "Check");
+export const CheckIcon = createIcon(Huge_CheckIcon, "CheckIcon");
 export const CheckCircle = createIcon(Huge_CheckmarkCircle01Icon, "CheckCircle");
 export const CheckCircleIcon = createIcon(Huge_CheckmarkCircle01Icon, "CheckCircleIcon");
 export const CheckCircle2 = createIcon(Huge_CheckmarkCircle02Icon, "CheckCircle2");
