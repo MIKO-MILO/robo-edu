@@ -236,7 +236,7 @@ export function OrderTable({
                     {
                       label: "Edit Status",
                       icon: <Pencil className="size-3.5" />,
-                      onSelect: () =>
+                      onClick: () =>
                         setDialogOrder({
                           id: order.id,
                           order_number: order.order_number,

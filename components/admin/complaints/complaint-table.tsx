@@ -185,13 +185,13 @@ export function ComplaintTable({
                   {
                     label: "Lihat Detail",
                     icon: <Eye className="size-3.5" />,
-                    onSelect: () =>
+                    onClick: () =>
                       router.push(`/admin/complaints/${complaint.id}`),
                   },
                   {
                     label: "Update Status",
                     icon: <Pencil className="size-3.5" />,
-                    onSelect: () =>
+                    onClick: () =>
                       router.push(`/admin/complaints/${complaint.id}`),
                   },
                 ]}

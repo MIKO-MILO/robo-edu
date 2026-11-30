@@ -162,7 +162,7 @@ export function ReviewTable({
 
   // ── Featured reviews state ────────────────────────────────────────────
   const { data: featuredEntries } = useLandingFeaturedReviews();
-  const addFeatured    = useAddFeaturedReview();
+  const addFeatured = useAddFeaturedReview();
   const removeFeatured = useRemoveFeaturedReview();
 
   // Map review_id → entry id for quick lookup
@@ -305,7 +305,7 @@ export function ReviewTable({
                 {
                   label: "Edit Ulasan",
                   icon: <Pencil className="size-3.5" />,
-                  onSelect: () => router.push(`/admin/reviews/${row.id}`),
+                  onClick: () => router.push(`/admin/reviews/${row.id}`),
                 },
                 {
                   label: row.status === "PUBLISHED" ? "Sembunyikan" : "Tampilkan",
@@ -315,7 +315,7 @@ export function ReviewTable({
                     ) : (
                       <Eye className="size-3.5" />
                     ),
-                  onSelect: () => void onToggleStatus?.(row),
+                  onClick: () => void onToggleStatus?.(row),
                 },
                 {
                   label: isFeatured ? "Hapus dari Landing" : "Tampilkan di Landing",
@@ -324,13 +324,13 @@ export function ReviewTable({
                   ) : (
                     <Bookmark className="size-3.5" />
                   ),
-                  onSelect: () => handleToggleFeatured(row),
+                  onClick: () => handleToggleFeatured(row),
                   disabled: row.status !== "PUBLISHED" || isPending,
                 },
                 {
                   label: "Hapus Ulasan",
                   icon: <Trash2 className="size-3.5" />,
-                  onSelect: () => onDeleteReview(row),
+                  onClick: () => onDeleteReview(row),
                   variant: "destructive",
                 },
               ]}

@@ -279,7 +279,7 @@ export function CustomerTable({
                       {
                         label: "Lihat Profil",
                         icon: <User className="size-3.5" />,
-                        onSelect: () =>
+                        onClick: () =>
                           router.push(`/admin/customers/${customer.id}`),
                       },
                       {
@@ -292,7 +292,7 @@ export function CustomerTable({
                           <UserCheck className="size-3.5" />
                         ),
                         variant: customer.is_active ? "destructive" : "default",
-                        onSelect: () => handleToggleStatus(customer),
+                        onClick: () => handleToggleStatus(customer),
                       },
                     ]}
                   />
@@ -465,7 +465,7 @@ export function CustomerTable({
                       {
                         label: "Lihat Profil",
                         icon: <User className="size-3.5" />,
-                        onSelect: () =>
+                        onClick: () =>
                           router.push(`/admin/customers/${customer.id}`),
                       },
                       {
@@ -478,7 +478,7 @@ export function CustomerTable({
                           <UserCheck className="size-3.5" />
                         ),
                         variant: customer.is_active ? "destructive" : "default",
-                        onSelect: () => handleToggleStatus(customer),
+                        onClick: () => handleToggleStatus(customer),
                       },
                     ]}
                   />

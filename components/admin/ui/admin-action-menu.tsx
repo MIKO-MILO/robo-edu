@@ -14,7 +14,10 @@ import { cn } from "@/lib/utils";
 export interface ActionMenuItem {
   label: string;
   icon?: React.ReactNode;
-  onSelect: () => void;
+  /** Called when the item is clicked. Alias: onSelect (kept for backward compat). */
+  onClick?: () => void;
+  /** @deprecated Use onClick instead — Base UI MenuItem uses onClick, not onSelect. */
+  onSelect?: () => void;
   variant?: "default" | "destructive";
   disabled?: boolean;
 }
@@ -69,7 +72,7 @@ export function AdminActionMenu({
         {defaultItems.map((item) => (
           <DropdownMenuItem
             key={item.label}
-            onSelect={item.onSelect}
+            onClick={item.onClick ?? item.onSelect}
             disabled={item.disabled}
           >
             {item.icon && (
@@ -85,7 +88,7 @@ export function AdminActionMenu({
           <DropdownMenuItem
             key={item.label}
             variant="destructive"
-            onSelect={item.onSelect}
+            onClick={item.onClick ?? item.onSelect}
             disabled={item.disabled}
           >
             {item.icon && (
