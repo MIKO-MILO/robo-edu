@@ -47,11 +47,11 @@ export default function EditVoucherPage({ params }: EditVoucherPageProps) {
           <div className="flex-1 text-xs md:text-sm font-medium">
             Gagal memuat data voucher: {error instanceof Error ? error.message : "Terjadi kesalahan server"}
           </div>
-          <Button neo={false} type="button" variant="outline" size="xs" onClick={() => refetch()}>
+          <Button type="button" variant="outline" size="xs" onClick={() => refetch()}>
             Coba Lagi
           </Button>
         </div>
-        <Button neo={false} variant="outline" onClick={() => router.back()}>
+        <Button variant="outline" onClick={() => router.back()}>
           <ArrowLeftIcon className="size-4 mr-2" />
           Kembali
         </Button>

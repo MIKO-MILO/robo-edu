@@ -30,7 +30,7 @@ export default function CreateProductTypePage() {
       {/* Header */}
       <div className="flex items-center gap-3 border-b border-border/60 pb-4">
         <Button
-          neo={false}
+
           type="button"
           variant="outline"
           size="icon-sm"

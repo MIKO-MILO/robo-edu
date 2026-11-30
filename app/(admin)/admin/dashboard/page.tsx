@@ -95,7 +95,7 @@ function AdminDashboardContent() {
         {/* Action Controls */}
         <div className="flex items-center gap-2">
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="default"
@@ -129,7 +129,7 @@ function AdminDashboardContent() {
             </p>
           </div>
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="default"

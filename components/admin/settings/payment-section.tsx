@@ -352,7 +352,7 @@ export function PaymentSection() {
 
         {/* Footer Action */}
         <div className="p-6 flex justify-end bg-muted/20">
-          <Button neo={false} variant="primary" onClick={handleSave} disabled={isSaving} className="font-bold px-6">
+          <Button variant="primary" onClick={handleSave} disabled={isSaving} className="font-bold px-6">
             {isSaving ? "Menyimpan..." : "Simpan Perubahan"}
           </Button>
         </div>

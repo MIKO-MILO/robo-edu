@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import { Send, CheckCircle2, AlertCircle } from "@/components/ui/icons";
@@ -149,7 +149,7 @@ export function ContactForm() {
         <Button
           variant="outline"
           size="sm"
-          neo={false}
+
           onClick={handleResetForm}
           className="rounded-xl font-bold text-xs bg-muted hover:bg-muted/80"
         >
@@ -255,7 +255,7 @@ export function ContactForm() {
             type="submit"
             disabled={isSubmitting}
             variant="primary"
-            neo={false}
+
             className="font-heading font-bold text-sm px-7 py-3 rounded-xl inline-flex items-center gap-2"
           >
             {isSubmitting ? (

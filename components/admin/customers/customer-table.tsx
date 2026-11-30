@@ -137,7 +137,7 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
                       <StatusBadge
                         status={customer.membership_status}
                         size="sm"
-                        neo={false}
+
                         customLabel={
                           customer.membership_status === "MEMBER"
                             ? "Member Plus"
@@ -202,7 +202,7 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
                       onClick={(e) => e.stopPropagation()}
                     >
                       <Button
-                        neo={false}
+
                         type="button"
                         variant="outline"
                         size="xs"
@@ -291,7 +291,7 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
                   <StatusBadge
                     status={customer.membership_status}
                     size="sm"
-                    neo={false}
+
                     customLabel={
                       customer.membership_status === "MEMBER"
                         ? "Member Plus"
@@ -354,7 +354,7 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
                   Terdaftar: {formatDate(customer.created_at)}
                 </div>
                 <Button
-                  neo={false}
+
                   type="button"
                   variant="outline"
                   size="xs"

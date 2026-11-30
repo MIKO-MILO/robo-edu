@@ -121,7 +121,7 @@ function MembershipCard({ tier }: { tier: MembershipTier }) {
 
         <Button
           asChild
-          neo={false}
+
           className={cn(
             "w-full font-bold text-xs sm:text-sm py-3 px-6 rounded-2xl",
             tier.isSpecial

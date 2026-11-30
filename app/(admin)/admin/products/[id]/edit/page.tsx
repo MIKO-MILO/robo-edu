@@ -116,10 +116,10 @@ export default function EditProductPage({
           {error instanceof Error ? error.message : "Gagal memuat data produk."}
         </p>
         <div className="flex items-center justify-center gap-3">
-          <Button neo={false} type="button" variant="outline" size="sm" onClick={() => router.push("/admin/products")}>
+          <Button type="button" variant="outline" size="sm" onClick={() => router.push("/admin/products")}>
             Kembali
           </Button>
-          <Button neo={false} type="button" variant="primary" size="sm" onClick={() => refetch()}>
+          <Button type="button" variant="primary" size="sm" onClick={() => refetch()}>
             Coba Lagi
           </Button>
         </div>
@@ -250,7 +250,7 @@ export default function EditProductPage({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
         <div className="flex items-center gap-3">
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="icon-sm"
@@ -271,7 +271,7 @@ export default function EditProductPage({
         </div>
 
         <Button
-          neo={false}
+
           type="button"
           variant="accent-green"
           size="default"

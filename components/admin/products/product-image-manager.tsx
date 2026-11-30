@@ -104,7 +104,7 @@ export function ProductImageManager({
               onChange={handleFileChange}
             />
             <Button
-              neo={false}
+
               type="button"
               variant="accent-yellow"
               size="sm"
@@ -190,7 +190,7 @@ export function ProductImageManager({
                   {/* Move Buttons */}
                   <div className="flex items-center gap-1">
                     <Button
-                      neo={false}
+
                       type="button"
                       variant="ghost"
                       size="icon-xs"
@@ -201,7 +201,7 @@ export function ProductImageManager({
                       <ArrowUpIcon className="size-3" />
                     </Button>
                     <Button
-                      neo={false}
+
                       type="button"
                       variant="ghost"
                       size="icon-xs"
@@ -216,7 +216,7 @@ export function ProductImageManager({
                   {/* Delete Button */}
                   {onDeleteImage && (
                     <Button
-                      neo={false}
+
                       type="button"
                       variant="danger"
                       size="icon-xs"
@@ -232,7 +232,7 @@ export function ProductImageManager({
                 {/* Set Primary Button */}
                 {!img.is_primary && onReorderImage && (
                   <Button
-                    neo={false}
+
                     type="button"
                     variant="outline"
                     size="xs"

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -301,7 +301,7 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
               type="submit"
               variant="primary"
               size="default"
-              neo
+
               disabled={isSaving}
               className="px-8"
             >

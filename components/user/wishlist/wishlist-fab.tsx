@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Heart } from "@/components/ui/icons";
 import { useWishlist } from "@/contexts/wishlist-context";
@@ -16,7 +16,7 @@ export function WishlistFab() {
         type="button"
         variant="accent-yellow"
         size="icon"
-        neo={false}
+
         onClick={toggleSidebar}
         aria-label={
           hasItems

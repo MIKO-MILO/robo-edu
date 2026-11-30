@@ -175,7 +175,7 @@ export function VoucherForm({ initialData }: VoucherFormProps) {
 
         <div className="flex items-center gap-3">
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
 
@@ -186,7 +186,7 @@ export function VoucherForm({ initialData }: VoucherFormProps) {
             Batal
           </Button>
           <Button
-            neo={false}
+
             type="submit"
             variant="primary"
 

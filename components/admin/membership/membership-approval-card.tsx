@@ -142,7 +142,7 @@ export function ResellerApprovalCard({
         {/* Action buttons stack */}
         <div className="grid grid-cols-1 gap-3 pt-1">
           <Button
-            neo={false}
+
             type="button"
             onClick={onApprove}
             variant="success"
@@ -154,7 +154,7 @@ export function ResellerApprovalCard({
             SETUJUI RESELLER (APPROVED)
           </Button>
           <Button
-            neo={false}
+
             type="button"
             onClick={onReject}
             variant="danger"

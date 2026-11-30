@@ -198,7 +198,7 @@ function RefundHistoryRow({ refund, orderId, onProofUploaded }: RefundHistoryRow
               disabled={uploading}
             />
             <Button
-              neo={false}
+
               type="button"
               variant="outline"
               size="xs"
@@ -512,7 +512,7 @@ function OrderRefundPanelContent({
                   className="h-9 rounded-xl text-sm"
                 />
                 <Button
-                  neo={false}
+
                   type="button"
                   variant="outline"
                   size="sm"
@@ -657,7 +657,7 @@ function OrderRefundPanelContent({
 
             {/* Submit */}
             <Button
-              neo={false}
+
               type="button"
               variant="primary"
               size="sm"

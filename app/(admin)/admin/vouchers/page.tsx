@@ -68,7 +68,7 @@ function AdminVouchersContent() {
         </div>
 
         <Button
-          neo={false}
+
           type="button"
           variant="primary"
           size="default"
@@ -90,7 +90,7 @@ function AdminVouchersContent() {
           <div className="flex-1 text-xs md:text-sm font-medium">
             Gagal memuat data voucher: {error instanceof Error ? error.message : "Terjadi kesalahan server"}
           </div>
-          <Button neo={false} type="button" variant="outline" size="xs" onClick={() => refetch()}>
+          <Button type="button" variant="outline" size="xs" onClick={() => refetch()}>
             Coba Lagi
           </Button>
         </div>

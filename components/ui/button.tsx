@@ -6,7 +6,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-body font-semibold transition-all duration-100 ease-in-out active:scale-95 cursor-pointer disabled:pointer-events-none disabled:opacity-50 select-none",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-body font-semibold transition-all duration-100 ease-in-out active:scale-95 cursor-pointer disabled:pointer-events-none disabled:opacity-50 select-none border border-transparent shadow-none hover:opacity-90",
   {
     variants: {
       variant: {
@@ -47,7 +47,6 @@ const buttonVariants = cva(
         link: "bg-transparent text-primary underline-offset-4 hover:underline p-0 h-auto",
 
         // Navigation variant — tombol kembali/breadcrumb
-        // Menggunakan bg-muted (#ECEAE6) + text-foreground (#3D2900) dari globals.css
         back: "bg-muted text-foreground hover:bg-muted/70",
       },
       size: {
@@ -60,15 +59,10 @@ const buttonVariants = cva(
         "icon-sm": "size-8 p-0 rounded-full",
         "icon-lg": "size-11 p-0 rounded-full",
       },
-      neo: {
-        true: "border border-border neo-shadow neo-shadow-hover",
-        false: "border border-transparent shadow-none hover:opacity-90",
-      },
     },
     defaultVariants: {
       variant: "default",
       size: "default",
-      neo: true,
     },
   }
 );
@@ -79,15 +73,14 @@ export interface ButtonProps
   /**
    * When true, the Button renders no DOM element of its own and instead
    * merges its props (className, onClick, disabled, ref…) onto its single
-   * child element. This lets you style any element — <a>, <Link>, etc. —
-   * with Button variants without producing invalid nested-button HTML.
+   * child element.
    */
   asChild?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, neo, asChild = false, ...props }, ref) => {
-    const computedClass = cn(buttonVariants({ variant, size, neo, className }));
+  ({ className, variant, size, asChild = false, ...props }, ref) => {
+    const computedClass = cn(buttonVariants({ variant, size, className }));
 
     if (asChild) {
       // Merge button styling + props onto the single child element.
@@ -145,8 +138,8 @@ export function BackButton({
   );
 
   const cls = cn(
-    buttonVariants({ variant: "back", size: "sm", neo: true }),
-    "rounded-xl gap-1.5 font-heading font-bold",
+    buttonVariants({ variant: "back", size: "sm" }),
+    "rounded-xl gap-1.5 font-body font-bold border border-border neo-shadow neo-shadow-hover",
     className
   );
 

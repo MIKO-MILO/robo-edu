@@ -64,7 +64,7 @@ export function OrderDetailHeader({
         <Link
           href={`/admin/customers/${customerId}`}
           className={cn(
-            buttonVariants({ variant: "outline", size: "sm", neo: true }),
+            buttonVariants({ variant: "outline", size: "sm" }),
             "rounded-xl gap-1.5 font-body font-semibold text-xs"
           )}
         >

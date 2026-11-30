@@ -297,7 +297,7 @@ export function OrderStatusDialog({
 
         <DialogFooter>
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="sm"
@@ -307,7 +307,7 @@ export function OrderStatusDialog({
             Batal
           </Button>
           <Button
-            neo={false}
+
             type="button"
             size="sm"
             onClick={handleSubmit}

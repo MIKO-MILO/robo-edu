@@ -212,7 +212,7 @@ export function VoucherList({
                 <td className="py-3 px-4 text-right">
                   <div className="flex items-center justify-end gap-2">
                     <Button
-                      neo={false}
+
                       type="button"
                       variant="outline"
                       size="xs"
@@ -225,7 +225,7 @@ export function VoucherList({
                     </Button>
                     {onEdit && (
                       <Button
-                        neo={false}
+
                         type="button"
                         variant="accent-yellow"
                         size="xs"
@@ -239,7 +239,7 @@ export function VoucherList({
                     )}
                     {onDelete && (
                       <Button
-                        neo={false}
+
                         type="button"
                         variant="danger"
                         size="xs"

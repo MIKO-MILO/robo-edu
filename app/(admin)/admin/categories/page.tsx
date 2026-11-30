@@ -84,7 +84,7 @@ function AdminCategoriesContent() {
         </div>
 
         <Button
-          neo={false}
+
           type="button"
           variant="primary"
           size="default"
@@ -116,7 +116,7 @@ function AdminCategoriesContent() {
             Gagal memuat data kategori:{" "}
             {error instanceof Error ? error.message : "Terjadi kesalahan server"}
           </div>
-          <Button neo={false} type="button" variant="outline" size="xs" onClick={() => refetch()}>
+          <Button type="button" variant="outline" size="xs" onClick={() => refetch()}>
             Coba Lagi
           </Button>
         </div>

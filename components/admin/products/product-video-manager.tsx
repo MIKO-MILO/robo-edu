@@ -112,7 +112,7 @@ function VideoCard({
             {video.title || `Video ${video.sort_order + 1}`}
           </span>
           <Button
-            neo={false}
+
             type="button"
             variant="danger"
             size="icon-xs"
@@ -212,7 +212,7 @@ export function ProductVideoManager({
             onChange={handleFileChange}
           />
           <Button
-            neo={false}
+
             type="button"
             variant="accent-soft-blue"
             size="sm"

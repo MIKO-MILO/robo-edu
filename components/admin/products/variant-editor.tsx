@@ -142,7 +142,7 @@ export function VariantEditor({
 
         {!disabled && !isFormOpen && (
           <Button
-            neo={false}
+
             type="button"
             variant="accent-yellow"
             size="sm"
@@ -176,7 +176,7 @@ export function VariantEditor({
             Tabel produk tidak menyimpan harga langsung. Tambahkan minimal 1 varian agar produk ini memiliki harga dan kuota stok yang dapat dibeli.
           </p>
           <Button
-            neo={false}
+
             type="button"
             variant="accent-yellow"
             size="sm"
@@ -359,7 +359,7 @@ export function VariantEditor({
 
           <div className="flex justify-end gap-2 pt-2">
             <Button
-              neo={false}
+
               type="button"
               variant="outline"
               size="sm"
@@ -369,7 +369,7 @@ export function VariantEditor({
               Batal
             </Button>
             <Button
-              neo={false}
+
               type="submit"
               variant="primary"
               size="sm"

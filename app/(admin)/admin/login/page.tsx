@@ -135,7 +135,7 @@ function AdminLoginForm() {
 
         {/* Submit Button */}
         <Button
-          neo={false}
+
           id="btn-admin-login"
           type="submit"
           variant="primary"

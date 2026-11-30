@@ -188,7 +188,7 @@ export function OrderTable({ data, isLoading = false }: OrderTableProps) {
                           customLabel={display.label}
                           statusTheme={display.theme}
                           size="sm"
-                          neo={false}
+
                         />
                       );
                     })()}
@@ -202,7 +202,7 @@ export function OrderTable({ data, isLoading = false }: OrderTableProps) {
                     <div className="flex items-center justify-center gap-1.5">
                       {/* Detail — icon only */}
                       <Button
-                        neo={false}
+
                         type="button"
                         variant="outline"
                         size="xs"
@@ -218,7 +218,7 @@ export function OrderTable({ data, isLoading = false }: OrderTableProps) {
 
                       {/* Edit Status */}
                       <Button
-                        neo={false}
+
                         type="button"
                         variant="outline"
                         size="xs"

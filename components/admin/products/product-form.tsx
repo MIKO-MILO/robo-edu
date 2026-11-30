@@ -241,7 +241,7 @@ export function ProductForm({
 
       <div className="flex justify-end pt-2">
         <Button
-          neo={false}
+
           type="submit"
           variant="primary"
           size="default"

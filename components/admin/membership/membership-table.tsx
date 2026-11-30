@@ -225,7 +225,7 @@ export function ResellerTable({ data, isLoading = false }: ResellerTableProps) {
                       onClick={(e) => e.stopPropagation()}
                     >
                       <Button
-                        neo={false}
+
                         type="button"
                         variant="outline"
                         size="xs"

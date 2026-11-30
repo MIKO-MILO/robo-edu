@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useParams } from "next/navigation";
@@ -238,7 +238,7 @@ function InlineProductMediaGallery({
           type="button"
           variant="ghost"
           size="icon-sm"
-          neo={false}
+
           onClick={handlePrev}
           aria-label="Media sebelumnya"
           className="text-foreground hover:text-primary transition-colors cursor-pointer shrink-0"
@@ -293,7 +293,7 @@ function InlineProductMediaGallery({
           type="button"
           variant="ghost"
           size="icon-sm"
-          neo={false}
+
           onClick={handleNext}
           aria-label="Media selanjutnya"
           className="text-foreground hover:text-primary transition-colors cursor-pointer shrink-0"
@@ -707,7 +707,7 @@ export default function ProductDetailPage() {
                 <Button
                   variant="primary"
                   size="lg"
-                  neo={false}
+
                   className="flex-1 rounded-full text-xs uppercase tracking-wider"
                   onClick={() => console.log("Buy now:", product.name, quantity)}
                 >
@@ -717,7 +717,7 @@ export default function ProductDetailPage() {
                 <Button
                   variant="card"
                   size="lg"
-                  neo={false}
+
                   className="flex-1 rounded-full text-xs uppercase tracking-wider bg-background border border-foreground text-foreground hover:bg-muted"
                   disabled={isAdding || !product.inStock || !product.defaultVariantId}
                   onClick={handleAddToCart}
@@ -736,7 +736,7 @@ export default function ProductDetailPage() {
                   onClick={handleToggleWishlist}
                   variant="accent-yellow"
                   size="icon-lg"
-                  neo={false}
+
                   className="rounded-full border border-foreground shrink-0"
                 />
               </div>

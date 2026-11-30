@@ -127,7 +127,7 @@ export function ComplaintActionPanel({
 
         {/* Submit button */}
         <Button
-          neo={false}
+
           type="button"
           variant={selectedStatus === "REJECTED" ? "danger-solid" : "default"}
           size="default"
@@ -177,7 +177,7 @@ export function ComplaintActionPanel({
 
           <DialogFooter className="flex-col sm:flex-row gap-2 mt-4">
             <Button
-              neo={false}
+
               type="button"
               variant="outline"
               size="default"
@@ -188,7 +188,7 @@ export function ComplaintActionPanel({
               Batal
             </Button>
             <Button
-              neo={false}
+
               type="button"
               variant="danger-solid"
               size="default"

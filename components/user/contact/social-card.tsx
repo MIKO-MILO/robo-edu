@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ExternalLink, MessageCircle, Mail } from "@/components/ui/icons";
@@ -81,7 +81,7 @@ export function SocialCard({ contact, className }: SocialCardProps) {
         asChild
         variant="card"
         size="sm"
-        neo={false}
+
         className="rounded-full px-4 py-2 font-body font-bold text-xs bg-card text-foreground hover:bg-muted shadow-xs mt-auto"
       >
         <a href={contact.href} target="_blank" rel="noopener noreferrer">

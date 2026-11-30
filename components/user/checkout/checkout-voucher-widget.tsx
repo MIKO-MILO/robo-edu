@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { Tag, X, CheckCircle2, AlertCircle, Ticket } from "@/components/ui/icons";
@@ -116,7 +116,7 @@ export function CheckoutVoucherWidget({
           type="submit"
           variant="card"
           size="sm"
-          neo={false}
+
           disabled={isLoading || !code.trim()}
           className="shrink-0 rounded-xl bg-accent-soft-yellow hover:bg-accent-soft-yellow/80 text-foreground font-medium text-xs shadow-xs transition-colors"
         >

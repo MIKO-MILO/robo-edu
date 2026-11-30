@@ -97,7 +97,7 @@ export function CustomerDetailHeader({
               <StatusBadge
                 status={membershipStatus}
                 size="sm"
-                neo={false}
+
                 customLabel={
                   membershipStatus === "MEMBER"
                     ? "Member Plus"
@@ -149,7 +149,7 @@ export function CustomerDetailHeader({
 
           {membershipStatus === "NOT_MEMBER" && (
             <Button
-              neo={false}
+
               variant="default"
               size="sm"
               className="gap-1.5 rounded-xl bg-primary hover:bg-primary-600 font-body font-semibold text-xs"
@@ -167,7 +167,7 @@ export function CustomerDetailHeader({
 
           {isActive ? (
             <Button
-              neo={false}
+
               variant="outline"
               size="sm"
               className="gap-1.5 rounded-xl text-destructive hover:text-destructive font-body font-semibold text-xs"
@@ -183,7 +183,7 @@ export function CustomerDetailHeader({
             </Button>
           ) : (
             <Button
-              neo={false}
+
               variant="outline"
               size="sm"
               className="gap-1.5 rounded-xl text-success hover:text-success font-body font-semibold text-xs"

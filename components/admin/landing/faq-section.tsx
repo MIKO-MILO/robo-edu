@@ -378,7 +378,7 @@ export function FAQEditorSection() {
             </p>
           </div>
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             onClick={addItem}
@@ -414,7 +414,7 @@ export function FAQEditorSection() {
       {/* Footer */}
       <div className="p-6 flex justify-end bg-muted/20">
         <Button
-          neo={false}
+
           variant="primary"
           onClick={handleSave}
           disabled={isSaving}

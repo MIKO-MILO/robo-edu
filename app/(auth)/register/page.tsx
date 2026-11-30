@@ -435,7 +435,7 @@ export default function RegisterPage() {
               type="submit"
               variant="primary"
               size="lg"
-              neo
+
               disabled={isLoading || !agreedToTerms}
               className="w-full rounded-lg uppercase tracking-wide font-body font-bold text-sm mt-2"
             >
@@ -457,7 +457,7 @@ export default function RegisterPage() {
               type="button"
               variant="default"
               size="lg"
-              neo
+
               onClick={handleGoogleSignUp}
               className="w-full rounded-lg font-body font-bold text-sm gap-3"
             >

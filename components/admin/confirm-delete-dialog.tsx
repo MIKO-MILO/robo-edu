@@ -99,7 +99,7 @@ export function ConfirmDeleteDialog({
 
         <DialogFooter className="flex-col sm:flex-row gap-2 mt-4">
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="default"
@@ -112,7 +112,7 @@ export function ConfirmDeleteDialog({
           </Button>
 
           <Button
-            neo={false}
+
             type="button"
             variant="danger-solid"
             size="default"

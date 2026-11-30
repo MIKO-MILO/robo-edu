@@ -65,7 +65,7 @@ export function InventoryFilters({
 
       {/* Low stock toggle */}
       <Button
-        neo={false}
+
         type="button"
         variant={lowStockOnly ? "primary" : "outline"}
         size="default"

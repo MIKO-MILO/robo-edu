@@ -74,7 +74,7 @@ export function ReportsFilters({
         </div>
 
         <Button
-          neo={false}
+
           type="button"
           variant="ghost"
           size="xs"
@@ -92,7 +92,7 @@ export function ReportsFilters({
           Preset:
         </span>
         <Button
-          neo={false}
+
           type="button"
           variant="outline"
           size="xs"
@@ -102,7 +102,7 @@ export function ReportsFilters({
           Hari Ini
         </Button>
         <Button
-          neo={false}
+
           type="button"
           variant="outline"
           size="xs"
@@ -112,7 +112,7 @@ export function ReportsFilters({
           7 Hari Terakhir
         </Button>
         <Button
-          neo={false}
+
           type="button"
           variant="outline"
           size="xs"
@@ -122,7 +122,7 @@ export function ReportsFilters({
           30 Hari Terakhir
         </Button>
         <Button
-          neo={false}
+
           type="button"
           variant="outline"
           size="xs"
@@ -132,7 +132,7 @@ export function ReportsFilters({
           Bulan Ini
         </Button>
         <Button
-          neo={false}
+
           type="button"
           variant="outline"
           size="xs"

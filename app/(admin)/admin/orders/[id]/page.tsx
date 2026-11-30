@@ -258,7 +258,7 @@ export default function AdminOrderDetailPage({ params }: AdminOrderDetailPagePro
           </p>
         </div>
         <Button
-          neo={false}
+
           variant="outline"
           size="sm"
           onClick={() => {
@@ -340,7 +340,7 @@ export default function AdminOrderDetailPage({ params }: AdminOrderDetailPagePro
         />
 
         <Button
-          neo={false}
+
           type="button"
           variant="outline"
           size="sm"
@@ -492,7 +492,7 @@ export default function AdminOrderDetailPage({ params }: AdminOrderDetailPagePro
             )}
 
             <Button
-              neo={false}
+
               type="button"
               size="sm"
               onClick={handleAddCheckpoint}

@@ -34,7 +34,7 @@ export function ReportsHeader({
 
       <div className="flex items-center gap-2 flex-wrap">
         <Button
-          neo={false}
+
           type="button"
           variant="outline"
           size="default"
@@ -50,7 +50,7 @@ export function ReportsHeader({
         </Button>
 
         <Button
-          neo={false}
+
           type="button"
           variant="primary"
           size="default"

@@ -139,7 +139,7 @@ export function ContactSection() {
 
       <div className="p-6 flex justify-end bg-muted/20">
         <Button
-          neo={false}
+
           variant="primary"
           onClick={handleSave}
           disabled={isSaving}

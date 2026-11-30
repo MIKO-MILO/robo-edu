@@ -193,7 +193,7 @@ export default function AdminReviewDetailPage({ params }: Props) {
     return (
       <div className="space-y-4 pt-1">
         <Button
-          neo={false}
+
           variant="outline"
           size="sm"
 
@@ -216,7 +216,7 @@ export default function AdminReviewDetailPage({ params }: Props) {
     <div className="space-y-6 pt-1 pb-20">
       {/* Back button */}
       <Button
-        neo={false}
+
         variant="outline"
         size="sm"
 
@@ -251,7 +251,7 @@ export default function AdminReviewDetailPage({ params }: Props) {
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="sm"
@@ -278,7 +278,7 @@ export default function AdminReviewDetailPage({ params }: Props) {
           </Button>
 
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="sm"

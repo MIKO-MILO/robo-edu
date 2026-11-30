@@ -214,7 +214,7 @@ export function ResellerDetailHeader({
                 target="_blank"
                 rel="noreferrer"
                 className={cn(
-                  buttonVariants({ variant: "default", size: "sm", neo: false }),
+                  buttonVariants({ variant: "default", size: "sm" }),
                   "flex-1 sm:flex-initial font-body font-semibold text-xs"
                 )}
               >
@@ -225,7 +225,7 @@ export function ResellerDetailHeader({
             {memberStatus === "PENDING" && (
               <>
                 <Button
-                  neo={false}
+
                   type="button"
                   onClick={onReject}
                   variant="danger"
@@ -237,7 +237,7 @@ export function ResellerDetailHeader({
                   TOLAK
                 </Button>
                 <Button
-                  neo={false}
+
                   type="button"
                   onClick={onApprove}
                   variant="success"

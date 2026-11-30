@@ -201,7 +201,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                       <StatusBadge
                         status={order.status as OrderStatus}
                         size="sm"
-                        neo={false}
+
                       />
                     </td>
 
@@ -233,7 +233,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                     {/* Aksi */}
                     <td className="py-3.5 px-4 text-center">
                       <Button
-                        neo={false}
+
                         asChild
                         variant="outline"
                         size="xs"
@@ -276,7 +276,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                     <StatusBadge
                       status={order.status as OrderStatus}
                       size="sm"
-                      neo={false}
+
                     />
                     <StatusBadge status={order.payment_status} size="sm" />
                   </div>
@@ -357,7 +357,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                 {/* Footer: Aksi */}
                 <div className="pt-2 border-t border-border/60 flex justify-end">
                   <Button
-                    neo={false}
+
                     asChild
                     variant="outline"
                     size="xs"

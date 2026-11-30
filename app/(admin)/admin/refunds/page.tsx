@@ -327,7 +327,7 @@ function AdminRefundsContent() {
                         {row.order_id ? (
                           <Link href={`/admin/orders/${row.order_id}`}>
                             <Button
-                              neo={false}
+
                               type="button"
                               variant="outline"
                               size="xs"

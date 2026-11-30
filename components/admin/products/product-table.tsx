@@ -238,7 +238,7 @@ export function ProductTable({
                   <div className="flex items-center justify-end gap-2">
                     {onEdit && (
                       <Button
-                        neo={false}
+
                         type="button"
                         variant="accent-yellow"
                         size="xs"
@@ -252,7 +252,7 @@ export function ProductTable({
                     )}
                     {onDelete && (
                       <Button
-                        neo={false}
+
                         type="button"
                         variant="danger"
                         size="xs"

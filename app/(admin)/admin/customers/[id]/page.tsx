@@ -75,14 +75,14 @@ export default function AdminCustomerDetailPage({
             </p>
           </div>
           <div className="flex gap-2">
-            <Button neo={false} asChild variant="outline" size="sm" className="rounded-xl">
+            <Button asChild variant="outline" size="sm" className="rounded-xl">
               <Link href="/admin/customers">
                 <ChevronLeft className="size-4 mr-1.5" />
                 Kembali
               </Link>
             </Button>
             <Button
-              neo={false}
+
               type="button"
               variant="default"
               size="sm"

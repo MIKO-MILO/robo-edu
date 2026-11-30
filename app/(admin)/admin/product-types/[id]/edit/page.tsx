@@ -77,7 +77,7 @@ export default function EditProductTypePage({
         </p>
         <div className="flex items-center justify-center gap-3">
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="sm"
@@ -86,7 +86,7 @@ export default function EditProductTypePage({
             Kembali
           </Button>
           <Button
-            neo={false}
+
             type="button"
             variant="primary"
             size="sm"
@@ -105,7 +105,7 @@ export default function EditProductTypePage({
       <div className="flex flex-col justify-between gap-4 border-b border-border/60 pb-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="icon-sm"
@@ -126,7 +126,7 @@ export default function EditProductTypePage({
         </div>
 
         <Button
-          neo={false}
+
           type="button"
           variant="accent-green"
           size="default"

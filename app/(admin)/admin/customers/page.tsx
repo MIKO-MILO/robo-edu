@@ -214,7 +214,7 @@ function AdminCustomersContent() {
             </p>
           </div>
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="sm"
@@ -245,7 +245,7 @@ function AdminCustomersContent() {
 
         <div className="flex items-center gap-2">
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="sm"

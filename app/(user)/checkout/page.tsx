@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
@@ -496,11 +496,11 @@ export default function CheckoutPage() {
           <AlertCircle className="w-12 h-12 text-red-400" />
           <p className="font-body text-sm text-muted-foreground">{pageError}</p>
           <div className="flex gap-3">
-            <Button variant="outline" size="sm" neo={false} onClick={() => void fetchPageData()}>
+            <Button variant="outline" size="sm" onClick={() => void fetchPageData()}>
               Coba Lagi
             </Button>
             <Link href="/cart">
-              <Button variant="primary" size="sm" neo={false}>Kembali ke Keranjang</Button>
+              <Button variant="primary" size="sm">Kembali ke Keranjang</Button>
             </Link>
           </div>
         </div>
@@ -549,7 +549,7 @@ export default function CheckoutPage() {
                     onClick={() => setIsAddressModalOpen(true)}
                     variant="primary"
                     size="xs"
-                    neo={false}
+
                     className="rounded-full shadow-xs"
                   >
                     + Ganti Alamat

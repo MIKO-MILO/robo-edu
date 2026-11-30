@@ -319,7 +319,7 @@ export function ReviewTable({
         <div className="flex items-center justify-end gap-1.5">
           {onToggleStatus && (
             <Button
-              neo={false}
+
               type="button"
               variant="outline"
               size="sm"
@@ -341,7 +341,7 @@ export function ReviewTable({
           )}
 
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="sm"
@@ -355,7 +355,7 @@ export function ReviewTable({
           </Button>
 
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="sm"

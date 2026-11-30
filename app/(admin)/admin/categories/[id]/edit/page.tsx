@@ -69,7 +69,7 @@ export default function EditCategoryPage({
         </p>
         <div className="flex items-center justify-center gap-3">
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="sm"
@@ -78,7 +78,7 @@ export default function EditCategoryPage({
             Kembali
           </Button>
           <Button
-            neo={false}
+
             type="button"
             variant="primary"
             size="sm"
@@ -97,7 +97,7 @@ export default function EditCategoryPage({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
         <div className="flex items-center gap-3">
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="icon-sm"
@@ -118,7 +118,7 @@ export default function EditCategoryPage({
         </div>
 
         <Button
-          neo={false}
+
           type="button"
           variant="accent-green"
           size="default"

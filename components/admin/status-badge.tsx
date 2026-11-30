@@ -26,34 +26,29 @@ export type StatusEnum =
   | (string & {});
 
 const statusBadgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold font-body border transition-all duration-150 select-none whitespace-nowrap",
+  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold font-body transition-all duration-150 select-none whitespace-nowrap",
   {
     variants: {
       statusTheme: {
-        success: "bg-success-bg text-success border-success/30",
-        warning: "bg-warning-bg text-warning border-warning/30",
-        danger: "bg-danger-bg text-danger border-danger/30",
-        info: "bg-info-bg text-info border-info/30",
-        purple: "bg-accent-purple/40 text-foreground border-accent-purple",
-        blue: "bg-accent-blue/40 text-foreground border-accent-blue",
-        softBlue: "bg-accent-soft-blue/60 text-foreground border-accent-soft-blue",
-        orange: "bg-accent-orange/40 text-foreground border-accent-orange",
-        muted: "bg-muted text-muted-foreground border-border/50",
+        success: "bg-success-bg text-success",
+        warning: "bg-warning-bg text-warning",
+        danger: "bg-danger-bg text-danger",
+        info: "bg-info-bg text-info",
+        purple: "bg-accent-purple/40 text-foreground",
+        blue: "bg-accent-blue/40 text-foreground",
+        softBlue: "bg-accent-soft-blue/60 text-foreground",
+        orange: "bg-accent-orange/40 text-foreground",
+        muted: "bg-muted text-muted-foreground",
       },
       size: {
         sm: "px-2 py-0.5 text-[11px]",
         md: "px-3 py-1 text-xs",
         lg: "px-3.5 py-1.5 text-sm",
       },
-      neo: {
-        true: "border-border shadow-xs",
-        false: "",
-      },
     },
     defaultVariants: {
       statusTheme: "muted",
       size: "md",
-      neo: false,
     },
   }
 );
@@ -133,7 +128,6 @@ export function StatusBadge({
   customLabel,
   showDot = true,
   size,
-  neo,
   statusTheme,
   className,
   ...props
@@ -152,7 +146,6 @@ export function StatusBadge({
         statusBadgeVariants({
           statusTheme: statusTheme ?? config.theme,
           size,
-          neo,
           className,
         })
       )}

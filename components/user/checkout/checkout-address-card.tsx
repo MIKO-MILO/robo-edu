@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { MapPin, ChevronRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
@@ -121,7 +121,7 @@ export function CheckoutAddressEmpty({ onAddNew }: { onAddNew: () => void }) {
           Tambahkan alamat tujuan paket terlebih dahulu
         </p>
       </div>
-      <Button variant="accent-yellow" size="sm" onClick={onAddNew} neo={false} className="shadow-xs">
+      <Button variant="accent-yellow" size="sm" onClick={onAddNew} className="shadow-xs">
         + Tambah Alamat Baru
       </Button>
     </div>

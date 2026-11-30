@@ -122,7 +122,7 @@ export function ProductFilters({
       {/* Reset Button */}
       {hasActiveFilters && (
         <Button
-          neo={false}
+
           type="button"
           variant="outline"
           size="sm"

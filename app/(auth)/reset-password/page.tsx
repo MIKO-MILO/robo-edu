@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -150,7 +150,7 @@ function ResetPasswordForm() {
           type="submit"
           variant="primary"
           size="lg"
-          neo
+
           disabled={isLoading}
           className="w-full rounded-lg uppercase tracking-wide font-body font-bold text-sm"
         >

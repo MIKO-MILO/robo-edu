@@ -201,7 +201,7 @@ export function StockAdjustDialog({
               </label>
               <div className="flex items-center gap-2">
                 <Button
-                  neo={false}
+
                   type="button"
                   variant="outline"
                   size="icon-sm"
@@ -223,7 +223,7 @@ export function StockAdjustDialog({
                   aria-invalid={isStockNegative}
                 />
                 <Button
-                  neo={false}
+
                   type="button"
                   variant="outline"
                   size="icon-sm"
@@ -312,7 +312,7 @@ export function StockAdjustDialog({
 
         <DialogFooter>
           <Button
-            neo={false}
+
             type="button"
             variant="outline"
             size="default"
@@ -324,7 +324,7 @@ export function StockAdjustDialog({
             Batal
           </Button>
           <Button
-            neo={false}
+
             type="button"
             variant="primary"
             size="default"

@@ -157,7 +157,7 @@ export function ComplaintTable({
                     onClick={(e) => e.stopPropagation()}
                   >
                     <Button
-                      neo={false}
+
                       type="button"
                       variant="outline"
                       size="xs"

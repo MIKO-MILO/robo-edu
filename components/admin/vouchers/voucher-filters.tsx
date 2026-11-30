@@ -62,7 +62,7 @@ export function VoucherFilters({ filters, onChange }: VoucherFiltersProps) {
       {/* Reset Button */}
       {hasActiveFilters && (
         <Button
-          neo={false}
+
           type="button"
           variant="outline"
           size="sm"

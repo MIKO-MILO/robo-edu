@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 
@@ -31,7 +31,7 @@ export function AboutFinalCtaSection() {
               <Button
                 variant="primary"
                 size="lg"
-                neo
+
                 className="font-bold text-base sm:text-lg px-8 py-4 rounded-full"
               >
                 <span>Jelajahi Katalog Produk</span>

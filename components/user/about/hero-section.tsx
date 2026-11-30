@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -43,7 +43,7 @@ export function AboutHeroSection() {
               <Button
                 variant="primary"
                 size="lg"
-                neo
+
                 className="font-bold text-base px-8 py-4 rounded-full"
               >
                 <span>Jelajahi Produk Kami</span>

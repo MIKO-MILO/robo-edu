@@ -39,7 +39,7 @@ export function ComplaintDetailHeader({
     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
       <div className="flex items-start gap-3">
         <Button
-          neo={false}
+
           type="button"
           variant="outline"
           size="sm"

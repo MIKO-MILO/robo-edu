@@ -173,7 +173,7 @@ export function InventoryTable({
                 <td className="px-4 py-3 text-right">
                   {onAdjust && (
                     <Button
-                      neo={false}
+
                       type="button"
                       variant="accent-yellow"
                       size="xs"

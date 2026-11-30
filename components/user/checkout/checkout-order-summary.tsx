@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ArrowRight, ShieldCheck, Package, Mail } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
@@ -157,7 +157,7 @@ export function CheckoutOrderSummary({
           onClick={onSubmit}
           disabled={isSubmitting || !summary || !selectedPayment}
           variant="primary"
-          neo={false}
+
           className="w-full py-4 rounded-full font-heading font-black text-base flex items-center justify-center gap-3 shadow-md hover:bg-primary-600"
         >
           <span>{isSubmitting ? "Memproses..." : "Bayar Sekarang"}</span>

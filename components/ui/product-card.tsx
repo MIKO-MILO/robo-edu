@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ShoppingCart } from "@/components/ui/icons";
@@ -90,7 +90,7 @@ export function ProductCard({
             disabled={isDisabled}
             variant="card"
             size="icon-sm"
-            neo={false}
+
             className="w-11 h-11 p-0 rounded-full flex items-center justify-center cursor-pointer [&_svg]:!w-5 [&_svg]:!h-5"
           />
         </div>
@@ -134,7 +134,7 @@ export function ProductCard({
               type="button"
               variant="default"
               size="icon-sm"
-              neo={false}
+
               disabled={isDisabled}
               onClick={handleAddToCart}
               aria-label={`Tambah ${name} ke keranjang`}

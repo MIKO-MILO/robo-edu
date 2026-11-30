@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
@@ -223,7 +223,7 @@ export function AddressForm({
             type="button"
             variant="ghost"
             size="icon-sm"
-            neo={false}
+
             onClick={() => { if (!isSaving) onClose(); }}
             aria-label="Tutup"
             className="w-9 h-9 rounded-full bg-muted/60 hover:bg-muted text-foreground shrink-0"
@@ -408,7 +408,7 @@ export function AddressForm({
             <Button
               type="button"
               variant="ghost"
-              neo={false}
+
               onClick={onClose}
               disabled={isSaving}
               className="rounded-full px-5 text-muted-foreground hover:text-foreground font-semibold"
@@ -418,7 +418,7 @@ export function AddressForm({
             <Button
               type="submit"
               variant="primary"
-              neo={false}
+
               disabled={isSaving}
               className="rounded-full px-6 shadow-xs"
             >

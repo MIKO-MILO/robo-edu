@@ -234,7 +234,7 @@ function AdminReviewsContent() {
           </p>
         </div>
         <Button
-          neo={false}
+
           type="button"
           variant="outline"
           size="sm"
@@ -255,7 +255,7 @@ function AdminReviewsContent() {
         <div className="flex items-center gap-2.5 rounded-2xl border-2 border-danger/30 bg-danger-bg px-4 py-3 text-sm text-danger">
           <AlertCircle className="size-4 shrink-0" />
           <span>{loadError}</span>
-          <Button neo={false} variant="outline" size="xs" onClick={load} className="ml-auto">
+          <Button variant="outline" size="xs" onClick={load} className="ml-auto">
             Coba Lagi
           </Button>
         </div>

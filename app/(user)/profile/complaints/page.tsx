@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useCallback, useEffect, useState, Suspense } from "react";
 import Link from "next/link";
@@ -175,7 +175,7 @@ function ComplaintsContent() {
                       <StatusBadge
                         status={normalizeStatus(complaint.status)}
                         size="sm"
-                        neo
+
                       />
                       <div className="flex items-center gap-1 text-xs text-muted-foreground">
                         <Calendar className="w-3.5 h-3.5 shrink-0" />

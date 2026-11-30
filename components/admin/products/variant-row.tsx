@@ -63,7 +63,7 @@ export function VariantRow({
         <div className="flex items-center gap-2">
           {onEdit && (
             <Button
-              neo={false}
+
               type="button"
               variant="accent-yellow"
               size="icon-sm"
@@ -77,7 +77,7 @@ export function VariantRow({
           )}
           {onDelete && (
             <Button
-              neo={false}
+
               type="button"
               variant="danger"
               size="icon-sm"

@@ -162,7 +162,7 @@ export function OrderStatusActionCard({
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
               <Button
-                neo={false}
+
                 type="button"
                 variant="primary"
                 size="sm"
@@ -173,7 +173,7 @@ export function OrderStatusActionCard({
                 Konfirmasi Pembayaran
               </Button>
               <Button
-                neo={false}
+
                 type="button"
                 variant="outline"
                 size="sm"
@@ -198,7 +198,7 @@ export function OrderStatusActionCard({
             </div>
             <div className="space-y-2">
               <Button
-                neo={false}
+
                 type="button"
                 variant="primary"
                 size="sm"
@@ -210,7 +210,7 @@ export function OrderStatusActionCard({
               </Button>
               <div className="flex gap-2">
                 <Button
-                  neo={false}
+
                   type="button"
                   variant="outline"
                   size="sm"
@@ -221,7 +221,7 @@ export function OrderStatusActionCard({
                   Refund Pesanan
                 </Button>
                 <Button
-                  neo={false}
+
                   type="button"
                   variant="outline"
                   size="sm"
@@ -272,7 +272,7 @@ export function OrderStatusActionCard({
 
             <div className="flex flex-col sm:flex-row gap-2 pt-1">
               <Button
-                neo={false}
+
                 type="button"
                 variant="primary"
                 size="sm"
@@ -283,7 +283,7 @@ export function OrderStatusActionCard({
                 Tandai Sudah Dikirim
               </Button>
               <Button
-                neo={false}
+
                 type="button"
                 variant="outline"
                 size="sm"
@@ -332,7 +332,7 @@ export function OrderStatusActionCard({
                     className="font-mono text-xs rounded-lg h-8"
                   />
                   <Button
-                    neo={false}
+
                     type="button"
                     variant="primary"
                     size="xs"
@@ -342,7 +342,7 @@ export function OrderStatusActionCard({
                     <Check className="size-3.5" />
                   </Button>
                   <Button
-                    neo={false}
+
                     type="button"
                     variant="outline"
                     size="xs"
@@ -363,7 +363,7 @@ export function OrderStatusActionCard({
             </div>
 
             <Button
-              neo={false}
+
               type="button"
               variant="primary"
               size="sm"
@@ -387,7 +387,7 @@ export function OrderStatusActionCard({
             </div>
 
             <Button
-              neo={false}
+
               type="button"
               variant="primary"
               size="sm"

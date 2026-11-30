@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { Loader2, CheckCircle2, AlertCircle, Eye, EyeOff } from "@/components/ui/icons";
@@ -173,7 +173,7 @@ export default function SettingsPage() {
             type="submit"
             variant="primary"
             size="default"
-            neo
+
             disabled={saveState === "saving"}
             className="px-8"
           >

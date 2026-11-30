@@ -217,7 +217,7 @@ export function ReviewsOrderSection() {
           <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-danger/30 bg-danger-bg px-4 py-3 text-xs text-danger">
             <AlertCircle className="size-4 shrink-0" />
             <span>{error instanceof Error ? error.message : "Gagal memuat data."}</span>
-            <Button neo={false} variant="outline" size="xs" onClick={() => void refetch()} className="ml-auto">
+            <Button variant="outline" size="xs" onClick={() => void refetch()} className="ml-auto">
               Coba Lagi
             </Button>
           </div>

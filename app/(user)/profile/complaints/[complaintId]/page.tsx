@@ -199,7 +199,7 @@ export default function ComplaintDetailPage() {
             </p>
           </div>
         </div>
-        <StatusBadge status={normalizedStatus} size="md" neo />
+        <StatusBadge status={normalizedStatus} size="md" />
       </div>
 
       {/* Detail grid */}
