@@ -35,7 +35,7 @@ function EmptyWishlist() {
         </p>
       </div>
 
-      <Link href="/products">
+      <Link href="/product">
         <Button
           variant="accent-yellow"
           size="sm"
@@ -165,7 +165,7 @@ export function WishlistSidebar() {
     {/* ── Footer ── */}
         {items.length > 0 && (
           <footer className="shrink-0 px-4 py-4 border-t border-foreground/15 bg-background">
-            <Link href="/products" onClick={closeSidebar} className="block">
+            <Link href="/product" onClick={closeSidebar} className="block">
               <Button
                 size="lg"
                 neo={false}

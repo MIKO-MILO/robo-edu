@@ -97,7 +97,7 @@ export function WishlistItemCard({
       {/* ── Action Icons (tanpa lingkaran) ── */}
       <div className="flex flex-col items-center gap-2.5 shrink-0 pt-1">
         <Link
-          href={`/products/${item.product_slug}`}
+          href={`/product/${item.product_slug}`}
           aria-label={`Lihat detail ${item.product_name}`}
           className="text-foreground hover:opacity-75 transition-opacity cursor-pointer"
         >

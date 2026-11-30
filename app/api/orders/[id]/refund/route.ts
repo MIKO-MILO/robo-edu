@@ -22,7 +22,7 @@ export const runtime = "nodejs";
  * Rules:
  * - User must be logged in.
  * - The order must belong to the logged-in user.
- * - Order must be DELIVERED or COMPLETED.
+ * - Order must be SHIPPED, DELIVERED, or COMPLETED (minimal dikirim).
  * - A PENDING refund request must not already exist for this order.
  */
 export async function POST(
@@ -116,12 +116,13 @@ export async function POST(
   const status = order.status.toUpperCase();
 
   // ── Validate order status ─────────────────────────────────────────────────
-  if (status !== "DELIVERED" && status !== "COMPLETED") {
+  const ALLOWED_REFUND_STATUSES = ["SHIPPED", "DELIVERED", "COMPLETED"];
+  if (!ALLOWED_REFUND_STATUSES.includes(status)) {
     return NextResponse.json(
       {
         success: false,
         message:
-          "Pengajuan pengembalian hanya dapat dilakukan untuk pesanan yang sudah diterima (DELIVERED atau COMPLETED).",
+          "Pengajuan pengembalian hanya dapat dilakukan untuk pesanan yang sudah dikirim.",
       },
       { status: 409 },
     );

@@ -34,13 +34,20 @@ function getRequest(userId: string) {
   });
 }
 
-// Upgrade the seeded fixture order to DELIVERED before each test so the
+// Upgrade the seeded fixture order before each test so the
 // complaint gate passes. resetData (called in global beforeEach) resets it
 // back to "pending" between tests.
 async function setOrderDelivered() {
   await testDb()
     .update(schema.orders)
     .set({ status: "DELIVERED" })
+    .where(eq(schema.orders.id, FIXTURE_IDS.order));
+}
+
+async function setOrderShipped() {
+  await testDb()
+    .update(schema.orders)
+    .set({ status: "SHIPPED" })
     .where(eq(schema.orders.id, FIXTURE_IDS.order));
 }
 
@@ -75,7 +82,7 @@ describe("POST /api/complaints", () => {
     expect(res.status).toBe(404);
   });
 
-  it("returns 409 when the order is not DELIVERED", async () => {
+  it("returns 409 when the order is not shipped/delivered/completed", async () => {
     // order status remains "pending" (default from fixture)
     const res = await submitComplaint(
       postRequest(FIXTURE_IDS.regularUser, {
@@ -85,6 +92,22 @@ describe("POST /api/complaints", () => {
       }) as any,
     );
     expect(res.status).toBe(409);
+    const json = await res.json();
+    expect(json.message).toBe("Pengaduan hanya dapat diajukan untuk pesanan yang sudah dikirim.");
+  });
+
+  it("creates a complaint for SHIPPED order and returns 201", async () => {
+    await setOrderShipped();
+
+    const res = await submitComplaint(
+      postRequest(FIXTURE_IDS.regularUser, {
+        order_item_id: FIXTURE_IDS.orderItem,
+        reason: "Paket kendala pengiriman",
+        description: "Status tertahan di kurir.",
+      }) as any,
+    );
+
+    expect(res.status).toBe(201);
   });
 
   it("creates a complaint and returns 201 (no attachments)", async () => {

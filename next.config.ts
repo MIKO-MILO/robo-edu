@@ -73,6 +73,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/products",
+        destination: "/product",
+        permanent: true,
+      },
+      {
+        source: "/products/:slug",
+        destination: "/product/:slug",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

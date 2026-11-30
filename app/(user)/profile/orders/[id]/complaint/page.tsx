@@ -103,7 +103,7 @@ export default function ComplaintPage() {
         const json = await res.json();
         if (!res.ok) throw new Error(json.message ?? "Gagal memuat pesanan.");
         const data = json.data as OrderData;
-        if (data.status !== "DELIVERED" && data.status !== "COMPLETED") {
+        if (data.status !== "SHIPPED" && data.status !== "DELIVERED" && data.status !== "COMPLETED") {
           router.replace(`/profile/orders/${id}`);
           return;
         }
@@ -230,7 +230,9 @@ export default function ComplaintPage() {
         router.push(`/profile/orders/${id}`);
       }, 300);
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : "Gagal mengajukan komplain.");
+      const msg = err instanceof Error ? err.message : "Gagal mengajukan komplain.";
+      setSubmitError(msg);
+      toast.error("Gagal mengajukan komplain", { description: msg });
     } finally {
       setIsSubmitting(false);
     }

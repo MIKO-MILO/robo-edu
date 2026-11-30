@@ -45,7 +45,7 @@ function fileNameFromUrl(url: string): string {
  *
  * Rules:
  *   - The order item must belong to the logged-in user.
- *   - The parent order must have status "DELIVERED".
+ *   - The parent order must have status "SHIPPED", "DELIVERED", or "COMPLETED" (minimal dikirim).
  *   - Only one complaint per order item is allowed.
  */
 export async function POST(request: NextRequest) {
@@ -181,12 +181,13 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (item.orderStatus !== "DELIVERED") {
+  const orderStatus = (item.orderStatus ?? "").toUpperCase();
+  const ALLOWED_COMPLAINT_STATUSES = ["SHIPPED", "DELIVERED", "COMPLETED"];
+  if (!ALLOWED_COMPLAINT_STATUSES.includes(orderStatus)) {
     return NextResponse.json(
       {
         success: false,
-        message:
-          "Pengaduan hanya dapat diajukan untuk pesanan yang sudah diterima (DELIVERED).",
+        message: "Pengaduan hanya dapat diajukan untuk pesanan yang sudah dikirim.",
       },
       { status: 409 },
     );

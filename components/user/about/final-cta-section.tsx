@@ -27,7 +27,7 @@ export function AboutFinalCtaSection() {
 
           {/* Action Button */}
           <div className="pt-2">
-            <Link href="/products">
+            <Link href="/product">
               <Button
                 variant="primary"
                 size="lg"

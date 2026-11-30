@@ -404,8 +404,8 @@ export default function OrderDetailPage() {
         </div>
       )}
 
-      {/* ── Tombol Post-Delivery (DELIVERED atau COMPLETED) ───────── */}
-      {(order.status === "DELIVERED" || order.status === "COMPLETED") && (
+      {/* ── Tombol Komplain & Pengembalian (minimal SHIPPED) ───────── */}
+      {(order.status === "SHIPPED" || order.status === "DELIVERED" || order.status === "COMPLETED") && (
         <div className="flex flex-wrap gap-3">
           <Link href={`/profile/orders/${order.id}/complaint`}>
             <Button variant="outline" size="sm" className="gap-2">
