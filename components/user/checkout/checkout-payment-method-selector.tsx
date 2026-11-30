@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { ChevronDown, Check, Phone } from "lucide-react";
+import { ChevronDown, Check, Phone } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { CHANNEL_CATALOG, type PaymentChannelEntry } from "@/src/lib/payment/channels";
 

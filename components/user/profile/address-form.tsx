@@ -12,7 +12,7 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { Loader2, MapPin, CheckCircle2, AlertCircle, X } from "lucide-react";
+import { Loader2, MapPin, CheckCircle2, AlertCircle, X } from "@/components/ui/icons";
 import { getSavedAddressNotes, saveAddressNotes } from "@/lib/address-notes";
 
 export interface AddressFormData {

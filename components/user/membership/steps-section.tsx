@@ -2,7 +2,7 @@
 
 import React from "react";
 import { cn } from "@/lib/utils";
-import { Timer, Clock, CheckCircle2 } from "lucide-react";
+import { Timer, Clock, CheckCircle2 } from "@/components/ui/icons";
 
 interface StepCardProps {
   step: number;

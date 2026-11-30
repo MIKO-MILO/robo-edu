@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { User, Lock, Bell, LogOut, ShoppingCart, MapPin, CrownIcon, MessageSquareWarning, Star } from "lucide-react";
+import { User, Lock, Bell, LogOut, ShoppingCart, MapPin, CrownIcon, MessageSquareWarning, Star } from "@/components/ui/icons";
 import clsx from "clsx";
 
 export default function Sidebar() {

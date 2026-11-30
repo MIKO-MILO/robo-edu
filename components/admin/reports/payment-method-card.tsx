@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { QrCode, Building2, Wallet, CreditCard } from "lucide-react";
+import { QrCode, Building2, Wallet, CreditCard } from "@/components/ui/icons";
 import { formatNumber, formatRupiah } from "@/lib/utils";
 import type { PaymentMethodBreakdownItem } from "@/types";
 

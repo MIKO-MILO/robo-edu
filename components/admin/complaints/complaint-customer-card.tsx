@@ -1,5 +1,5 @@
 import * as React from "react";
-import { User, Mail, Phone } from "lucide-react";
+import { User, Mail, Phone } from "@/components/ui/icons";
 
 export interface ComplaintCustomerCardProps {
   customerName: string;

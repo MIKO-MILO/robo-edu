@@ -13,7 +13,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Edit2Icon, Trash2Icon, TicketIcon, EyeIcon } from "lucide-react";
+import { Edit2Icon, Trash2Icon, TicketIcon, EyeIcon } from "@/components/ui/icons";
 import { mapVoucherToPromoItem } from "@/types/voucher";
 import { VoucherCardMulti, VoucherTicketSingle } from "@/components/user/landing";
 import { cn } from "@/lib/utils";

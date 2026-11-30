@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Upload, X, Image as ImageIcon, Loader2, RefreshCw } from "lucide-react";
+import { Upload, X, Image as ImageIcon, Loader2, RefreshCw } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 

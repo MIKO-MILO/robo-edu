@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import type { LowStockItem } from "@/types";
-import { AlertTriangleIcon, XIcon, PackageIcon } from "lucide-react";
+import { AlertTriangleIcon, XIcon, PackageIcon } from "@/components/ui/icons";
 
 export interface LowStockBannerProps {
   items: LowStockItem[];

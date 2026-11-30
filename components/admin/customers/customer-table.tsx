@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Calendar, Phone, Eye, XCircle, ShoppingBag } from "lucide-react";
+import { Calendar, Phone, Eye, XCircle, ShoppingBag } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StatusBadge } from "@/components/admin/status-badge";

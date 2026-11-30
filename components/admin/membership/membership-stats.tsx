@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Users, Clock, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Users, Clock, AlertCircle, CheckCircle2 } from "@/components/ui/icons";
 import { ResellerKpiCard } from "./membership-kpi-card";
 import type { AdminMemberStats } from "./membership-list-types";
 

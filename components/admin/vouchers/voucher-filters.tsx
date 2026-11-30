@@ -5,7 +5,7 @@ import type { GetVouchersParams } from "@/lib/api/endpoints/vouchers";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { AdminSelect, type AdminSelectOption } from "@/components/admin/form/select";
-import { SearchIcon, RotateCcwIcon } from "lucide-react";
+import { SearchIcon, RotateCcwIcon } from "@/components/ui/icons";
 
 export interface VoucherFiltersProps {
   filters: GetVouchersParams;

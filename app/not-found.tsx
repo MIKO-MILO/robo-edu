@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Home, Search, Cpu } from "lucide-react";
+import { Home, Search, Cpu } from "@/components/ui/icons";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Trophy, Flame, PackageCheck, Award } from "lucide-react";
+import { Trophy, Flame, PackageCheck, Award } from "@/components/ui/icons";
 import { formatNumber, formatRupiah } from "@/lib/utils";
 import type { TopProductReportItem } from "@/types";
 

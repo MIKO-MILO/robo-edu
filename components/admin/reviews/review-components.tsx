@@ -13,7 +13,7 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { useRouter } from "next/navigation";
 import { DataTable, type ColumnDef, type DataTableFilter } from "@/components/admin/data-table";
 import { StarRating } from "@/components/ui/star-rating";

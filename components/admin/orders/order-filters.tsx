@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { SearchIcon } from "lucide-react";
+import { SearchIcon } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { ORDER_STATUS_TABS } from "./order-list-types";

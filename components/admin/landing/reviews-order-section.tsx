@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useCallback } from "react";
 import Link from "next/link";
-import { GripVertical, MessageSquare, ExternalLink, Loader2, AlertCircle, Star } from "lucide-react";
+import { GripVertical, MessageSquare, ExternalLink, Loader2, AlertCircle, Star } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";

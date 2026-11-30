@@ -24,7 +24,7 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
-import { PlusIcon, SaveIcon, XIcon, AlertCircleIcon, LayersIcon } from "lucide-react";
+import { PlusIcon, SaveIcon, XIcon, AlertCircleIcon, LayersIcon } from "@/components/ui/icons";
 
 export interface VariantEditorProps {
   productId?: UUID;

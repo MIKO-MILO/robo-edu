@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Image from"next/image";
-import { Bot, Sparkles, Smile, Cpu } from"lucide-react";
+import { Bot, Sparkles, Smile, Cpu } from "@/components/ui/icons";
 
 export default function MaskotProduct() {
  return (

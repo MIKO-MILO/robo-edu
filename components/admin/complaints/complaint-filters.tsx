@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Search, X } from "lucide-react";
+import { Search, X } from "@/components/ui/icons";
 import { AdminInput } from "@/components/admin/form/input";
 import { AdminSelect } from "@/components/admin/form/select";
 import { COMPLAINT_STATUS_TABS } from "./complaint-list-types";

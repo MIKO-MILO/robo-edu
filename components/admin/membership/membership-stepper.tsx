@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { Check } from "lucide-react";
+import { Check } from "@/components/ui/icons";
 import type { ResellerStatus } from "@/types/enums";
 
 interface Step {

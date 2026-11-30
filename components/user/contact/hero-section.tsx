@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Clock, Mail } from "lucide-react";
+import { Clock, Mail } from "@/components/ui/icons";
 
 export function ContactHeroSection() {
   return (

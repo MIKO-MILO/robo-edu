@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Play, X } from "lucide-react";
+import { Play, X } from "@/components/ui/icons";
 import { getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from "@/src/lib/landing/youtube";
 
 // ==========================================

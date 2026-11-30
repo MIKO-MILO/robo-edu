@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ShoppingBag, Calendar, Package } from "lucide-react";
+import { ShoppingBag, Calendar, Package } from "@/components/ui/icons";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { cn } from "@/lib/utils";
 import type { ResellerOrderSummary } from "./membership-list-types";

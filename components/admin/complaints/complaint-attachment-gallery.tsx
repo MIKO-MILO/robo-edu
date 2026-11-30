@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Images, Play, FileQuestion, Download, X } from "lucide-react";
+import { Images, Play, FileQuestion, Download, X } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import type { AdminComplaintAttachment } from "./complaint-list-types";
 

@@ -10,7 +10,7 @@ import {
   ArrowLeftIcon,
   AlertTriangleIcon,
   CheckCircle2Icon,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import type { ProductTypeFormValues } from "@/lib/validations/product-type";
 
 export default function EditProductTypePage({

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { CreditCard, Calendar, Package } from "lucide-react";
+import { CreditCard, Calendar, Package } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export interface MembershipPurchase {

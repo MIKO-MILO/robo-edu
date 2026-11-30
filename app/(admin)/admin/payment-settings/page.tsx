@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CreditCard } from "lucide-react";
+import { CreditCard } from "@/components/ui/icons";
 import { PaymentSection } from "@/components/admin/settings/payment-section";
 
 export default function PaymentSettingsPage() {

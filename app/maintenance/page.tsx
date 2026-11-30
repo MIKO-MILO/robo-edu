@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Wrench } from "lucide-react";
+import { Wrench } from "@/components/ui/icons";
 
 const POLL_INTERVAL_MS = 5000;
 

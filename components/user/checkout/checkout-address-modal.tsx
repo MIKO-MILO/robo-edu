@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { X, MapPin, Plus, Search, CheckCircle, Pencil } from "lucide-react";
+import { X, MapPin, Plus, Search, CheckCircle, Pencil } from "@/components/ui/icons";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import type { UserAddress } from "@/types/user";
 

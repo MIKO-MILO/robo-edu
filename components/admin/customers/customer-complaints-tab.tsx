@@ -1,6 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
-import { MessageSquareWarning, Calendar, ExternalLink, XCircle } from "lucide-react";
+import { MessageSquareWarning, Calendar, ExternalLink, XCircle } from "@/components/ui/icons";
 import { StatusBadge } from "@/components/admin/status-badge";
 import type { CustomerComplaintRow } from "./customer-list-types";
 

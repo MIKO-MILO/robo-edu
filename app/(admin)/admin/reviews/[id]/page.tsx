@@ -15,7 +15,7 @@ import {
   ShoppingBag,
   Eye,
   EyeOff,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { StarRating } from "@/components/ui/star-rating";
 import { ConfirmDeleteDialog } from "@/components/admin/confirm-delete-dialog";

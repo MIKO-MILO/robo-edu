@@ -10,7 +10,7 @@ import {
   Eye,
   ShoppingBag,
   Clock,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { AdminMemberRow } from "./membership-list-types";

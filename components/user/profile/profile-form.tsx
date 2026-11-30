@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Camera, Loader2, CheckCircle2, AlertCircle, X } from "lucide-react";
+import { Camera, Loader2, CheckCircle2, AlertCircle, X } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { ProfileField } from "./profile-field";
 import { TextareaField } from "./textarea-field";

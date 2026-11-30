@@ -1,5 +1,5 @@
 ﻿import { cn } from "@/lib/utils";
-import { Clock, CheckCircle2, XCircle, Ban, RotateCcw } from "lucide-react";
+import { Clock, CheckCircle2, XCircle, Ban, RotateCcw } from "@/components/ui/icons";
 import type { MembershipPurchaseStatus } from "@/types/enums";
 
 /**

@@ -1,6 +1,6 @@
 "use client";
 
-import { Package } from "lucide-react";
+import { Package } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import type { CartItemDetail } from "@/types/cart";
 import type { MembershipStatus } from "@/types/enums";

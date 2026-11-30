@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useCallback, Suspense, useTransition } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import { MessageSquareWarning, AlertCircle } from "lucide-react";
+import { MessageSquareWarning, AlertCircle } from "@/components/ui/icons";
 import {
   ComplaintStatsGrid,
   ComplaintFilters,

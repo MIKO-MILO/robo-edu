@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Copy, Check, ArrowRight } from "lucide-react";
+import { Copy, Check, ArrowRight } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { VoucherBadge } from "./voucher-badge";
 import { type VoucherPromoItem } from "@/types/voucher";

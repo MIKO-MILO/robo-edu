@@ -6,7 +6,7 @@ import { ProductStatusBadge } from "@/components/admin/products/product-status-b
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PackageIcon, SlidersHorizontalIcon } from "lucide-react";
+import { PackageIcon, SlidersHorizontalIcon } from "@/components/ui/icons";
 import { LOW_STOCK_THRESHOLD } from "@/lib/api/endpoints/inventory";
 import { cn } from "@/lib/utils";
 

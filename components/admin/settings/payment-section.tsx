@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { ExternalLink, CreditCard, ShieldCheck } from "lucide-react";
+import { ExternalLink, CreditCard, ShieldCheck } from "@/components/ui/icons";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { Button } from "@/components/ui/button";
 import { AdminToggleSwitch } from "@/components/ui/toggle-switch";

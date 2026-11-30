@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useState } from "react";
-import { Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { Quote, ChevronLeft, ChevronRight } from "@/components/ui/icons";
 import { StarRating } from "@/components/ui/star-rating";
 
 // ==========================================

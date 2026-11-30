@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Clock, Zap, Flame } from "lucide-react";
+import { Clock, Zap, Flame } from "@/components/ui/icons";
 import { formatNumber, formatRupiah } from "@/lib/utils";
 import type { PeakHourDataPoint } from "@/types";
 

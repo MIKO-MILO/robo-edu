@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Tag, X, CheckCircle2, AlertCircle, Ticket } from "lucide-react";
+import { Tag, X, CheckCircle2, AlertCircle, Ticket } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { ValidateVoucherResponseData } from "@/types/voucher";

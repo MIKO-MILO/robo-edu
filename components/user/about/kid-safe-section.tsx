@@ -1,4 +1,4 @@
-import { ShieldCheck, Zap, CheckCircle2, Heart } from "lucide-react";
+import { ShieldCheck, Zap, CheckCircle2, Heart } from "@/components/ui/icons";
 
 export function KidSafeSection() {
   const features = [

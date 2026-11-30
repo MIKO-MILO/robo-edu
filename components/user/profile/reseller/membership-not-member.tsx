@@ -1,5 +1,5 @@
 ﻿import Link from "next/link";
-import { CrownIcon, Tag, Truck } from "lucide-react";
+import { CrownIcon, Tag, Truck } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 
 /**

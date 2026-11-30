@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { X, Heart, ShoppingBag, PackageSearch } from "lucide-react";
+import { X, Heart, ShoppingBag, PackageSearch } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { WishlistItemCard } from "./wishlist-item-card";
 import { useWishlist } from "@/contexts/wishlist-context";

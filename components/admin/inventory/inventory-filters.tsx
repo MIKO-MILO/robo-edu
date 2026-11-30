@@ -10,7 +10,7 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
-import { SearchIcon, AlertTriangleIcon } from "lucide-react";
+import { SearchIcon, AlertTriangleIcon } from "@/components/ui/icons";
 import type { ProductStatus } from "@/types";
 
 export interface InventoryFiltersProps {

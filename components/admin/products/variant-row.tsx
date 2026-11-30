@@ -2,7 +2,7 @@ import React from "react";
 import type { ProductVariant, UUID } from "@/types";
 import { Button } from "@/components/ui/button";
 import { ProductStatusBadge } from "./product-status-badge";
-import { Edit2Icon, Trash2Icon } from "lucide-react";
+import { Edit2Icon, Trash2Icon } from "@/components/ui/icons";
 
 export type VariantItem = Pick<
   ProductVariant,

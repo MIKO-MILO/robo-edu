@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { Store, GraduationCap, CheckCircle2 } from "lucide-react";
+import { Store, GraduationCap, CheckCircle2 } from "@/components/ui/icons";
 
 export function ResellerCategorySection() {
   return (

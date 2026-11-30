@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Heart } from "lucide-react";
+import { Heart } from "@/components/ui/icons";
 import { Button, ButtonProps } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 

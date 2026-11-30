@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { SearchIcon, Filter } from "lucide-react";
+import { SearchIcon, Filter } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import {
   Select,

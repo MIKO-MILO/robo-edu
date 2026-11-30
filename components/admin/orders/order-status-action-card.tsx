@@ -12,7 +12,7 @@ import {
   AlertCircle,
   Edit3,
   Check,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { OrderStatus } from "@/types/enums";
