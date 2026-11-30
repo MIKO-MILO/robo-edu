@@ -29,6 +29,7 @@ services:
   redis:
     image: redis:7-alpine
     restart: unless-stopped
+    ports: ["6379:6379"]
     volumes:
       - redis_data:/data
     healthcheck:
@@ -80,6 +81,8 @@ services:
       # Override DATABASE_URL agar app container pakai hostname "mysql"
       # (bukan 127.0.0.1 yang hanya valid di lokal/XAMPP)
       DATABASE_URL: "mysql://roboedu:${DB_PASSWORD}@mysql:3306/roboedu"
+      REDIS_URL: "redis://redis:6379"
+      INTERNAL_APP_URL: "http://app:3000"
     depends_on:
       mysql:
         condition: service_healthy
