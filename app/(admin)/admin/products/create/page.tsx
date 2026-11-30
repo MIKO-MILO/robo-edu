@@ -25,7 +25,7 @@ import {
   type VideoItem,
 } from "@/components/admin/products";
 import { Button } from "@/components/ui/button";
-import { ArrowLeftIcon, CheckCircle2Icon, CheckIcon } from "lucide-react";
+import { ArrowLeftIcon, CheckCircle2Icon, CheckIcon } from "@/components/ui/icons";
 import type {
   ProductDetail,
   CreateVariantRequestBody,

@@ -19,7 +19,7 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
-import { SaveIcon, RefreshCwIcon } from "lucide-react";
+import { SaveIcon, RefreshCwIcon } from "@/components/ui/icons";
 
 export interface ProductFormProps {
   defaultValues?: Partial<ProductFormValues>;

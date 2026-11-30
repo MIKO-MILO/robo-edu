@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ExternalLink, MessageCircle, Mail } from "lucide-react";
+import { ExternalLink, MessageCircle, Mail } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { SocialMediaContact } from "@/types";

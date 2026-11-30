@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConfirmModal } from "@/components/ui/confirm-modal";
 import { Pagination } from "@/components/ui/pagination";
-import { PlusIcon, AlertTriangleIcon } from "lucide-react";
+import { PlusIcon, AlertTriangleIcon } from "@/components/ui/icons";
 import type { GetProductsParams } from "@/lib/api/endpoints/products";
 import type { ProductListItem, UUID, ProductStatus } from "@/types";
 

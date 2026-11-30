@@ -27,7 +27,7 @@ import {
   User,
   LogOut,
   ChevronsUpDown,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { ConfirmDeleteDialog } from "@/components/admin/confirm-delete-dialog";

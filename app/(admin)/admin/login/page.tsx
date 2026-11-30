@@ -11,7 +11,7 @@ import {
   LockIcon,
   MailIcon,
   ArrowRightIcon,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 function AdminLoginForm() {
   const router = useRouter();

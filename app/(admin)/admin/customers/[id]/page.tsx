@@ -9,7 +9,7 @@ import {
   Star,
   UserX,
   AlertTriangle,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Button, BackButton } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {

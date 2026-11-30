@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Clock, PackageCheck, XCircle, RotateCcw, AlertCircle } from "lucide-react";
+import { CheckCircle2, Clock, PackageCheck, XCircle, RotateCcw, AlertCircle } from "@/components/ui/icons";
 import { formatNumber, formatRupiah } from "@/lib/utils";
 import type { OrderStatusBreakdownItem } from "@/types";
 

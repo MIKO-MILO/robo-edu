@@ -1,6 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
-import { User, Mail, Phone, ExternalLink } from "lucide-react";
+import { User, Mail, Phone, ExternalLink } from "@/components/ui/icons";
 import { OrderInfoCard } from "./order-info-card";
 
 export interface OrderCustomerInfo {

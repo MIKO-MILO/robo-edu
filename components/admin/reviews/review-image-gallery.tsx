@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Images, X } from "lucide-react";
+import { Images, X } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export interface ReviewImage {

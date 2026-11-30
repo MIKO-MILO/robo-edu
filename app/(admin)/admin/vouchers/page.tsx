@@ -6,7 +6,7 @@ import { useVouchers, useDeleteVoucher } from "@/hooks/admin/vouchers";
 import { VoucherFilters, VoucherList } from "@/components/admin/vouchers";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PlusIcon, AlertTriangleIcon } from "lucide-react";
+import { PlusIcon, AlertTriangleIcon } from "@/components/ui/icons";
 import type { GetVouchersParams } from "@/lib/api/endpoints/vouchers";
 import type { Voucher, UUID } from "@/types";
 

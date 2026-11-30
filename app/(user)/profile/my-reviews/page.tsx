@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState, Suspense } from "react";
 import Link from "next/link";
-import { Star, Calendar, Package, Loader2, AlertCircle, InboxIcon } from "lucide-react";
+import { Star, Calendar, Package, Loader2, AlertCircle, InboxIcon } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
 

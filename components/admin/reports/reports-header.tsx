@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Download, RefreshCw, FileText, Sparkles } from "lucide-react";
+import { Download, RefreshCw, FileText, Sparkles } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 
 export interface ReportsHeaderProps {

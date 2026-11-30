@@ -10,7 +10,7 @@ import {
   RefreshCw,
   AlertTriangleIcon,
   Sparkles,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 import { useDashboardSummary } from "@/hooks/admin/dashboard";
 import {

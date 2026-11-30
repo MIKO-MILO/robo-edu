@@ -9,7 +9,7 @@
  */
 
 import React, { useRef, useState } from "react";
-import { Globe, Loader2 } from "lucide-react";
+import { Globe, Loader2 } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export interface LandingFeaturedToggleProps {

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Trophy, Flame, ChevronRight, PackageCheck } from "lucide-react";
+import { Trophy, Flame, ChevronRight, PackageCheck } from "@/components/ui/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { formatNumber, formatRupiah, cn } from "@/lib/utils";
 import type { Money, UUID } from "@/types";

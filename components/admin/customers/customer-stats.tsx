@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Users, UserCheck, Award, Clock } from "lucide-react";
+import { Users, UserCheck, Award, Clock } from "@/components/ui/icons";
 import { CustomerKpiCard } from "./customer-kpi-card";
 import type { CustomerStats } from "./customer-list-types";
 

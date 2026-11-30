@@ -20,7 +20,7 @@ import {
   MessageSquareWarning,
   RefreshCcw,
   Loader2,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import type { OrderListItem, OrderStatus } from "@/types";
 
 export interface OrderCardProps {

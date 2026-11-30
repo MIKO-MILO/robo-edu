@@ -11,7 +11,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { SaveIcon, RefreshCwIcon } from "lucide-react";
+import { SaveIcon, RefreshCwIcon } from "@/components/ui/icons";
 
 export interface CategoryFormProps {
   defaultValues?: Partial<CategoryFormValues>;

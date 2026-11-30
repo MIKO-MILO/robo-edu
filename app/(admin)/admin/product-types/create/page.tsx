@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCreateProductType } from "@/hooks/admin/product-types";
 import { ProductTypeForm } from "@/components/admin/product-types";
 import { Button } from "@/components/ui/button";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon } from "@/components/ui/icons";
 import type { ProductTypeFormValues } from "@/lib/validations/product-type";
 
 export default function CreateProductTypePage() {

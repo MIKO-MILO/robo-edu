@@ -2,7 +2,7 @@
 
 import { useState, useCallback } from "react";
 import Cropper, { type Area } from "react-easy-crop";
-import { Loader2, ZoomIn, ZoomOut, RotateCcw, Check, X } from "lucide-react";
+import { Loader2, ZoomIn, ZoomOut, RotateCcw, Check, X } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

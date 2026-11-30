@@ -1,5 +1,5 @@
 import * as React from "react";
-import { MessageSquareWarning, Inbox, Clock, CheckCircle2 } from "lucide-react";
+import { MessageSquareWarning, Inbox, Clock, CheckCircle2 } from "@/components/ui/icons";
 import type { ComplaintStats } from "./complaint-list-types";
 
 interface ComplaintKpiCardProps {

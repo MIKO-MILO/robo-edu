@@ -10,7 +10,7 @@ import React, {
 } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Star, RefreshCw, AlertCircle } from "lucide-react";
+import { Star, RefreshCw, AlertCircle } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { AdminSelect } from "@/components/admin/form/select";
 import { ConfirmDeleteDialog } from "@/components/admin/confirm-delete-dialog";

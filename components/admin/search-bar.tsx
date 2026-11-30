@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Search, X, Package, Layers, Tag, ShoppingCart, Users, Award } from "lucide-react";
+import { Search, X, Package, Layers, Tag, ShoppingCart, Users, Award } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 // ─── Navigation targets ───────────────────────────────────────────────────────

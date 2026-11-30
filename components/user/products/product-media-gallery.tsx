@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { ArrowLeft, ArrowRight, PlayCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, PlayCircle } from "@/components/ui/icons";
 import { ProductImage } from "@/components/ui/product-image";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

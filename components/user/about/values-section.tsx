@@ -1,4 +1,4 @@
-import { Lightbulb, Search, BookOpen } from "lucide-react";
+import { Lightbulb, Search, BookOpen } from "@/components/ui/icons";
 import { ValueCard } from "./value-card";
 
 export function AboutValuesSection() {

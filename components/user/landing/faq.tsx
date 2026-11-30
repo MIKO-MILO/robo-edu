@@ -2,7 +2,7 @@
 
 import { useState, useId } from "react";
 import Image from "next/image";
-import { ChevronDown, HelpCircle, type LucideIcon } from "lucide-react";
+import { ChevronDown, HelpCircle, type LucideIcon } from "@/components/ui/icons";
 
 // ==========================================
 // 1. TYPE DEFINITIONS & CONFIGS

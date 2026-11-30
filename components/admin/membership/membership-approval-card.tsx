@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Gavel, CheckCircle2, XCircle, Info, Clock, ShieldCheck } from "lucide-react";
+import { Gavel, CheckCircle2, XCircle, Info, Clock, ShieldCheck } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import type { ResellerStatus } from "@/types/enums";

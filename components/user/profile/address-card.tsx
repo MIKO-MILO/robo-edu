@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin, Pencil, Trash2, Star } from "lucide-react";
+import { MapPin, Pencil, Trash2, Star } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 
 export interface AddressData {

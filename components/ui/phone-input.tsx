@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search } from "@/components/ui/icons";
 
 export interface Country {
   code: string;   // ISO 3166-1 alpha-2, e.g. "ID"

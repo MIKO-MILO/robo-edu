@@ -7,7 +7,7 @@ import {
   ChevronUp,
   ChevronDown as ChevronDownIcon,
   GripVertical,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { AdminInput } from "@/components/admin/form/input";
 import { AdminTextarea } from "@/components/admin/form/textarea";

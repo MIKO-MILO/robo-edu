@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Sparkle } from "lucide-react";
+import { Sparkle } from "@/components/ui/icons";
 
 export function OurStorySection() {
   return (

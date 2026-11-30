@@ -16,7 +16,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import {
   CheckoutPaymentMethodSelector,

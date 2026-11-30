@@ -27,7 +27,7 @@ import {
 } from "@/components/admin/products";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeftIcon, AlertTriangleIcon, CheckCircle2Icon } from "lucide-react";
+import { ArrowLeftIcon, AlertTriangleIcon, CheckCircle2Icon } from "@/components/ui/icons";
 import type {
   CreateVariantRequestBody,
   UpdateVariantRequestBody,

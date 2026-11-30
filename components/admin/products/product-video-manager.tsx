@@ -13,7 +13,7 @@ import {
   PlayIcon,
   PauseIcon,
   FilmIcon,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types

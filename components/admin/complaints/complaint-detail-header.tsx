@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Calendar, MessageSquareWarning } from "lucide-react";
+import { ArrowLeft, Calendar, MessageSquareWarning } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/admin/status-badge";
 import type { ComplaintStatus } from "@/types/enums";

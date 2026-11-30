@@ -8,7 +8,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Truck, CheckCircle2, Clock, MapPin, Copy, Check } from "lucide-react";
+import { Truck, CheckCircle2, Clock, MapPin, Copy, Check } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { ShipmentStatus } from "@/types";
 

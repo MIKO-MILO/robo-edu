@@ -6,7 +6,7 @@ import { useVoucher } from "@/hooks/admin/vouchers";
 import { VoucherForm } from "@/components/admin/vouchers";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { AlertTriangleIcon, ArrowLeftIcon } from "lucide-react";
+import { AlertTriangleIcon, ArrowLeftIcon } from "@/components/ui/icons";
 import type { UUID } from "@/types";
 
 interface EditVoucherPageProps {

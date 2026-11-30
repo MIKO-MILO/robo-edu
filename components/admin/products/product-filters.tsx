@@ -6,7 +6,7 @@ import type { GetProductsParams } from "@/lib/api/endpoints/products";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { AdminSelect, type AdminSelectOption } from "@/components/admin/form/select";
-import { SearchIcon, RotateCcwIcon } from "lucide-react";
+import { SearchIcon, RotateCcwIcon } from "@/components/ui/icons";
 
 export interface ProductFiltersProps {
   filters: GetProductsParams;

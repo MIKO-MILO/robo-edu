@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, History } from "lucide-react";
+import { ChevronLeft, ChevronRight, History } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { MembershipPurchaseStatusBadge } from "./membership-purchase-status-badge";
 import type { MembershipPurchase } from "@/types";

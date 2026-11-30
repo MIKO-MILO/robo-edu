@@ -12,7 +12,7 @@ import {
   ArrowDownIcon,
   ImageIcon,
   AlertCircleIcon,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export type ImageItem = Pick<
   ProductImage,

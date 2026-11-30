@@ -3,7 +3,7 @@
 import HeroRobot from "@/components/user/landing/robot";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Play } from "@/components/ui/icons";
 import { useState, useEffect } from "react";
 
 export interface HeroSectionProps {

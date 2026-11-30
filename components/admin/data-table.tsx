@@ -9,7 +9,7 @@ import {
   ArrowDown,
   Inbox,
   Filter,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";

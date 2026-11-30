@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { BarChart3, TrendingUp, Calendar, ArrowUpRight } from "lucide-react";
+import { BarChart3, TrendingUp, Calendar, ArrowUpRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { formatRupiah, formatNumber } from "@/lib/utils";
 import type { SalesReportPoint } from "@/types";

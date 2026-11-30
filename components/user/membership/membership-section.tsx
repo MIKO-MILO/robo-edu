@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Check, ArrowRight, Star, Heart } from "lucide-react";
+import { Check, ArrowRight, Star, Heart } from "@/components/ui/icons";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";

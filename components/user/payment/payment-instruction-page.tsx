@@ -33,7 +33,7 @@ import {
   RotateCcw,
   ArrowLeftRight,
   X,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {

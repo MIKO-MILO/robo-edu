@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { AlertTriangle, ChevronRight, Package, ShieldAlert } from "lucide-react";
+import { AlertTriangle, ChevronRight, Package, ShieldAlert } from "@/components/ui/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { StatusBadge } from "@/components/admin/status-badge";

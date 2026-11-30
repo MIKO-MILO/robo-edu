@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { StarRating } from "@/components/ui/star-rating";
-import { Star, CheckCircle2, Loader2, AlertTriangle, ChevronRight } from "lucide-react";
+import { Star, CheckCircle2, Loader2, AlertTriangle, ChevronRight } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 // ── Types ─────────────────────────────────────────────────────────────────────

@@ -13,7 +13,7 @@ import {
   BadgeCheck,
   ArrowLeft,
   ArrowRight,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { ProductImage } from "@/components/ui/product-image";
 import { ProductCard } from "@/components/ui/product-card";
 import { WishlistButton } from "@/components/ui/wishlist-button";

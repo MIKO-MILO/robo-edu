@@ -12,7 +12,7 @@ import {
   LayersIcon,
   CheckCircle2Icon,
   XCircleIcon,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export interface CategoryTableProps {
   data: Category[];

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { VoucherCardMulti } from "./voucher-card-multi";
 import { VoucherTicketSingle } from "./voucher-ticket-single";

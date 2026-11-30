@@ -9,7 +9,7 @@ import {
   Calendar,
   User,
   ExternalLink,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";

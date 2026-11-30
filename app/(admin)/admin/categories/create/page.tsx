@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCreateCategory } from "@/hooks/admin/categories";
 import { CategoryForm } from "@/components/admin/categories";
 import { Button } from "@/components/ui/button";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon } from "@/components/ui/icons";
 import type { CategoryFormValues } from "@/lib/validations/category";
 
 export default function CreateCategoryPage() {

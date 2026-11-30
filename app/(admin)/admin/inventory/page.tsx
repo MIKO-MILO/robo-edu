@@ -17,7 +17,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
-import { AlertTriangleIcon } from "lucide-react";
+import { AlertTriangleIcon } from "@/components/ui/icons";
 import type { InventoryVariantRow, UUID } from "@/types";
 import type { ProductStatus } from "@/types/enums";
 import type { GetInventoryParams } from "@/lib/api/endpoints/inventory";

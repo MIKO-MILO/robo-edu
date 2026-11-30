@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import { Search, ArrowRight } from "lucide-react";
+import { Search, ArrowRight } from "@/components/ui/icons";
 
 export interface SearchBarProps {
   value?: string;

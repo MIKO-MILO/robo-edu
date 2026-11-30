@@ -9,7 +9,7 @@ import {
   Building2,
   Mail,
   Phone,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import type { UserAddress } from "@/types/user";
 
 export interface CustomerProfileCardProps {

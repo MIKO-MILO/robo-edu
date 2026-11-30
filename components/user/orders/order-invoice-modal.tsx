@@ -9,7 +9,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { FileText, Download, CheckCircle2 } from "lucide-react";
+import { FileText, Download, CheckCircle2 } from "@/components/ui/icons";
 import { OrderStatus } from "@/types";
 
 export interface InvoiceItem {

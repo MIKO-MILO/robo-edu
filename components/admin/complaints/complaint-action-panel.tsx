@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Loader2, ShieldAlert, Save } from "lucide-react";
+import { Loader2, ShieldAlert, Save } from "@/components/ui/icons";
 import {
   Dialog,
   DialogContent,

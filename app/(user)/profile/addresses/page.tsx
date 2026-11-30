@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Plus, Loader2, MapPin } from "lucide-react";
+import { Plus, Loader2, MapPin } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { AddressCard, type AddressData } from "@/components/user/profile/address-card";
 import { AddressForm, type AddressFormData } from "@/components/user/profile/address-form";
