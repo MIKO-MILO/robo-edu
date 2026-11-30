@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Package, ShoppingCart, Banknote } from "lucide-react";
+import { Package, ShoppingCart, Banknote } from "@/components/ui/icons";
 
 export interface ComplaintOrderInfoCardProps {
   productName: string;

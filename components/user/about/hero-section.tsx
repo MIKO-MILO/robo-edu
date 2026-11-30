@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Zap, Bot } from "lucide-react";
+import { ArrowRight, Zap, Bot } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 
 export function AboutHeroSection() {

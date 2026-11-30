@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { AdminInput } from "@/components/admin/form/input";
 import { AdminTextarea } from "@/components/admin/form/textarea";
 import { AdminSelect } from "@/components/admin/form/select";
-import { SaveIcon, ArrowLeftIcon, Loader2Icon, EyeIcon } from "lucide-react";
+import { SaveIcon, ArrowLeftIcon, Loader2Icon, EyeIcon } from "@/components/ui/icons";
 import type { Voucher, CreateVoucherRequestBody, UpdateVoucherRequestBody } from "@/types";
 import { mapVoucherToPromoItem } from "@/types/voucher";
 import { VoucherCardMulti, VoucherTicketSingle } from "@/components/user/landing";

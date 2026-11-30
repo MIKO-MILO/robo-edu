@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { AdminInput } from "@/components/admin/form/input";
 import { toast } from "@/components/admin/use-toast";

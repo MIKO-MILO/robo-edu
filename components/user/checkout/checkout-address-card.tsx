@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin, ChevronRight } from "lucide-react";
+import { MapPin, ChevronRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import type { UserAddress } from "@/types/user";
 

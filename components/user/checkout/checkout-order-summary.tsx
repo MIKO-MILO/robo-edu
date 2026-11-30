@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ShieldCheck, Package, Mail } from "lucide-react";
+import { ArrowRight, ShieldCheck, Package, Mail } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import type { CheckoutSummary } from "@/types/order";
 import {

@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import React from "react";
-import { ShieldCheck, Cpu, Sparkles, BookOpen } from "lucide-react";
+import { ShieldCheck, Cpu, Sparkles, BookOpen } from "@/components/ui/icons";
 
 export interface InfoCardItem {
   id: string | number;

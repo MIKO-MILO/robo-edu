@@ -12,7 +12,7 @@ import {
   Trash2Icon,
   CheckCircle2Icon,
   XCircleIcon,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export interface ProductTypeTableProps {
   data: ProductType[];

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, MailCheck } from "lucide-react";
+import { ArrowLeft, MailCheck } from "@/components/ui/icons";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");

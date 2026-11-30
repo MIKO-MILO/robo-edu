@@ -10,7 +10,7 @@ import { OrderTrackingModal, type TrackingStep } from "@/components/user/orders/
 import { downloadOrderReceiptPdf, type ReceiptItem } from "@/components/user/orders/order-invoice-modal";
 import { OrderReviewModal } from "@/components/user/orders/order-review-modal";
 import { Pagination } from "@/components/ui/pagination";
-import { Search, CheckCircle, Loader2, AlertCircle } from "lucide-react";
+import { Search, CheckCircle, Loader2, AlertCircle } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import type { OrderStatus, ShipmentStatus } from "@/types";
 

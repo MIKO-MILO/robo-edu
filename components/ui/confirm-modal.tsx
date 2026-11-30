@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AlertTriangle, Trash2, Info, CheckCircle, XCircle, Loader2 } from "lucide-react";
+import { AlertTriangle, Trash2, Info, CheckCircle, XCircle, Loader2 } from "@/components/ui/icons";
 import {
   Dialog,
   DialogContent,

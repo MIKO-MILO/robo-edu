@@ -9,7 +9,7 @@ import {
   Ban,
   CheckCircle2,
   Loader2,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Button, BackButton, buttonVariants } from "@/components/ui/button";
 import { StatusBadge } from "@/components/admin/status-badge";
 import type { MembershipStatus } from "@/types/enums";

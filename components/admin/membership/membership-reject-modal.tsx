@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AlertTriangle, X } from "lucide-react";
+import { AlertTriangle, X } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export type RejectReason =

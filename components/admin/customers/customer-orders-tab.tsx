@@ -9,7 +9,7 @@ import {
   Truck,
   CreditCard,
   XCircle,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { cn } from "@/lib/utils";

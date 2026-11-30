@@ -10,7 +10,7 @@ import {
   AlertCircle,
   Paperclip,
   ExternalLink,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/admin/status-badge";
 

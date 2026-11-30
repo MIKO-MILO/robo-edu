@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Calendar, User } from "lucide-react";
+import { Calendar, User } from "@/components/ui/icons";
 import { BackButton, buttonVariants } from "@/components/ui/button";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { cn } from "@/lib/utils";

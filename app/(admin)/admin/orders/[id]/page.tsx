@@ -1,7 +1,7 @@
 "use client";
 
 import React, { use, useEffect, useState } from "react";
-import { RefreshCw, AlertTriangle, Plus, Loader2 } from "lucide-react";
+import { RefreshCw, AlertTriangle, Plus, Loader2 } from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

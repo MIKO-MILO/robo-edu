@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { AlertCircle, RefreshCcw } from "lucide-react";
+import { AlertCircle, RefreshCcw } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import {
   MembershipNotMember,

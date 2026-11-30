@@ -18,7 +18,7 @@ import {
   PlusIcon,
   PackageIcon,
   AlertTriangleIcon,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import type { UUID, AdjustMode } from "@/types";
 
 export interface AdjustTargetVariant {

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { PlusCircle, ShoppingBag, Layers, BarChart3, Users, Ticket } from "lucide-react";
+import { PlusCircle, ShoppingBag, Layers, BarChart3, Users, Ticket } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export interface QuickActionItem {

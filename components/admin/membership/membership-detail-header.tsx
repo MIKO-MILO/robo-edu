@@ -10,7 +10,7 @@ import {
   Calendar,
   ChevronRight,
   Shield,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { BackButton, Button, buttonVariants } from "@/components/ui/button";
 import type { ResellerStatus } from "@/types/enums";

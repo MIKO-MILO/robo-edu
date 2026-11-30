@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ShoppingCart, Clock, Truck, CheckCircle2 } from "lucide-react";
+import { ShoppingCart, Clock, Truck, CheckCircle2 } from "@/components/ui/icons";
 import { OrderKpiCard } from "./order-kpi-card";
 import type { OrderStats } from "./order-list-types";
 

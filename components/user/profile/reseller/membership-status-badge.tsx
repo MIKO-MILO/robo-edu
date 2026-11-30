@@ -1,5 +1,5 @@
 ﻿import { cn } from "@/lib/utils";
-import { CheckCircle2, CircleDashed } from "lucide-react";
+import { CheckCircle2, CircleDashed } from "@/components/ui/icons";
 import type { MembershipStatus } from "@/types/enums";
 
 /**

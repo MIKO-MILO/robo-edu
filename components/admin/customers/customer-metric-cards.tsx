@@ -1,5 +1,5 @@
 import * as React from "react";
-import { CircleDollarSign, ShoppingBag, TrendingUp, Calendar } from "lucide-react";
+import { CircleDollarSign, ShoppingBag, TrendingUp, Calendar } from "@/components/ui/icons";
 import { CustomerKpiCard } from "./customer-kpi-card";
 
 export interface CustomerMetricCardsProps {

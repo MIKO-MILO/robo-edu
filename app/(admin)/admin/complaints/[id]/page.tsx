@@ -3,7 +3,7 @@
 import React, { use, useState, useEffect } from "react";
 import { toast } from "@/components/admin/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle } from "@/components/ui/icons";
 import {
   ComplaintDetailHeader,
   ComplaintOrderInfoCard,

@@ -6,7 +6,7 @@ import { useCategory, useUpdateCategory } from "@/hooks/admin/categories";
 import { CategoryForm } from "@/components/admin/categories";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeftIcon, AlertTriangleIcon, CheckCircle2Icon } from "lucide-react";
+import { ArrowLeftIcon, AlertTriangleIcon, CheckCircle2Icon } from "@/components/ui/icons";
 import type { CategoryFormValues } from "@/lib/validations/category";
 
 export default function EditCategoryPage({

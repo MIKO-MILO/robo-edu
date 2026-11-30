@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { PackageOpen, ArrowRight, RotateCcw } from "lucide-react";
+import { PackageOpen, ArrowRight, RotateCcw } from "@/components/ui/icons";
 import { OrderTabKey } from "./order-status-tabs";
 
 export interface OrderEmptyStateProps {

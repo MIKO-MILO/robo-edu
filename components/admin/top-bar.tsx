@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, Bell, Bot } from "lucide-react";
+import { Menu, Bell, Bot } from "@/components/ui/icons";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { AdminSearchBar } from "@/components/admin/search-bar";
 import { cn } from "@/lib/utils";

@@ -2,7 +2,7 @@
 
 import Image from"next/image";
 import Link from"next/link";
-import { Check, ArrowRight } from"lucide-react";
+import { Check, ArrowRight } from "@/components/ui/icons";
 import { buttonVariants } from"@/components/ui/button";
 import { cn } from"@/lib/utils";
 

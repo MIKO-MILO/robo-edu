@@ -4,7 +4,7 @@ import { ProductStatusBadge } from "./product-status-badge";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Edit2Icon, Trash2Icon, PackageIcon, ChevronDownIcon } from "lucide-react";
+import { Edit2Icon, Trash2Icon, PackageIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export interface ProductTableProps {

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { Link as LinkIcon } from "lucide-react";
+import { Link as LinkIcon } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { AdminInput } from "@/components/admin/form/input";
 import { AdminTextarea } from "@/components/admin/form/textarea";

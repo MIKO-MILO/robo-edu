@@ -11,7 +11,7 @@ import {
   AlertTriangle,
   ImagePlus,
   X,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { StarRating } from "@/components/ui/star-rating";

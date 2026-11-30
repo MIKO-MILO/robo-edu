@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ShieldCheck, CalendarClock, Tag, Truck, AlertTriangle, RotateCcw, ArrowRight } from "lucide-react";
+import { ShieldCheck, CalendarClock, Tag, Truck, AlertTriangle, RotateCcw, ArrowRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { MembershipStatusBadge } from "./membership-status-badge";
 import type { MembershipPurchase } from "@/types";

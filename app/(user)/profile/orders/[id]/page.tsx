@@ -8,7 +8,7 @@ import {
   CheckCircle2, Clock, MapPinIcon, Copy, Check,
   Loader2, AlertCircle, Receipt, PackageCheck,
   MessageSquareWarning, RefreshCcw, Star
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { OrderStatusBadge } from "@/components/user/orders/order-status-badge";
 import type { OrderStatus } from "@/types";

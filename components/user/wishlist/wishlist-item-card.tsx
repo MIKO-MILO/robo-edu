@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Trash2, ExternalLink } from "lucide-react";
+import { Trash2, ExternalLink } from "@/components/ui/icons";
 import { ProductImage } from "@/components/ui/product-image";
 import { cn } from "@/lib/utils";
 import type { WishlistItemDetail } from "@/types";

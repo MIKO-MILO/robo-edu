@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Copy, Check, ArrowRight } from "lucide-react";
+import { Copy, Check, ArrowRight } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 interface VoucherCopyButtonProps {

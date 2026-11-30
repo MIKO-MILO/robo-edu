@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Layers, PieChart, Tag } from "lucide-react";
+import { Layers, PieChart, Tag } from "@/components/ui/icons";
 import { formatNumber, formatRupiah } from "@/lib/utils";
 import type { CategorySalesReportItem } from "@/types";
 

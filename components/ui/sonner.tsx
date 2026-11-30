@@ -7,7 +7,7 @@ import {
   AlertTriangle,
   Info,
   Loader2,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 function Toaster({ ...props }: ToasterProps) {
   return (

@@ -9,7 +9,7 @@ import {
   Users,
   CheckCircle2,
   Clock,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { StatCard } from "@/components/admin/dashboard/stat-card";
 import { formatRupiah, formatNumber } from "@/lib/utils";
 import type { SalesMetricsOverview } from "@/types";

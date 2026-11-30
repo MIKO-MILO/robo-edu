@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Star, Calendar, XCircle } from "lucide-react";
+import { Star, Calendar, XCircle } from "@/components/ui/icons";
 import { StatusBadge } from "@/components/admin/status-badge";
 import type { CustomerReviewRow } from "./customer-list-types";
 

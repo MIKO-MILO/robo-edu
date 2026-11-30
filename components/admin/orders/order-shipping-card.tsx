@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Truck, MapPin, Phone, User } from "lucide-react";
+import { Truck, MapPin, Phone, User } from "@/components/ui/icons";
 import { OrderInfoCard } from "./order-info-card";
 import type { OrderShippingSnapshot } from "./order-list-types";
 

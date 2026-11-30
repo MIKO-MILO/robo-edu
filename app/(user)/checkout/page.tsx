@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, MapPin, Package, Truck, FileText, Info, Loader2, AlertCircle } from "lucide-react";
+import { ArrowLeft, MapPin, Package, Truck, FileText, Info, Loader2, AlertCircle } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 
 import { CheckoutSectionHeader } from "@/components/user/checkout/checkout-section-header";

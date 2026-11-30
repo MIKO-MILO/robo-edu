@@ -1,5 +1,5 @@
 import * as React from "react";
-import { CreditCard } from "lucide-react";
+import { CreditCard } from "@/components/ui/icons";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { OrderInfoCard } from "./order-info-card";
 import type { PaymentStatus } from "@/types/enums";

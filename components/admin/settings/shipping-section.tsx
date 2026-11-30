@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { settingsService } from "@/lib/api/services/settings.service";
 import { toast } from "@/components/admin/use-toast";
 import { http } from "@/lib/api/base-client";
-import { Truck, CheckCircle2 } from "lucide-react";
+import { Truck, CheckCircle2 } from "@/components/ui/icons";
 
 interface ShippingProvider {
   provider_id: string;

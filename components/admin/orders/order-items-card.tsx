@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Package, Tag } from "lucide-react";
+import { Package, Tag } from "@/components/ui/icons";
 import { OrderInfoCard } from "./order-info-card";
 import type { OrderLineItem, OrderPricingSummary } from "./order-list-types";
 
