@@ -24,10 +24,6 @@ const adminInputVariants = cva(
       hasRightIcon: {
         true: "",
       },
-      neo: {
-        true: "shadow-sm",
-        false: "",
-      },
     },
     compoundVariants: [
       { inputSize: "sm", hasLeftIcon: true, className: "pl-9" },
@@ -40,7 +36,6 @@ const adminInputVariants = cva(
     defaultVariants: {
       variant: "default",
       inputSize: "md",
-      neo: false,
     },
   }
 );
@@ -68,7 +63,6 @@ export const AdminInput = React.forwardRef<HTMLInputElement, AdminInputProps>(
       inputSize,
       leftIcon,
       rightIcon,
-      neo,
       id,
       disabled,
       ...props
@@ -108,7 +102,6 @@ export const AdminInput = React.forwardRef<HTMLInputElement, AdminInputProps>(
                 inputSize,
                 hasLeftIcon: !!leftIcon,
                 hasRightIcon: !!rightIcon,
-                neo,
                 className,
               })
             )}

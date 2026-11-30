@@ -4,7 +4,19 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done (implemented 2026-11-30)
+
+## Implementation Notes
+
+- `globals.css`: semua 8 sidebar vars (`:root`) diganti hex selaras token proyek — `--sidebar: #F3EFE4`, `--sidebar-foreground: #3D2900`, `--sidebar-primary: #2483D0`, `--sidebar-accent: #ECEAE6`, `--sidebar-border: #3D2900`, `--sidebar-ring: #2483D0`. Blok `.dark` sengaja dibiarkan oklch (dark mode belum dipakai).
+- `components/admin/ui/` dibuat dengan 7 komponen + `index.ts` (barrel export).
+- `AdminButton` = `forwardRef` wrapper `Button` dengan default `neo={false}`; `Button` asli tidak diubah.
+- `AdminActionMenu` memakai `render=` prop Base UI (bukan `asChild`); label section "Aksi" sebagai `<div>` biasa.
+- `AdminTableShell` generik (`<T>`) dengan `renderRow(row, displayNo)`, kolom `No.` otomatis (`(page - 1) * pageSize + idx + 1`), skeleton, empty state `Inbox`, footer slot, plus helper `AdminTableRow`/`AdminTableCell`.
+- `AdminStatusDotBadge` men-cover semua enum status (Product, Order, Payment, Membership, Review, Complaint, Shipment, EmailLog) + fallback muted untuk status tak dikenal.
+- Cleanup call site `neo`: dicek via grep — `neo={false}` di `voucher-form.tsx` dan `complaint-action-panel.tsx` ternyata dipasang pada `Button`/`StatusBadge`, bukan `AdminInput`/`AdminTextarea`, jadi tidak ada call site form yang perlu diubah. Variant `neo` dihapus dari CVA kedua form component.
+- Verifikasi: `npx tsc --noEmit` clean; grep `font-heading|neo-shadow|shadow-xs|border-2` di `components/admin/ui/` = 0 match; `StatusBadge` dan `StatCard` lama tidak tersentuh.
+
 
 ## A. Design Token Cleanup (`globals.css`)
 
@@ -91,11 +103,11 @@ Di `components/admin/form/input.tsx` dan `components/admin/form/textarea.tsx`, v
 
 ## Acceptance Criteria
 
-- [ ] `globals.css` sidebar vars diperbaiki — sidebar background krem, bukan putih oklch
-- [ ] `AdminCard`, `AdminPageHeader`, `AdminStatCard`, `AdminActionMenu`, `AdminTableShell`, `AdminStatusDotBadge`, `AdminButton` tersedia di `components/admin/ui/`
-- [ ] Semua komponen baru menggunakan `font-body` (Outfit) — tidak ada `font-heading` di dalamnya
-- [ ] Tidak ada `neo-shadow`, `neo-shadow-hover`, `neo-shadow-icon` di komponen-komponen baru
-- [ ] `AdminButton` default `neo={false}` tanpa mengubah `Button` asli
-- [ ] `AdminInput` dan `AdminTextarea` tidak lagi punya prop `neo`
-- [ ] TypeScript tidak ada error baru
-- [ ] Komponen lama (`StatCard`, `StatusBadge` dengan `neo` prop, dsb) tetap ada dan berfungsi — tidak ada breaking change di tiket ini
+- [x] `globals.css` sidebar vars diperbaiki — sidebar background krem, bukan putih oklch
+- [x] `AdminCard`, `AdminPageHeader`, `AdminStatCard`, `AdminActionMenu`, `AdminTableShell`, `AdminStatusDotBadge`, `AdminButton` tersedia di `components/admin/ui/`
+- [x] Semua komponen baru menggunakan `font-body` (Outfit) — tidak ada `font-heading` di dalamnya
+- [x] Tidak ada `neo-shadow`, `neo-shadow-hover`, `neo-shadow-icon` di komponen-komponen baru
+- [x] `AdminButton` default `neo={false}` tanpa mengubah `Button` asli
+- [x] `AdminInput` dan `AdminTextarea` tidak lagi punya prop `neo`
+- [x] TypeScript tidak ada error baru
+- [x] Komponen lama (`StatCard`, `StatusBadge` dengan `neo` prop, dsb) tetap ada dan berfungsi — tidak ada breaking change di tiket ini
