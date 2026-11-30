@@ -108,7 +108,10 @@ export function DataTable<TData>({
   return (
     <div className={cn("w-full space-y-4 font-body", className)}>
       {/* Table Toolbar */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-4 rounded-2xl bg-card border border-border shadow-sm">
+      <div
+        className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-4 rounded-3xl bg-card border border-border/15"
+        style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
+      >
         {/* Left: Search & Filter */}
         <div className="flex flex-1 flex-col sm:flex-row items-stretch sm:items-center gap-3">
           {searchable && onSearchChange && (
@@ -174,7 +177,7 @@ export function DataTable<TData>({
               return (
                 <span
                   key={f.id}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-100 text-primary-900 border border-primary-300"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/8 text-primary-900 border border-primary/20"
                 >
                   <span>
                     {f.label}: {matchedOpt?.label || f.value}
@@ -193,11 +196,14 @@ export function DataTable<TData>({
       )}
 
       {/* Main Table Container */}
-      <div className="w-full overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <div
+        className="w-full overflow-hidden rounded-3xl border border-border/15 bg-card"
+        style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
+      >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm border-collapse">
             <thead>
-              <tr className="border-b border-border bg-muted/50 text-foreground font-body text-xs font-bold uppercase tracking-wide">
+              <tr className="border-b border-border/15 bg-background/60 text-muted-foreground font-body text-[11px] font-bold uppercase tracking-wide">
                 {columns.map((col) => {
                   const isSorted = sortColumn === col.key;
                   return (
@@ -281,7 +287,7 @@ export function DataTable<TData>({
         </div>
 
         {/* Table Footer / Pagination */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-5 py-3.5 border-t border-border bg-muted/30">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-5 py-3.5 border-t border-border/15 bg-background/40 font-body">
           <div className="text-xs text-muted-foreground font-medium flex items-center gap-3">
             <span>
               Menampilkan <strong className="text-foreground">{startItem}</strong> -{" "}

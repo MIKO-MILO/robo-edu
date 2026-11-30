@@ -10,8 +10,9 @@ import React, {
 } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Star, RefreshCw, AlertCircle } from "@/components/ui/icons";
+import { RefreshCw, AlertCircle } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
+import { AdminPageHeader } from "@/components/admin/ui";
 import { AdminSelect } from "@/components/admin/form/select";
 import { ConfirmDeleteDialog } from "@/components/admin/confirm-delete-dialog";
 import { useToast } from "@/components/admin/use-toast";
@@ -219,43 +220,35 @@ function AdminReviewsContent() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-primary/10 text-primary border border-primary/20">
-              <Star className="size-5 fill-primary/30" />
-            </div>
-            <h1 className="text-2xl md:text-3xl font-body font-extrabold text-foreground">
-              Moderasi Ulasan Customer
-            </h1>
-          </div>
-          <p className="text-xs md:text-sm text-muted-foreground mt-1">
-            Melihat dan mengelola ulasan produk dari customer.
-          </p>
-        </div>
-        <Button
-
-          type="button"
-          variant="outline"
-          size="sm"
-
-          onClick={load}
-          className="gap-1.5 rounded-xl border border-border font-body font-semibold text-xs self-start sm:self-auto"
-        >
-          <RefreshCw className="size-3.5" />
-          Refresh
-        </Button>
-      </div>
+      <AdminPageHeader
+        title="Manajemen Review & Ulasan"
+        subtitle="Melihat dan mengelola ulasan produk dari customer."
+        action={
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={load}
+            className="gap-1.5 rounded-xl border border-border/30 bg-card font-body font-semibold text-xs text-foreground hover:bg-muted"
+          >
+            <RefreshCw className="size-3.5" />
+            Refresh
+          </Button>
+        }
+      />
 
       {/* KPI Stats */}
       <ReviewStatsCards stats={stats} />
 
       {/* Error banner */}
       {loadError && (
-        <div className="flex items-center gap-2.5 rounded-2xl border-2 border-danger/30 bg-danger-bg px-4 py-3 text-sm text-danger">
+        <div
+          className="flex items-center gap-2.5 rounded-2xl border border-danger/20 bg-danger-bg/60 px-4 py-3 text-xs text-danger font-body"
+          style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
+        >
           <AlertCircle className="size-4 shrink-0" />
           <span>{loadError}</span>
-          <Button variant="outline" size="xs" onClick={load} className="ml-auto">
+          <Button variant="outline" size="xs" onClick={load} className="ml-auto rounded-xl">
             Coba Lagi
           </Button>
         </div>
@@ -270,6 +263,8 @@ function AdminReviewsContent() {
         searchValue={searchQuery}
         onSearchChange={handleSearchChange}
         searchPlaceholder="Cari produk, customer, atau komentar..."
+        page={currentPage}
+        pageSize={LIMIT}
         filters={[
           {
             id: "status",
@@ -323,7 +318,7 @@ function AdminReviewsContent() {
               type="button"
               disabled={currentPage <= 1}
               onClick={() => handlePageChange(currentPage - 1)}
-              className="px-3 py-1.5 rounded-xl bg-card hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed font-body font-semibold text-xs transition-colors"
+              className="px-3 py-1.5 rounded-xl border border-border/30 bg-card text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed font-body font-semibold text-xs transition-colors"
             >
               ← Sebelumnya
             </button>
@@ -331,7 +326,7 @@ function AdminReviewsContent() {
               type="button"
               disabled={currentPage >= meta.totalPages}
               onClick={() => handlePageChange(currentPage + 1)}
-              className="px-3 py-1.5 rounded-xl bg-card hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed font-body font-semibold text-xs transition-colors"
+              className="px-3 py-1.5 rounded-xl border border-border/30 bg-card text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed font-body font-semibold text-xs transition-colors"
             >
               Berikutnya →
             </button>
