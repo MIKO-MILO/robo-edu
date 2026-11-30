@@ -1,7 +1,14 @@
-"use client";
+/*  */"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PROTOTYPE — Dashboard Admin UI Variants
+// Aktifkan prototype dengan menambahkan ?prototype=1 ke URL.
+// Tanpa param tersebut, halaman ini render seperti biasa.
+// Gunakan ?variant=A|B|C untuk berpindah antar varian.
+// ─────────────────────────────────────────────────────────────────────────────
 
 import React, { Suspense } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   DollarSign,
   ShoppingBag,
@@ -19,12 +26,38 @@ import {
   LowStockCard,
   QuickActions,
 } from "@/components/admin/dashboard";
+import { VariantA, VariantB, VariantC } from "@/components/admin/dashboard/prototype-variants";
+import { PrototypeSwitcher } from "@/components/admin/dashboard/prototype-switcher";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatRupiah, formatNumber } from "@/lib/utils";
 
+const PROTOTYPE_VARIANTS = [
+  { key: "A", name: "Soft Neo" },
+  { key: "B", name: "Pastel Pop" },
+  { key: "C", name: "Warm Minimal" },
+];
+
 function AdminDashboardContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // ── PROTOTYPE gate ───────────────────────────────────────────────────────
+  if (process.env.NODE_ENV !== "production" && searchParams.get("prototype") === "1") {
+    const variant = searchParams.get("variant") ?? "A";
+    return (
+      <>
+        {variant === "A" && <VariantA />}
+        {variant === "B" && <VariantB />}
+        {variant === "C" && <VariantC />}
+        <Suspense>
+          <PrototypeSwitcher variants={PROTOTYPE_VARIANTS} current={variant} />
+        </Suspense>
+      </>
+    );
+  }
+  // ── end PROTOTYPE gate ───────────────────────────────────────────────────
+
   const { data: response, isLoading, isError, error, refetch, isFetching } =
     useDashboardSummary();
 
