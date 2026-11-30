@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Input } from "@/components/ui/input";
@@ -65,10 +65,11 @@ export function InventoryFilters({
 
       {/* Low stock toggle */}
       <Button
+        neo={false}
         type="button"
         variant={lowStockOnly ? "primary" : "outline"}
         size="default"
-        neo={false}
+
         onClick={() => onLowStockToggle(!lowStockOnly)}
         className="shrink-0 gap-2"
         title={lowStockOnly ? "Tampilkan semua" : "Filter stok menipis saja"}

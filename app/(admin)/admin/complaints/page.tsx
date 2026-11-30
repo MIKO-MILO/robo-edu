@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState, useCallback, Suspense, useTransition } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
@@ -152,7 +152,7 @@ function AdminComplaintsContent() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-foreground tracking-tight flex items-center gap-2.5">
+          <h1 className="font-body text-2xl font-extrabold text-foreground tracking-tight flex items-center gap-2.5">
             <MessageSquareWarning className="size-6 text-primary" />
             Manajemen Klaim &amp; Garansi
           </h1>

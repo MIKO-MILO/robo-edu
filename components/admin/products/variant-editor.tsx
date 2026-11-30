@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
@@ -131,7 +131,7 @@ export function VariantEditor({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
         <div>
-          <h3 className="font-heading text-lg font-bold text-foreground flex items-center gap-2">
+          <h3 className="font-body text-lg font-bold text-foreground flex items-center gap-2">
             <LayersIcon className="size-5 text-primary" />
             <span>Varian Produk & Stok (Kuota)</span>
           </h3>
@@ -142,10 +142,11 @@ export function VariantEditor({
 
         {!disabled && !isFormOpen && (
           <Button
+            neo={false}
             type="button"
             variant="accent-yellow"
             size="sm"
-            neo={false}
+
             onClick={handleOpenAddForm}
           >
             <PlusIcon className="size-4" />
@@ -168,17 +169,18 @@ export function VariantEditor({
       {!disabled && variants.length === 0 && !isFormOpen && (
         <div className="flex flex-col items-center justify-center p-6 text-center rounded-xl border border-dashed border-border bg-muted/30">
           <AlertCircleIcon className="size-8 text-amber-600 mb-2" />
-          <h4 className="font-heading font-bold text-sm text-foreground">
+          <h4 className="font-body font-semibold text-sm text-foreground">
             Produk Ini Belum Memiliki Varian!
           </h4>
           <p className="font-body text-xs text-muted-foreground max-w-sm mt-1 mb-3">
             Tabel produk tidak menyimpan harga langsung. Tambahkan minimal 1 varian agar produk ini memiliki harga dan kuota stok yang dapat dibeli.
           </p>
           <Button
+            neo={false}
             type="button"
             variant="accent-yellow"
             size="sm"
-            neo={false}
+
             onClick={handleOpenAddForm}
           >
             <PlusIcon className="size-4" />
@@ -209,7 +211,7 @@ export function VariantEditor({
           className="space-y-4 p-4 rounded-xl border border-border bg-accent-soft-blue/20"
         >
           <div className="flex items-center justify-between border-b border-border/60 pb-2">
-            <h4 className="font-heading font-bold text-sm text-foreground">
+            <h4 className="font-body font-semibold text-sm text-foreground">
               {editingVariant ? `Edit Varian: ${editingVariant.variant_name}` : "Tambah Varian Baru"}
             </h4>
             <button
@@ -224,7 +226,7 @@ export function VariantEditor({
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {/* Variant Name */}
             <div className="space-y-1">
-              <label className="font-heading text-xs font-bold uppercase text-foreground">
+              <label className="font-body text-xs font-semibold uppercase text-foreground">
                 Nama Varian <span className="text-danger">*</span>
               </label>
               <Input
@@ -240,7 +242,7 @@ export function VariantEditor({
 
             {/* SKU */}
             <div className="space-y-1">
-              <label className="font-heading text-xs font-bold uppercase text-foreground">
+              <label className="font-body text-xs font-semibold uppercase text-foreground">
                 SKU Varian <span className="text-danger">*</span>
               </label>
               <Input
@@ -256,7 +258,7 @@ export function VariantEditor({
 
             {/* Price */}
             <div className="space-y-1">
-              <label className="font-heading text-xs font-bold uppercase text-foreground">
+              <label className="font-body text-xs font-semibold uppercase text-foreground">
                 Harga Normal (IDR) <span className="text-danger">*</span>
               </label>
               <Input
@@ -272,7 +274,7 @@ export function VariantEditor({
 
             {/* Reseller Price */}
             <div className="space-y-1">
-              <label className="font-heading text-xs font-bold uppercase text-foreground">
+              <label className="font-body text-xs font-semibold uppercase text-foreground">
                 Harga Reseller (IDR) <span className="text-muted-foreground">(Opsional)</span>
               </label>
               <Input
@@ -288,7 +290,7 @@ export function VariantEditor({
 
             {/* Stock (Kuota) */}
             <div className="space-y-1">
-              <label className="font-heading text-xs font-bold uppercase text-foreground">
+              <label className="font-body text-xs font-semibold uppercase text-foreground">
                 Stok / Kuota Produksi <span className="text-danger">*</span>
               </label>
               <Input
@@ -304,7 +306,7 @@ export function VariantEditor({
 
             {/* Weight (Optional) */}
             <div className="space-y-1">
-              <label className="font-heading text-xs font-bold uppercase text-foreground">
+              <label className="font-body text-xs font-semibold uppercase text-foreground">
                 Berat (kg) <span className="text-muted-foreground">(Opsional)</span>
               </label>
               <Input
@@ -321,7 +323,7 @@ export function VariantEditor({
 
             {/* Status */}
             <div className="space-y-1">
-              <label className="font-heading text-xs font-bold uppercase text-foreground">
+              <label className="font-body text-xs font-semibold uppercase text-foreground">
                 Status Varian
               </label>
               <Controller
@@ -357,19 +359,21 @@ export function VariantEditor({
 
           <div className="flex justify-end gap-2 pt-2">
             <Button
+              neo={false}
               type="button"
               variant="outline"
               size="sm"
-              neo={false}
+
               onClick={handleCloseForm}
             >
               Batal
             </Button>
             <Button
+              neo={false}
               type="submit"
               variant="primary"
               size="sm"
-              neo={false}
+
               disabled={isSubmitting}
             >
               {isSubmitting ? (

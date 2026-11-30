@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
@@ -39,6 +39,7 @@ export function ComplaintDetailHeader({
     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
       <div className="flex items-start gap-3">
         <Button
+          neo={false}
           type="button"
           variant="outline"
           size="sm"
@@ -52,10 +53,10 @@ export function ComplaintDetailHeader({
         <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
             <MessageSquareWarning className="size-5 text-primary shrink-0" />
-            <h1 className="font-heading text-xl font-bold text-foreground tracking-tight leading-tight">
+            <h1 className="font-body text-xl font-extrabold text-foreground tracking-tight leading-tight">
               {subject}
             </h1>
-            <StatusBadge status={status} size="md" neo />
+            <StatusBadge status={status} size="md" />
           </div>
           <p className="font-body text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
             <Calendar className="size-3.5" />

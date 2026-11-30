@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 /**
  * LandingFeaturedToggle
@@ -54,7 +54,7 @@ export function LandingFeaturedToggle({
   };
 
   const baseClasses =
-    "relative inline-flex items-center gap-1.5 rounded-xl border-2 px-2.5 py-1 text-xs font-heading font-bold transition-all duration-150 select-none";
+    "relative inline-flex items-center gap-1.5 rounded-xl border-2 px-2.5 py-1 text-xs font-body font-bold transition-all duration-150 select-none";
 
   const activeClasses =
     "border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 hover:border-primary/60 cursor-pointer";

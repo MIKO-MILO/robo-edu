@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { Suspense, useTransition } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
@@ -59,7 +59,7 @@ function AdminVouchersContent() {
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-foreground tracking-tight">
+          <h1 className="font-body text-2xl font-extrabold text-foreground tracking-tight">
             Manajemen Voucher
           </h1>
           <p className="font-body text-xs md:text-sm text-muted-foreground mt-0.5">
@@ -68,10 +68,11 @@ function AdminVouchersContent() {
         </div>
 
         <Button
+          neo={false}
           type="button"
           variant="primary"
           size="default"
-          neo
+
           onClick={() => router.push("/admin/vouchers/create")}
         >
           <PlusIcon className="size-4" />
@@ -84,12 +85,12 @@ function AdminVouchersContent() {
 
       {/* Error State */}
       {isError && (
-        <div className="flex items-center gap-3 p-4 rounded-2xl border-2 border-border bg-danger-bg text-danger neo-shadow">
+        <div className="flex items-center gap-3 p-4 rounded-2xl bg-danger-bg text-danger">
           <AlertTriangleIcon className="size-5 shrink-0" />
           <div className="flex-1 text-xs md:text-sm font-medium">
             Gagal memuat data voucher: {error instanceof Error ? error.message : "Terjadi kesalahan server"}
           </div>
-          <Button type="button" variant="outline" size="xs" onClick={() => refetch()}>
+          <Button neo={false} type="button" variant="outline" size="xs" onClick={() => refetch()}>
             Coba Lagi
           </Button>
         </div>

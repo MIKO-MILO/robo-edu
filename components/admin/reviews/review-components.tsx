@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import {
@@ -106,7 +106,7 @@ export function ReviewStatsCards({ stats }: { stats: ReviewStats }) {
         </div>
         <div>
           <p className="text-xs text-muted-foreground font-semibold">Total Review</p>
-          <p className="text-xl font-bold font-heading text-foreground">{stats.totalReviews}</p>
+          <p className="text-xl font-bold font-body text-foreground">{stats.totalReviews}</p>
         </div>
       </div>
 
@@ -116,7 +116,7 @@ export function ReviewStatsCards({ stats }: { stats: ReviewStats }) {
         </div>
         <div>
           <p className="text-xs text-muted-foreground font-semibold">Rata-rata Rating</p>
-          <p className="text-xl font-bold font-heading text-foreground">{stats.averageRating} / 5.0</p>
+          <p className="text-xl font-bold font-body text-foreground">{stats.averageRating} / 5.0</p>
         </div>
       </div>
 
@@ -126,7 +126,7 @@ export function ReviewStatsCards({ stats }: { stats: ReviewStats }) {
         </div>
         <div>
           <p className="text-xs text-muted-foreground font-semibold">Tampil (Visible)</p>
-          <p className="text-xl font-bold font-heading text-foreground">{stats.visibleReviews}</p>
+          <p className="text-xl font-bold font-body text-foreground">{stats.visibleReviews}</p>
         </div>
       </div>
 
@@ -136,7 +136,7 @@ export function ReviewStatsCards({ stats }: { stats: ReviewStats }) {
         </div>
         <div>
           <p className="text-xs text-muted-foreground font-semibold">Disembunyikan (Hidden)</p>
-          <p className="text-xl font-bold font-heading text-foreground">{stats.hiddenReviews}</p>
+          <p className="text-xl font-bold font-body text-foreground">{stats.hiddenReviews}</p>
         </div>
       </div>
     </div>
@@ -319,10 +319,11 @@ export function ReviewTable({
         <div className="flex items-center justify-end gap-1.5">
           {onToggleStatus && (
             <Button
+              neo={false}
               type="button"
               variant="outline"
               size="sm"
-              neo={false}
+
               onClick={() => void onToggleStatus(row)}
               className={
                 row.status === "PUBLISHED"
@@ -340,10 +341,11 @@ export function ReviewTable({
           )}
 
           <Button
+            neo={false}
             type="button"
             variant="outline"
             size="sm"
-            neo={false}
+
             onClick={() => router.push(`/admin/reviews/${row.id}`)}
             className="h-8 px-2.5 text-xs font-semibold rounded-xl gap-1.5 border-border hover:bg-muted"
             title="Lihat detail review"
@@ -353,10 +355,11 @@ export function ReviewTable({
           </Button>
 
           <Button
+            neo={false}
             type="button"
             variant="outline"
             size="sm"
-            neo={false}
+
             onClick={() => onDeleteReview(row)}
             className="h-8 w-8 p-0 rounded-xl text-danger border-danger/30 hover:bg-danger-bg hover:border-danger transition-colors"
             title="Hapus Review"

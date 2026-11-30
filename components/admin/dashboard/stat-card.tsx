@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { cn } from "@/lib/utils";
@@ -115,11 +115,12 @@ export function StatCard({
     <div
       onClick={onClick}
       className={cn(
-        "group relative flex flex-col justify-between p-5 rounded-3xl border-2 border-border neo-shadow transition-all duration-200",
+        "group relative flex flex-col justify-between p-5 rounded-3xl transition-all duration-200",
         styles.cardBg,
-        onClick && "cursor-pointer neo-shadow-hover active:translate-y-1",
+        onClick && "cursor-pointer hover:-translate-y-0.5 active:translate-y-0",
         className
       )}
+      style={{ boxShadow: "0 2px 14px rgba(61,41,0,0.08)" }}
     >
       {/* Header Stat Card */}
       <div className="flex items-start justify-between gap-3">
@@ -127,15 +128,15 @@ export function StatCard({
           <p className="font-body text-xs md:text-sm font-semibold text-muted-foreground uppercase tracking-wider truncate">
             {title}
           </p>
-          <div className="font-heading text-2xl md:text-3xl font-extrabold text-foreground tracking-tight break-all">
+          <div className="font-body text-2xl md:text-3xl font-extrabold text-foreground tracking-tight break-all">
             {value}
           </div>
         </div>
 
-        {/* Icon Container with Neo shadow */}
+        {/* Icon Container */}
         <div
           className={cn(
-            "flex size-12 items-center justify-center rounded-2xl border-2 border-border neo-shadow-icon shrink-0 transition-transform group-hover:scale-105",
+            "flex size-12 items-center justify-center rounded-2xl shrink-0 transition-transform group-hover:scale-105",
             styles.iconBg
           )}
         >
@@ -150,7 +151,7 @@ export function StatCard({
           {badgeText && (
             <span
               className={cn(
-                "px-2.5 py-0.5 text-[11px] font-bold rounded-full border neo-shadow-icon",
+                "px-2.5 py-0.5 text-[11px] font-bold rounded-full border",
                 styles.badgeBg
               )}
             >

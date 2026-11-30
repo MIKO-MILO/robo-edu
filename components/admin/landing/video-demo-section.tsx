@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import { Link as LinkIcon } from "@/components/ui/icons";
@@ -156,6 +156,7 @@ export function VideoDemoEditorSection() {
       {/* Footer */}
       <div className="p-6 flex justify-end bg-muted/20">
         <Button
+          neo={false}
           variant="primary"
           onClick={handleSave}
           disabled={isSaving}

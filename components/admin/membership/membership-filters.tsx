@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { SearchIcon, Filter } from "@/components/ui/icons";
@@ -65,7 +65,7 @@ export function ResellerFilters({
                 <Filter className="size-3.5 mr-1.5 text-muted-foreground" />
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
-              <SelectContent className="rounded-xl border-2 border-border">
+              <SelectContent className="rounded-xl">
                 {RESELLER_STATUS_TABS.map((tab) => (
                   <SelectItem key={tab.key} value={tab.key}>
                     {tab.label}
@@ -86,7 +86,7 @@ export function ResellerFilters({
               type="button"
               onClick={() => onStatusFilterChange(tab.key)}
               className={cn(
-                "px-3 py-1.5 rounded-xl text-xs font-heading font-bold transition-all whitespace-nowrap cursor-pointer",
+                "px-3 py-1.5 rounded-xl text-xs font-body font-bold transition-all whitespace-nowrap cursor-pointer",
                 statusFilter === tab.key
                   ? "bg-primary text-primary-100 border border-foreground shadow-xs"
                   : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground",

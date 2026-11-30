@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+﻿import React, { useRef, useState } from "react";
 import type { ProductListItem, PaginationMeta, ProductStatus } from "@/types";
 import { ProductStatusBadge } from "./product-status-badge";
 import { Button } from "@/components/ui/button";
@@ -74,7 +74,7 @@ function StatusDropdown({
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute left-0 top-full mt-1 z-50 min-w-[130px] rounded-2xl border-2 border-border bg-card shadow-lg overflow-hidden">
+        <div className="absolute left-0 top-full mt-1 z-50 min-w-[130px] rounded-2xl bg-card shadow-lg overflow-hidden">
           {STATUS_OPTIONS.filter((opt) => opt.value !== product.status).map((opt) => (
             <button
               key={opt.value}
@@ -135,7 +135,7 @@ export function ProductTable({
         <div className="p-4 rounded-full bg-accent-yellow/30 border border-border mb-4">
           <PackageIcon className="size-10 text-foreground" />
         </div>
-        <h3 className="font-heading font-bold text-lg text-foreground">
+        <h3 className="font-body font-bold text-lg text-foreground">
           Tidak Ada Produk
         </h3>
         <p className="font-body text-sm text-muted-foreground mt-1 max-w-sm">
@@ -151,7 +151,7 @@ export function ProductTable({
       <div className="overflow-x-auto rounded-2xl border border-border bg-card">
         <table className="w-full text-left border-collapse font-body">
           <thead>
-            <tr className="border-b border-border bg-accent-soft-blue/40 text-foreground font-heading text-xs uppercase tracking-wider">
+            <tr className="border-b border-border bg-accent-soft-blue/40 text-foreground font-body text-xs uppercase tracking-wider">
               <th className="py-3.5 px-4 font-bold">Produk</th>
               <th className="py-3.5 px-4 font-bold">Kategori</th>
               <th className="py-3.5 px-4 font-bold">Harga Base</th>
@@ -196,7 +196,7 @@ export function ProductTable({
                       />
                     </div>
                     <div>
-                      <div className="font-heading font-bold text-foreground line-clamp-1">
+                      <div className="font-body font-bold text-foreground line-clamp-1">
                         {product.name}
                       </div>
                       <div className="text-xs text-muted-foreground font-mono">
@@ -238,10 +238,11 @@ export function ProductTable({
                   <div className="flex items-center justify-end gap-2">
                     {onEdit && (
                       <Button
+                        neo={false}
                         type="button"
                         variant="accent-yellow"
                         size="xs"
-                        neo={false}
+
                         onClick={() => onEdit(product)}
                         title="Edit Produk"
                       >
@@ -251,10 +252,11 @@ export function ProductTable({
                     )}
                     {onDelete && (
                       <Button
+                        neo={false}
                         type="button"
                         variant="danger"
                         size="xs"
-                        neo={false}
+
                         onClick={() => onDelete(product)}
                         title="Hapus Produk"
                       >

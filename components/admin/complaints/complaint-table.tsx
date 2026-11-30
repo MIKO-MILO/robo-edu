@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
@@ -49,11 +49,11 @@ export function ComplaintTable({
   const router = useRouter();
 
   return (
-    <div className="bg-card rounded-2xl border-2 border-border overflow-hidden shadow-xs">
+    <div className="bg-card rounded-2xl overflow-hidden shadow-xs">
       <div className="overflow-x-auto [ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <table className="w-full text-left border-collapse font-body text-sm">
           <thead>
-            <tr className="border-b-2 border-border bg-muted/40 text-xs font-heading font-bold uppercase tracking-wider text-muted-foreground">
+            <tr className="border-b border-border/20 bg-muted/40 text-xs font-body font-bold uppercase tracking-wider text-muted-foreground">
               <th className="py-3.5 px-4">Subjek Klaim</th>
               <th className="py-3.5 px-4">Customer</th>
               <th className="py-3.5 px-4">Produk yang Diklaim</th>
@@ -82,7 +82,7 @@ export function ComplaintTable({
                 <td colSpan={6} className="py-12 text-center text-muted-foreground">
                   <div className="flex flex-col items-center justify-center gap-2">
                     <XCircle className="size-8 text-muted-foreground" />
-                    <p className="font-heading font-bold text-sm text-foreground">
+                    <p className="font-body font-semibold text-sm text-foreground">
                       Tidak ada klaim ditemukan
                     </p>
                     <p className="text-xs">
@@ -140,7 +140,7 @@ export function ComplaintTable({
 
                   {/* Status */}
                   <td className="py-3.5 px-4">
-                    <StatusBadge status={complaint.status} size="sm" neo />
+                    <StatusBadge status={complaint.status} size="sm" />
                   </td>
 
                   {/* Date */}
@@ -157,6 +157,7 @@ export function ComplaintTable({
                     onClick={(e) => e.stopPropagation()}
                   >
                     <Button
+                      neo={false}
                       type="button"
                       variant="outline"
                       size="xs"

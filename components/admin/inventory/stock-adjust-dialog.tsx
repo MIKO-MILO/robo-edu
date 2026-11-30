@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import {
@@ -103,7 +103,7 @@ export function StockAdjustDialog({
               <PackageIcon className="size-5 text-foreground" />
             </div>
             <div>
-              <DialogTitle className="font-heading text-base font-bold text-foreground">
+              <DialogTitle className="font-body text-base font-bold text-foreground">
                 Atur Stok Varian
               </DialogTitle>
               <DialogDescription className="font-body text-xs text-muted-foreground">
@@ -115,7 +115,7 @@ export function StockAdjustDialog({
 
         {/* Info Variant */}
         <div className="rounded-2xl border border-border bg-muted/40 px-4 py-3 space-y-0.5">
-          <p className="font-heading text-sm font-bold text-foreground">
+          <p className="font-body text-sm font-semibold text-foreground">
             {variant.product_name}
           </p>
           <p className="font-body text-xs text-muted-foreground">
@@ -136,7 +136,7 @@ export function StockAdjustDialog({
 
         {/* Mode Toggle */}
         <div className="space-y-3">
-          <label className="font-heading text-xs font-bold uppercase text-foreground">
+          <label className="font-body text-xs font-semibold uppercase text-foreground">
             Mode Penyesuaian
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -149,7 +149,7 @@ export function StockAdjustDialog({
                   : "border-border bg-background hover:bg-muted/40"
               }`}
             >
-              <p className="font-heading text-xs font-bold text-foreground">
+              <p className="font-body text-xs font-semibold text-foreground">
                 Set Langsung
               </p>
               <p className="font-body text-[11px] text-muted-foreground">
@@ -165,7 +165,7 @@ export function StockAdjustDialog({
                   : "border-border bg-background hover:bg-muted/40"
               }`}
             >
-              <p className="font-heading text-xs font-bold text-foreground">
+              <p className="font-body text-xs font-semibold text-foreground">
                 Tambah / Kurangi
               </p>
               <p className="font-body text-[11px] text-muted-foreground">
@@ -179,7 +179,7 @@ export function StockAdjustDialog({
         <div className="space-y-2">
           {mode === "set" ? (
             <div className="space-y-1.5">
-              <label className="font-heading text-xs font-bold uppercase text-foreground">
+              <label className="font-body text-xs font-semibold uppercase text-foreground">
                 Stok Baru <span className="text-danger">*</span>
               </label>
               <Input
@@ -196,15 +196,16 @@ export function StockAdjustDialog({
             </div>
           ) : (
             <div className="space-y-1.5">
-              <label className="font-heading text-xs font-bold uppercase text-foreground">
+              <label className="font-body text-xs font-semibold uppercase text-foreground">
                 Selisih (+/-) <span className="text-danger">*</span>
               </label>
               <div className="flex items-center gap-2">
                 <Button
+                  neo={false}
                   type="button"
                   variant="outline"
                   size="icon-sm"
-                  neo={false}
+
                   onClick={() => handleDeltaQuick(-1)}
                   title="Kurangi 1"
                 >
@@ -222,10 +223,11 @@ export function StockAdjustDialog({
                   aria-invalid={isStockNegative}
                 />
                 <Button
+                  neo={false}
                   type="button"
                   variant="outline"
                   size="icon-sm"
-                  neo={false}
+
                   onClick={() => handleDeltaQuick(1)}
                   title="Tambah 1"
                 >
@@ -290,7 +292,7 @@ export function StockAdjustDialog({
 
         {/* Catatan */}
         <div className="space-y-1.5">
-          <label className="font-heading text-xs font-bold uppercase text-foreground">
+          <label className="font-body text-xs font-semibold uppercase text-foreground">
             Catatan{" "}
             <span className="font-normal normal-case text-muted-foreground">
               (Opsional)
@@ -310,10 +312,11 @@ export function StockAdjustDialog({
 
         <DialogFooter>
           <Button
+            neo={false}
             type="button"
             variant="outline"
             size="default"
-            neo={false}
+
             disabled={isLoading}
             onClick={() => onOpenChange(false)}
             className="w-full sm:w-auto"
@@ -321,10 +324,11 @@ export function StockAdjustDialog({
             Batal
           </Button>
           <Button
+            neo={false}
             type="button"
             variant="primary"
             size="default"
-            neo={false}
+
             disabled={isSubmitDisabled}
             onClick={handleSubmit}
             className="w-full sm:w-auto"

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import {
@@ -198,6 +198,7 @@ function RefundHistoryRow({ refund, orderId, onProofUploaded }: RefundHistoryRow
               disabled={uploading}
             />
             <Button
+              neo={false}
               type="button"
               variant="outline"
               size="xs"
@@ -511,6 +512,7 @@ function OrderRefundPanelContent({
                   className="h-9 rounded-xl text-sm"
                 />
                 <Button
+                  neo={false}
                   type="button"
                   variant="outline"
                   size="sm"
@@ -592,7 +594,7 @@ function OrderRefundPanelContent({
                 {proofFile ? (
                   <div className="relative inline-block">
                     {proofPreview ? (
-                      <div className="relative size-24 rounded-xl border-2 border-border overflow-hidden">
+                      <div className="relative size-24 rounded-xl overflow-hidden">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={proofPreview}
@@ -655,6 +657,7 @@ function OrderRefundPanelContent({
 
             {/* Submit */}
             <Button
+              neo={false}
               type="button"
               variant="primary"
               size="sm"

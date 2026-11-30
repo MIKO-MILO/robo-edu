@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useMemo, useState, useEffect, useCallback, Suspense, useTransition } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
@@ -121,7 +121,7 @@ function AdminMembersContent() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-heading font-bold text-foreground">
+          <h1 className="text-2xl md:text-3xl font-body font-extrabold text-foreground">
             Manajemen Member
           </h1>
           <p className="text-xs md:text-sm text-muted-foreground mt-1">

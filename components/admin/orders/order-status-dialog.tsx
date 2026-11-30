@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { Loader2, RefreshCw, AlertTriangle } from "@/components/ui/icons";
@@ -181,7 +181,7 @@ export function OrderStatusDialog({
           {/* Current status */}
           <div className="flex items-center justify-between text-sm bg-muted/50 rounded-xl px-4 py-3 border border-border">
             <span className="text-muted-foreground font-body text-xs">Status saat ini</span>
-            <StatusBadge status={currentStatus} size="sm" neo />
+            <StatusBadge status={currentStatus} size="sm" />
           </div>
 
           {/* Available transitions */}
@@ -297,6 +297,7 @@ export function OrderStatusDialog({
 
         <DialogFooter>
           <Button
+            neo={false}
             type="button"
             variant="outline"
             size="sm"
@@ -306,6 +307,7 @@ export function OrderStatusDialog({
             Batal
           </Button>
           <Button
+            neo={false}
             type="button"
             size="sm"
             onClick={handleSubmit}

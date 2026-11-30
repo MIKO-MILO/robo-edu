@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -67,7 +67,7 @@ export function CategoryForm({
     >
       {/* Section Header */}
       <div className="border-b border-border/60 pb-3">
-        <h3 className="font-heading text-lg font-bold text-foreground">
+        <h3 className="font-body text-lg font-bold text-foreground">
           {defaultValues?.name ? "Edit Kategori" : "Tambah Kategori Baru"}
         </h3>
         <p className="font-body text-xs text-muted-foreground">
@@ -78,7 +78,7 @@ export function CategoryForm({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Name */}
         <div className="space-y-1.5 md:col-span-2">
-          <label className="font-heading text-xs font-bold uppercase text-foreground">
+          <label className="font-body text-xs font-semibold uppercase text-foreground">
             Nama Kategori <span className="text-danger">*</span>
           </label>
           <Input
@@ -95,7 +95,7 @@ export function CategoryForm({
         {/* Slug */}
         <div className="space-y-1.5 md:col-span-2">
           <div className="flex items-center justify-between">
-            <label className="font-heading text-xs font-bold uppercase text-foreground">
+            <label className="font-body text-xs font-semibold uppercase text-foreground">
               Slug URL <span className="text-danger">*</span>
             </label>
             <button
@@ -126,7 +126,7 @@ export function CategoryForm({
 
         {/* Description */}
         <div className="space-y-1.5 md:col-span-2">
-          <label className="font-heading text-xs font-bold uppercase text-foreground">
+          <label className="font-body text-xs font-semibold uppercase text-foreground">
             Deskripsi{" "}
             <span className="text-muted-foreground font-normal normal-case">(Opsional)</span>
           </label>
@@ -143,7 +143,7 @@ export function CategoryForm({
 
         {/* Status Toggle */}
         <div className="space-y-1.5 md:col-span-2">
-          <label className="font-heading text-xs font-bold uppercase text-foreground">
+          <label className="font-body text-xs font-semibold uppercase text-foreground">
             Status Kategori
           </label>
           <button
@@ -170,7 +170,7 @@ export function CategoryForm({
               />
             </div>
             <div>
-              <p className="font-heading text-sm font-bold">
+              <p className="font-body text-sm font-semibold">
                 {isActiveValue ? "Aktif" : "Nonaktif"}
               </p>
               <p className="font-body text-xs text-muted-foreground">
@@ -186,10 +186,11 @@ export function CategoryForm({
       {/* Submit */}
       <div className="flex justify-end pt-2">
         <Button
+          neo={false}
           type="submit"
           variant="primary"
           size="default"
-          neo={false}
+
           disabled={isSubmitting}
         >
           {isSubmitting ? (

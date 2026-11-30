@@ -111,3 +111,10 @@ Di `components/admin/form/input.tsx` dan `components/admin/form/textarea.tsx`, v
 - [x] `AdminInput` dan `AdminTextarea` tidak lagi punya prop `neo`
 - [x] TypeScript tidak ada error baru
 - [x] Komponen lama (`StatCard`, `StatusBadge` dengan `neo` prop, dsb) tetap ada dan berfungsi — tidak ada breaking change di tiket ini
+
+## Post-implementation Update (Icon Migration)
+
+Codebase bermigrasi dari `lucide-react` ke `@hugeicons/react` (adapter Lucide-compatible di `components/ui/icons.tsx`). Semua komponen atomic di `components/admin/ui/` sudah di-update:
+- `admin-action-menu.tsx` → `MoreHorizontal` dari `@/components/ui/icons`
+- `admin-stat-card.tsx` → `TrendingUp`, `TrendingDown`, `ZoomIn` dari `@/components/ui/icons` (`Maximize2` tidak tersedia di adapter; `ZoomIn` dipakai sebagai ikon expand)
+- `admin-table-shell.tsx` → `Inbox` dari `@/components/ui/icons`

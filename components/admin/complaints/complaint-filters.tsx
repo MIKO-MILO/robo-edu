@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { Search, X } from "@/components/ui/icons";
@@ -28,7 +28,7 @@ export function ComplaintFilters({
   }));
 
   return (
-    <div className="bg-card rounded-2xl border-2 border-border p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center shadow-xs">
+    <div className="bg-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center shadow-xs">
       {/* Search */}
       <div className="relative flex-1 min-w-0">
         <AdminInput

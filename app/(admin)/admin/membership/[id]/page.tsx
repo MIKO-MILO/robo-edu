@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, Suspense } from "react";
 import { useParams } from "next/navigation";
@@ -83,7 +83,7 @@ function AdminMemberDetailContent() {
   if (notFound || !detail) {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-3">
-        <div className="text-4xl font-heading font-bold text-foreground border-2 border-border neo-shadow px-6 py-3 bg-card">
+        <div className="text-4xl font-body font-bold text-foreground  px-6 py-3 bg-card">
           404
         </div>
         <p className="text-sm font-body text-muted-foreground">

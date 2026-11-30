@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -66,10 +66,10 @@ function AdminLoginForm() {
   return (
     <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-card">
       <div className="text-center mb-6">
-        <div className="inline-flex items-center justify-center size-12 rounded-full bg-accent-yellow border-2 border-[#3D2900] shadow-[2px_2px_0px_#3D2900] mb-3">
+        <div className="inline-flex items-center justify-center size-12 rounded-full bg-accent-yellow shadow-[2px_2px_0px_#3D2900] mb-3">
           <ShieldCheckIcon className="size-6 text-[#3D2900]" />
         </div>
-        <h2 className="font-heading text-xl md:text-2xl font-bold uppercase text-foreground">
+        <h2 className="font-body text-xl md:text-2xl font-bold uppercase text-foreground">
           Admin Login
         </h2>
         <p className="font-body text-xs text-muted-foreground mt-1">
@@ -78,7 +78,7 @@ function AdminLoginForm() {
       </div>
 
       {errorMsg && (
-        <div className="mb-4 p-3 rounded-xl border-2 border-[#3D2900] bg-danger-bg text-danger text-xs font-semibold text-center neo-shadow">
+        <div className="mb-4 p-3 rounded-xl border border-danger/20 bg-danger-bg/60 text-danger text-xs font-semibold text-center">
           {errorMsg}
         </div>
       )}
@@ -91,7 +91,7 @@ function AdminLoginForm() {
         <div className="space-y-1.5">
           <label
             htmlFor="admin-email"
-            className="block font-heading text-xs font-bold uppercase text-foreground"
+            className="block font-body text-xs font-semibold uppercase text-foreground"
           >
             Email Admin
           </label>
@@ -105,7 +105,7 @@ function AdminLoginForm() {
               value={form.email}
               onChange={handleChange}
               placeholder="admin@roboedu.id"
-              className="w-full bg-muted text-foreground border-2 border-[#3D2900] rounded-xl pl-10 pr-4 py-2.5 font-body text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-colors"
+              className="w-full bg-muted text-foreground rounded-xl pl-10 pr-4 py-2.5 font-body text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-colors"
             />
           </div>
         </div>
@@ -114,7 +114,7 @@ function AdminLoginForm() {
         <div className="space-y-1.5">
           <label
             htmlFor="admin-password"
-            className="block font-heading text-xs font-bold uppercase text-foreground"
+            className="block font-body text-xs font-semibold uppercase text-foreground"
           >
             Password
           </label>
@@ -128,18 +128,19 @@ function AdminLoginForm() {
               value={form.password}
               onChange={handleChange}
               placeholder="Masukkan password admin"
-              className="w-full bg-muted text-foreground border-2 border-[#3D2900] rounded-xl pl-10 pr-4 py-2.5 font-body text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-colors"
+              className="w-full bg-muted text-foreground rounded-xl pl-10 pr-4 py-2.5 font-body text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-colors"
             />
           </div>
         </div>
 
         {/* Submit Button */}
         <Button
+          neo={false}
           id="btn-admin-login"
           type="submit"
           variant="primary"
           size="lg"
-          neo
+
           disabled={isLoading}
           className="w-full uppercase font-body font-bold text-sm mt-2"
         >
@@ -165,7 +166,7 @@ export default function AdminLoginPage() {
     <div className="min-h-screen w-full flex items-center justify-center p-4 md:p-8 bg-background font-body">
       <main
         aria-label="Admin Login RoboEdu"
-        className="w-full max-w-4xl flex flex-col md:flex-row md:min-h-[550px] bg-card border-2 border-[#3D2900] neo-shadow overflow-hidden rounded-2xl"
+        className="w-full max-w-4xl flex flex-col md:flex-row md:min-h-[550px] bg-card  overflow-hidden rounded-2xl"
       >
         {/* Left Side — Branding Canvas */}
         <div className="w-full md:w-1/2 relative overflow-hidden flex flex-col justify-between bg-accent-soft-blue border-b-2 md:border-b-0 md:border-r-2 border-[#3D2900] p-8 min-h-[260px] md:min-h-0">
@@ -188,7 +189,7 @@ export default function AdminLoginPage() {
 
           <div className="relative z-20 self-start">
             <Link href="/" className="inline-flex items-center gap-2">
-              <span className="font-heading text-xl font-extrabold text-white tracking-tight">
+              <span className="font-body text-xl font-extrabold text-white tracking-tight">
                 roboedu
               </span>
               <span className="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded-full border border-white/40 bg-white/20 text-white">
@@ -201,7 +202,7 @@ export default function AdminLoginPage() {
             <p className="text-white/80 font-body text-xs uppercase tracking-widest mb-1">
               Internal Control Panel
             </p>
-            <h1 className="font-heading text-3xl md:text-4xl font-extrabold text-white leading-tight drop-shadow-sm">
+            <h1 className="font-body text-3xl md:text-4xl font-extrabold text-white leading-tight drop-shadow-sm">
               MANAGE.
               <br />
               MONITOR.

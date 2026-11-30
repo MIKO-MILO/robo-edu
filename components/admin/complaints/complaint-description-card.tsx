@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { FileText } from "@/components/ui/icons";
 
 export interface ComplaintDescriptionCardProps {
@@ -11,10 +11,10 @@ export interface ComplaintDescriptionCardProps {
  */
 export function ComplaintDescriptionCard({ description }: ComplaintDescriptionCardProps) {
   return (
-    <div className="bg-card rounded-2xl border-2 border-border p-5 shadow-xs space-y-4">
-      <div className="flex items-center gap-2 border-b-2 border-border pb-3">
+    <div className="bg-card rounded-2xl p-5 shadow-xs space-y-4">
+      <div className="flex items-center gap-2 border-b border-border/20 pb-3">
         <FileText className="size-4 text-primary" />
-        <h3 className="font-heading font-bold text-base text-foreground">
+        <h3 className="font-body font-bold text-base text-foreground">
           Kronologi Klaim
         </h3>
       </div>

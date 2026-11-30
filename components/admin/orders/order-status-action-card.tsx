@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import {
@@ -76,13 +76,13 @@ export function OrderStatusActionCard({
   // State: Selesai
   if (currentStatus === "COMPLETED") {
     return (
-      <div className="bg-card p-5 rounded-2xl border-2 border-border shadow-xs space-y-3">
+      <div className="bg-card p-5 rounded-2xl shadow-xs space-y-3">
         <div className="flex items-center gap-2.5">
           <div className="p-2 rounded-xl bg-success-bg text-success">
             <CheckCircle2 className="size-5" />
           </div>
           <div>
-            <div className="font-heading font-bold text-sm text-foreground">
+            <div className="font-body font-semibold text-sm text-foreground">
               Pesanan Telah Selesai
             </div>
             <div className="text-xs text-muted-foreground">
@@ -100,13 +100,13 @@ export function OrderStatusActionCard({
   // State: Dibatalkan
   if (currentStatus === "CANCELLED") {
     return (
-      <div className="bg-card p-5 rounded-2xl border-2 border-border shadow-xs space-y-3">
+      <div className="bg-card p-5 rounded-2xl shadow-xs space-y-3">
         <div className="flex items-center gap-2.5">
           <div className="p-2 rounded-xl bg-danger-bg text-danger">
             <XCircle className="size-5" />
           </div>
           <div>
-            <div className="font-heading font-bold text-sm text-foreground">
+            <div className="font-body font-semibold text-sm text-foreground">
               Pesanan Dibatalkan
             </div>
             <div className="text-xs text-muted-foreground">
@@ -124,13 +124,13 @@ export function OrderStatusActionCard({
   // State: Refund
   if (currentStatus === "REFUNDED") {
     return (
-      <div className="bg-card p-5 rounded-2xl border-2 border-border shadow-xs space-y-3">
+      <div className="bg-card p-5 rounded-2xl shadow-xs space-y-3">
         <div className="flex items-center gap-2.5">
           <div className="p-2 rounded-xl bg-warning-bg text-warning">
             <RotateCcw className="size-5" />
           </div>
           <div>
-            <div className="font-heading font-bold text-sm text-foreground">
+            <div className="font-body font-semibold text-sm text-foreground">
               Dana Telah Dikembalikan (Refund)
             </div>
             <div className="text-xs text-muted-foreground">
@@ -162,20 +162,22 @@ export function OrderStatusActionCard({
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
               <Button
+                neo={false}
                 type="button"
                 variant="primary"
                 size="sm"
-                className="flex-1 gap-2 rounded-xl font-heading font-bold text-xs"
+                className="flex-1 gap-2 rounded-xl font-body font-semibold text-xs"
                 onClick={() => onUpdateStatus("PAID")}
               >
                 <CheckCircle2 className="size-3.5" />
                 Konfirmasi Pembayaran
               </Button>
               <Button
+                neo={false}
                 type="button"
                 variant="outline"
                 size="sm"
-                className="flex-1 gap-2 rounded-xl border-2 border-border text-danger hover:text-danger font-heading font-bold text-xs"
+                className="flex-1 gap-2 rounded-xl text-danger hover:text-danger font-body font-semibold text-xs"
                 onClick={() => onUpdateStatus("CANCELLED")}
               >
                 <XCircle className="size-3.5" />
@@ -196,10 +198,11 @@ export function OrderStatusActionCard({
             </div>
             <div className="space-y-2">
               <Button
+                neo={false}
                 type="button"
                 variant="primary"
                 size="sm"
-                className="w-full gap-2 rounded-xl font-heading font-bold text-xs"
+                className="w-full gap-2 rounded-xl font-body font-semibold text-xs"
                 onClick={() => onUpdateStatus("PROCESSING")}
               >
                 <Package className="size-3.5" />
@@ -207,20 +210,22 @@ export function OrderStatusActionCard({
               </Button>
               <div className="flex gap-2">
                 <Button
+                  neo={false}
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="flex-1 gap-1.5 rounded-xl border-2 border-border text-warning hover:text-warning font-heading font-bold text-xs"
+                  className="flex-1 gap-1.5 rounded-xl text-warning hover:text-warning font-body font-semibold text-xs"
                   onClick={() => onUpdateStatus("REFUNDED")}
                 >
                   <RotateCcw className="size-3.5" />
                   Refund Pesanan
                 </Button>
                 <Button
+                  neo={false}
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="flex-1 gap-1.5 rounded-xl border-2 border-border text-danger hover:text-danger font-heading font-bold text-xs"
+                  className="flex-1 gap-1.5 rounded-xl text-danger hover:text-danger font-body font-semibold text-xs"
                   onClick={() => onUpdateStatus("CANCELLED")}
                 >
                   <XCircle className="size-3.5" />
@@ -242,7 +247,7 @@ export function OrderStatusActionCard({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-heading font-bold text-foreground flex items-center justify-between">
+              <label className="text-xs font-body font-bold text-foreground flex items-center justify-between">
                 <span>
                   Nomor Resi Pengiriman <span className="text-danger">*</span>
                 </span>
@@ -258,7 +263,7 @@ export function OrderStatusActionCard({
                   setResiInput(e.target.value);
                   if (resiError) setResiError(null);
                 }}
-                className="font-mono text-xs rounded-xl border-2 border-border"
+                className="font-mono text-xs rounded-xl"
               />
               {resiError && (
                 <p className="text-[11px] font-semibold text-danger">{resiError}</p>
@@ -267,20 +272,22 @@ export function OrderStatusActionCard({
 
             <div className="flex flex-col sm:flex-row gap-2 pt-1">
               <Button
+                neo={false}
                 type="button"
                 variant="primary"
                 size="sm"
-                className="flex-1 gap-2 rounded-xl font-heading font-bold text-xs"
+                className="flex-1 gap-2 rounded-xl font-body font-semibold text-xs"
                 onClick={handleShipOrder}
               >
                 <Truck className="size-3.5" />
                 Tandai Sudah Dikirim
               </Button>
               <Button
+                neo={false}
                 type="button"
                 variant="outline"
                 size="sm"
-                className="gap-2 rounded-xl border-2 border-border text-danger hover:text-danger font-heading font-bold text-xs"
+                className="gap-2 rounded-xl text-danger hover:text-danger font-body font-semibold text-xs"
                 onClick={() => onUpdateStatus("CANCELLED")}
               >
                 <XCircle className="size-3.5" />
@@ -308,7 +315,7 @@ export function OrderStatusActionCard({
                   <button
                     type="button"
                     onClick={() => setIsEditingResi(true)}
-                    className="text-primary hover:underline flex items-center gap-1 font-heading font-bold cursor-pointer"
+                    className="text-primary hover:underline flex items-center gap-1 font-body font-bold cursor-pointer"
                   >
                     <Edit3 className="size-3" />
                     Ubah Resi
@@ -322,22 +329,24 @@ export function OrderStatusActionCard({
                     type="text"
                     value={editResiVal}
                     onChange={(e) => setEditResiVal(e.target.value)}
-                    className="font-mono text-xs rounded-lg h-8 border-2 border-border"
+                    className="font-mono text-xs rounded-lg h-8"
                   />
                   <Button
+                    neo={false}
                     type="button"
                     variant="primary"
                     size="xs"
-                    className="rounded-lg h-8 px-2.5 font-heading font-bold"
+                    className="rounded-lg h-8 px-2.5 font-body font-bold"
                     onClick={handleSaveResiEdit}
                   >
                     <Check className="size-3.5" />
                   </Button>
                   <Button
+                    neo={false}
                     type="button"
                     variant="outline"
                     size="xs"
-                    className="rounded-lg h-8 px-2.5 font-heading font-bold"
+                    className="rounded-lg h-8 px-2.5 font-body font-bold"
                     onClick={() => {
                       setIsEditingResi(false);
                       setEditResiVal(trackingNumber ?? "");
@@ -354,10 +363,11 @@ export function OrderStatusActionCard({
             </div>
 
             <Button
+              neo={false}
               type="button"
               variant="primary"
               size="sm"
-              className="w-full gap-2 rounded-xl font-heading font-bold text-xs"
+              className="w-full gap-2 rounded-xl font-body font-semibold text-xs"
               onClick={() => onUpdateStatus("DELIVERED")}
             >
               <CheckCheck className="size-3.5" />
@@ -377,10 +387,11 @@ export function OrderStatusActionCard({
             </div>
 
             <Button
+              neo={false}
               type="button"
               variant="primary"
               size="sm"
-              className="w-full gap-2 rounded-xl font-heading font-bold text-xs"
+              className="w-full gap-2 rounded-xl font-body font-semibold text-xs"
               onClick={() => onUpdateStatus("COMPLETED")}
             >
               <CheckCircle2 className="size-3.5" />

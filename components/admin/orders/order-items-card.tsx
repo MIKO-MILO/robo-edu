@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { Package, Tag } from "@/components/ui/icons";
 import { OrderInfoCard } from "./order-info-card";
 import type { OrderLineItem, OrderPricingSummary } from "./order-list-types";
@@ -44,7 +44,7 @@ export function OrderItemsCard({ items, pricing }: OrderItemsCardProps) {
                 {formatIDR(item.price)} &times; {item.quantity}
               </div>
             </div>
-            <div className="font-heading font-bold text-sm text-foreground whitespace-nowrap shrink-0">
+            <div className="font-body font-semibold text-sm text-foreground whitespace-nowrap shrink-0">
               {formatIDR(item.subtotal)}
             </div>
           </div>
@@ -75,7 +75,7 @@ export function OrderItemsCard({ items, pricing }: OrderItemsCardProps) {
             <span>-{formatIDR(pricing.discount_amount)}</span>
           </div>
         )}
-        <div className="flex justify-between pt-2 border-t border-border font-heading font-bold text-base text-foreground">
+        <div className="flex justify-between pt-2 border-t border-border font-body font-bold text-base text-foreground">
           <span>Total Pembayaran</span>
           <span className="text-primary">{formatIDR(pricing.total)}</span>
         </div>

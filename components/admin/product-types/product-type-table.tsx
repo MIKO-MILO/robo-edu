@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import type { ProductType, PaginationMeta, UUID } from "@/types";
@@ -72,7 +72,7 @@ export function ProductTypeTable({
         <div className="mb-4 rounded-full border border-border bg-accent-yellow/30 p-4">
           <TagIcon className="size-10 text-foreground" />
         </div>
-        <h3 className="font-heading text-lg font-bold text-foreground">
+        <h3 className="font-body text-lg font-bold text-foreground">
           Tidak Ada Tipe Produk
         </h3>
         <p className="mt-1 max-w-sm font-body text-sm text-muted-foreground">
@@ -90,7 +90,7 @@ export function ProductTypeTable({
         <div className="overflow-x-auto rounded-2xl border border-border bg-card">
           <table className="w-full border-collapse text-left font-body">
             <thead>
-              <tr className="border-b border-border bg-accent-soft-blue/40 font-heading text-xs uppercase tracking-wider text-foreground">
+              <tr className="border-b border-border bg-accent-soft-blue/40 font-body text-xs uppercase tracking-wider text-foreground">
                 <th className="px-4 py-3.5 font-bold">Nama Tipe Produk</th>
                 <th className="px-4 py-3.5 font-bold">Slug</th>
                 <th className="px-4 py-3.5 font-bold">Deskripsi</th>
@@ -110,7 +110,7 @@ export function ProductTypeTable({
                       <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-accent-yellow/30">
                         <TagIcon className="size-4 text-foreground" />
                       </div>
-                      <span className="font-heading font-bold text-foreground">
+                      <span className="font-body font-bold text-foreground">
                         {productType.name}
                       </span>
                     </div>
@@ -154,10 +154,11 @@ export function ProductTypeTable({
                     <div className="flex items-center justify-end gap-2">
                       {onEdit && (
                         <Button
+                          neo={false}
                           type="button"
                           variant="accent-yellow"
                           size="xs"
-                          neo={false}
+
                           onClick={() => onEdit(productType)}
                           title="Edit Tipe Produk"
                         >
@@ -167,10 +168,11 @@ export function ProductTypeTable({
                       )}
                       {onDelete && (
                         <Button
+                          neo={false}
                           type="button"
                           variant="danger"
                           size="xs"
-                          neo={false}
+
                           onClick={() => setDeleteTarget(productType)}
                           disabled={isDeletingId === productType.id}
                           title="Hapus Tipe Produk"

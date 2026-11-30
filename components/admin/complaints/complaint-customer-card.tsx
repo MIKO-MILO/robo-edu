@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { User, Mail, Phone } from "@/components/ui/icons";
 
 export interface ComplaintCustomerCardProps {
@@ -18,10 +18,10 @@ export function ComplaintCustomerCard({
   customerPhone,
 }: ComplaintCustomerCardProps) {
   return (
-    <div className="bg-card rounded-2xl border-2 border-border p-5 shadow-xs space-y-4">
-      <div className="flex items-center gap-2 border-b-2 border-border pb-3">
+    <div className="bg-card rounded-2xl p-5 shadow-xs space-y-4">
+      <div className="flex items-center gap-2 border-b border-border/20 pb-3">
         <User className="size-4 text-primary" />
-        <h3 className="font-heading font-bold text-base text-foreground">
+        <h3 className="font-body font-bold text-base text-foreground">
           Kontak Customer
         </h3>
       </div>

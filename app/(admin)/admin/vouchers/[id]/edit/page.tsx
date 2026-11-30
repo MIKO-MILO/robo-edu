@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { use } from "react";
 import { useRouter } from "next/navigation";
@@ -42,16 +42,16 @@ export default function EditVoucherPage({ params }: EditVoucherPageProps) {
   if (isError || !response?.data) {
     return (
       <div className="max-w-5xl mx-auto space-y-4">
-        <div className="flex items-center gap-3 p-4 rounded-2xl border-2 border-border bg-danger-bg text-danger neo-shadow">
+        <div className="flex items-center gap-3 p-4 rounded-2xl bg-danger-bg text-danger">
           <AlertTriangleIcon className="size-5 shrink-0" />
           <div className="flex-1 text-xs md:text-sm font-medium">
             Gagal memuat data voucher: {error instanceof Error ? error.message : "Terjadi kesalahan server"}
           </div>
-          <Button type="button" variant="outline" size="xs" onClick={() => refetch()}>
+          <Button neo={false} type="button" variant="outline" size="xs" onClick={() => refetch()}>
             Coba Lagi
           </Button>
         </div>
-        <Button variant="outline" onClick={() => router.back()}>
+        <Button neo={false} variant="outline" onClick={() => router.back()}>
           <ArrowLeftIcon className="size-4 mr-2" />
           Kembali
         </Button>

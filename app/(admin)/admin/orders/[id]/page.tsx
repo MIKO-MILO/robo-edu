@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { use, useEffect, useState } from "react";
 import { RefreshCw, AlertTriangle, Plus, Loader2 } from "@/components/ui/icons";
@@ -250,7 +250,7 @@ export default function AdminOrderDetailPage({ params }: AdminOrderDetailPagePro
           <AlertTriangle className="size-7" />
         </div>
         <div>
-          <p className="font-heading font-bold text-lg text-foreground">
+          <p className="font-body font-bold text-lg text-foreground">
             Gagal memuat pesanan
           </p>
           <p className="text-sm text-muted-foreground mt-1">
@@ -258,6 +258,7 @@ export default function AdminOrderDetailPage({ params }: AdminOrderDetailPagePro
           </p>
         </div>
         <Button
+          neo={false}
           variant="outline"
           size="sm"
           onClick={() => {
@@ -339,6 +340,7 @@ export default function AdminOrderDetailPage({ params }: AdminOrderDetailPagePro
         />
 
         <Button
+          neo={false}
           type="button"
           variant="outline"
           size="sm"
@@ -366,9 +368,9 @@ export default function AdminOrderDetailPage({ params }: AdminOrderDetailPagePro
 
       {/* Voucher info jika ada */}
       {order.voucher_code_snapshot && (
-        <div className="rounded-2xl border-2 border-border bg-accent-yellow/20 px-4 py-3 text-sm font-body text-foreground">
+        <div className="rounded-2xl bg-accent-yellow/20 px-4 py-3 text-sm font-body text-foreground">
           Voucher digunakan:{" "}
-          <span className="font-heading font-bold">{order.voucher_code_snapshot}</span>
+          <span className="font-body font-bold">{order.voucher_code_snapshot}</span>
           {order.discount_amount > 0 && (
             <span className="text-success ml-2 font-bold">
               (diskon Rp{order.discount_amount.toLocaleString("id-ID")})
@@ -398,15 +400,15 @@ export default function AdminOrderDetailPage({ params }: AdminOrderDetailPagePro
 
       {/* Shipment + form tambah checkpoint — muncul bila shipment sudah ada */}
       {order.shipment && (
-        <div className="bg-card rounded-2xl border-2 border-border p-4 space-y-4">
-          <h3 className="font-heading font-bold text-sm text-foreground">Riwayat Pengiriman</h3>
+        <div className="bg-card rounded-2xl p-4 space-y-4">
+          <h3 className="font-body font-semibold text-sm text-foreground">Riwayat Pengiriman</h3>
 
           {order.shipment.trackings.length > 0 ? (
             <ol className="relative border-l-2 border-border space-y-4 pl-4">
               {order.shipment.trackings.map((t) => (
                 <li key={t.id} className="relative">
                   <div className="absolute -left-[1.125rem] top-1 size-3 rounded-full border-2 border-primary bg-background" />
-                  <p className="font-heading font-bold text-xs text-foreground">{t.status}</p>
+                  <p className="font-body font-semibold text-xs text-foreground">{t.status}</p>
                   {t.description && (
                     <p className="text-xs text-muted-foreground font-body mt-0.5">{t.description}</p>
                   )}
@@ -430,7 +432,7 @@ export default function AdminOrderDetailPage({ params }: AdminOrderDetailPagePro
 
           {/* ── Form: tambah checkpoint tracking ──────────────────────── */}
           <div className="rounded-xl border border-border bg-muted/30 p-3 space-y-3">
-            <p className="text-xs font-heading font-bold text-foreground flex items-center gap-1.5">
+            <p className="text-xs font-body font-bold text-foreground flex items-center gap-1.5">
               <Plus className="size-3.5" />
               Tambah Checkpoint
             </p>
@@ -490,6 +492,7 @@ export default function AdminOrderDetailPage({ params }: AdminOrderDetailPagePro
             )}
 
             <Button
+              neo={false}
               type="button"
               size="sm"
               onClick={handleAddCheckpoint}

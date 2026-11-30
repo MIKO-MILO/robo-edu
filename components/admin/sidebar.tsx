@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -233,12 +233,12 @@ export function AdminSidebar({
         {/* Brand Logo Header */}
         <div className="flex items-center justify-between h-16 px-4 border-b border-border bg-background">
           <Link href="/admin/dashboard" className="flex items-center gap-3 overflow-hidden">
-            <div className="flex size-10 items-center justify-center rounded-2xl bg-primary text-primary-100 font-heading font-extrabold shrink-0">
+            <div className="flex size-10 items-center justify-center rounded-2xl bg-primary text-primary-100 font-body font-extrabold shrink-0">
               <Bot className="size-6 animate-waving-hand" />
             </div>
             {!collapsed && (
               <div className="flex flex-col">
-                <span className="font-heading font-extrabold text-base tracking-tight text-foreground leading-tight">
+                <span className="font-body font-extrabold text-base tracking-tight text-foreground leading-tight">
                   ROBO<span className="text-primary">-EDU</span>
                 </span>
                 <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
@@ -337,7 +337,7 @@ export function AdminSidebar({
 
                 {!collapsed && (
                   <div className="flex flex-col overflow-hidden min-w-0">
-                    <span className="text-xs font-bold text-foreground font-heading truncate leading-tight">
+                    <span className="text-xs font-bold text-foreground font-body truncate leading-tight">
                       {currentUser.name}
                     </span>
                     <span className="text-[10px] text-muted-foreground font-body truncate leading-tight">

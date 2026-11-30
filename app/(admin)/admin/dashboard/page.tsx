@@ -1,4 +1,4 @@
-/*  */"use client";
+﻿/*  */"use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PROTOTYPE — Dashboard Admin UI Variants
@@ -79,10 +79,10 @@ function AdminDashboardContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
+            <h1 className="font-body text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
               Dashboard Admin
             </h1>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-accent-yellow text-secondary border border-secondary neo-shadow-icon">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-accent-yellow text-secondary border border-secondary">
               <Sparkles className="size-3 fill-current" />
               RoboEdu
             </span>
@@ -95,10 +95,11 @@ function AdminDashboardContent() {
         {/* Action Controls */}
         <div className="flex items-center gap-2">
           <Button
+            neo={false}
             type="button"
             variant="outline"
             size="default"
-            neo
+
             onClick={() => refetch()}
             disabled={isFetching}
             className="bg-card"
@@ -115,10 +116,10 @@ function AdminDashboardContent() {
 
       {/* Error State — shown when request fails; hides data cards to avoid misleading zeros */}
       {isError && (
-        <div className="flex flex-col items-center justify-center gap-4 py-16 px-6 rounded-3xl border-2 border-danger/30 bg-danger-bg text-danger neo-shadow">
+        <div className="flex flex-col items-center justify-center gap-4 py-16 px-6 rounded-3xl border border-danger/20 bg-danger-bg/60 text-danger">
           <AlertTriangleIcon className="size-10 stroke-[1.5]" />
           <div className="text-center">
-            <p className="font-heading text-lg font-extrabold text-danger">
+            <p className="font-body text-lg font-bold text-danger">
               Gagal Memuat Data Dashboard
             </p>
             <p className="font-body text-sm text-muted-foreground mt-1 max-w-sm">
@@ -128,6 +129,7 @@ function AdminDashboardContent() {
             </p>
           </div>
           <Button
+            neo={false}
             type="button"
             variant="outline"
             size="default"
@@ -151,7 +153,7 @@ function AdminDashboardContent() {
               {[1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
-                  className="h-36 rounded-3xl bg-muted/60 border-2 border-border/30 animate-pulse"
+                  className="h-36 rounded-3xl bg-muted/60/30 animate-pulse"
                 />
               ))}
             </>

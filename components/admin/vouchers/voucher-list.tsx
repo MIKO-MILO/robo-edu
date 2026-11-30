@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo } from "react";
 import type { Voucher, PaginationMeta, UUID } from "@/types";
@@ -109,7 +109,7 @@ export function VoucherList({
         <div className="p-4 rounded-full bg-accent-soft-blue/30 border border-border mb-4">
           <TicketIcon className="size-10 text-foreground" />
         </div>
-        <h3 className="font-heading font-bold text-lg text-foreground">Tidak Ada Voucher</h3>
+        <h3 className="font-body font-bold text-lg text-foreground">Tidak Ada Voucher</h3>
         <p className="font-body text-sm text-muted-foreground mt-1 max-w-sm">
           Belum ada voucher yang tersedia atau tidak ada voucher yang cocok dengan filter pencarian.
         </p>
@@ -123,7 +123,7 @@ export function VoucherList({
       <div className="overflow-x-auto rounded-2xl border border-border bg-card">
         <table className="w-full text-left border-collapse font-body">
           <thead>
-            <tr className="border-b border-border bg-accent-soft-blue/40 text-foreground font-heading text-xs uppercase tracking-wider">
+            <tr className="border-b border-border bg-accent-soft-blue/40 text-foreground font-body text-xs uppercase tracking-wider">
               <th className="py-3.5 px-4 font-bold">Voucher</th>
               <th className="py-3.5 px-4 font-bold">Diskon</th>
               <th className="py-3.5 px-4 font-bold">Limit Penggunaan</th>
@@ -141,7 +141,7 @@ export function VoucherList({
               >
                 {/* Voucher Info */}
                 <td className="py-3 px-4">
-                  <div className="font-heading font-bold text-foreground line-clamp-1">
+                  <div className="font-body font-bold text-foreground line-clamp-1">
                     {voucher.code}
                   </div>
                   <div className="text-xs text-muted-foreground">
@@ -212,10 +212,11 @@ export function VoucherList({
                 <td className="py-3 px-4 text-right">
                   <div className="flex items-center justify-end gap-2">
                     <Button
+                      neo={false}
                       type="button"
                       variant="outline"
                       size="xs"
-                      neo={false}
+
                       onClick={() => setPreviewVoucher(voucher)}
                       title="Lihat Preview Tiket"
                     >
@@ -224,10 +225,11 @@ export function VoucherList({
                     </Button>
                     {onEdit && (
                       <Button
+                        neo={false}
                         type="button"
                         variant="accent-yellow"
                         size="xs"
-                        neo={false}
+
                         onClick={() => onEdit(voucher)}
                         title="Edit Voucher"
                       >
@@ -237,10 +239,11 @@ export function VoucherList({
                     )}
                     {onDelete && (
                       <Button
+                        neo={false}
                         type="button"
                         variant="danger"
                         size="xs"
-                        neo={false}
+
                         onClick={() => onDelete(voucher.id)}
                         title="Hapus Voucher"
                       >
@@ -271,7 +274,7 @@ export function VoucherList({
       <Dialog open={!!previewVoucher} onOpenChange={(open) => !open && setPreviewVoucher(null)}>
         <DialogContent className="max-w-4xl p-6 bg-card border-border">
           <DialogHeader className="border-b border-border/60 pb-3">
-            <DialogTitle className="font-heading font-bold text-lg text-foreground flex items-center gap-2">
+            <DialogTitle className="font-body font-bold text-lg text-foreground flex items-center gap-2">
               <EyeIcon className="size-5 text-primary" />
               Preview Kartu Voucher: {previewVoucher?.code}
             </DialogTitle>

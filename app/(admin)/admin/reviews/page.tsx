@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, {
   useState,
@@ -225,7 +225,7 @@ function AdminReviewsContent() {
             <div className="p-2 rounded-xl bg-primary/10 text-primary border border-primary/20">
               <Star className="size-5 fill-primary/30" />
             </div>
-            <h1 className="text-2xl md:text-3xl font-heading font-bold text-foreground">
+            <h1 className="text-2xl md:text-3xl font-body font-extrabold text-foreground">
               Moderasi Ulasan Customer
             </h1>
           </div>
@@ -234,12 +234,13 @@ function AdminReviewsContent() {
           </p>
         </div>
         <Button
+          neo={false}
           type="button"
           variant="outline"
           size="sm"
-          neo={false}
+
           onClick={load}
-          className="gap-1.5 rounded-xl border border-border font-heading font-bold text-xs self-start sm:self-auto"
+          className="gap-1.5 rounded-xl border border-border font-body font-semibold text-xs self-start sm:self-auto"
         >
           <RefreshCw className="size-3.5" />
           Refresh
@@ -254,7 +255,7 @@ function AdminReviewsContent() {
         <div className="flex items-center gap-2.5 rounded-2xl border-2 border-danger/30 bg-danger-bg px-4 py-3 text-sm text-danger">
           <AlertCircle className="size-4 shrink-0" />
           <span>{loadError}</span>
-          <Button variant="outline" size="xs" onClick={load} className="ml-auto">
+          <Button neo={false} variant="outline" size="xs" onClick={load} className="ml-auto">
             Coba Lagi
           </Button>
         </div>
@@ -322,7 +323,7 @@ function AdminReviewsContent() {
               type="button"
               disabled={currentPage <= 1}
               onClick={() => handlePageChange(currentPage - 1)}
-              className="px-3 py-1.5 rounded-xl border-2 border-border bg-card hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed font-heading font-bold text-xs transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-card hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed font-body font-semibold text-xs transition-colors"
             >
               ← Sebelumnya
             </button>
@@ -330,7 +331,7 @@ function AdminReviewsContent() {
               type="button"
               disabled={currentPage >= meta.totalPages}
               onClick={() => handlePageChange(currentPage + 1)}
-              className="px-3 py-1.5 rounded-xl border-2 border-border bg-card hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed font-heading font-bold text-xs transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-card hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed font-body font-semibold text-xs transition-colors"
             >
               Berikutnya →
             </button>

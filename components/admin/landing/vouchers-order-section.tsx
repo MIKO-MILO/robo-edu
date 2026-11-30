@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef, useCallback } from "react";
 import Link from "next/link";
@@ -129,7 +129,7 @@ function DraggableVoucherList({ items, onReorder }: DragListProps) {
           <GripVertical className="size-4 text-muted-foreground/60 shrink-0" aria-hidden="true" />
 
           {/* Position badge */}
-          <span className="w-5 text-center text-xs font-heading font-bold text-muted-foreground shrink-0">
+          <span className="w-5 text-center text-xs font-body font-bold text-muted-foreground shrink-0">
             {idx + 1}
           </span>
 
@@ -140,7 +140,7 @@ function DraggableVoucherList({ items, onReorder }: DragListProps) {
 
           {/* Info */}
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-heading font-bold text-foreground truncate">
+            <p className="text-xs font-body font-bold text-foreground truncate">
               {entry.voucher.name}
             </p>
             <p className="text-[10px] text-muted-foreground font-mono truncate">
@@ -154,7 +154,7 @@ function DraggableVoucherList({ items, onReorder }: DragListProps) {
           {/* Active badge */}
           <span
             className={cn(
-              "shrink-0 text-[10px] font-heading font-bold px-1.5 py-0.5 rounded-lg border",
+              "shrink-0 text-[10px] font-body font-bold px-1.5 py-0.5 rounded-lg border",
               entry.voucher.is_active
                 ? "bg-success-bg text-success border-success/30"
                 : "bg-muted text-muted-foreground border-border",
@@ -218,7 +218,7 @@ export function VouchersOrderSection() {
           </div>
 
           {/* Counter */}
-          <div className="shrink-0 flex items-center gap-1.5 rounded-xl border border-border bg-muted/40 px-3 py-1.5 text-xs font-heading font-bold text-foreground">
+          <div className="shrink-0 flex items-center gap-1.5 rounded-xl border border-border bg-muted/40 px-3 py-1.5 text-xs font-body font-bold text-foreground">
             <Ticket className="size-3.5 text-primary" />
             <span>
               {displayItems.length}
@@ -232,7 +232,7 @@ export function VouchersOrderSection() {
           <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-danger/30 bg-danger-bg px-4 py-3 text-xs text-danger">
             <AlertCircle className="size-4 shrink-0" />
             <span>{error instanceof Error ? error.message : "Gagal memuat data."}</span>
-            <Button variant="outline" size="xs" onClick={() => void refetch()} className="ml-auto">
+            <Button neo={false} variant="outline" size="xs" onClick={() => void refetch()} className="ml-auto">
               Coba Lagi
             </Button>
           </div>
@@ -253,7 +253,7 @@ export function VouchersOrderSection() {
               <Ticket className="size-6 text-muted-foreground" />
             </div>
             <div>
-              <p className="text-sm font-heading font-bold text-foreground">Belum Ada Voucher Featured</p>
+              <p className="text-sm font-body font-bold text-foreground">Belum Ada Voucher Featured</p>
               <p className="text-xs text-muted-foreground mt-1">
                 Aktifkan toggle "Landing Page" di{" "}
                 <Link

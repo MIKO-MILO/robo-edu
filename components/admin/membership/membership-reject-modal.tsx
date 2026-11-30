@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { AlertTriangle, X } from "@/components/ui/icons";
@@ -62,7 +62,7 @@ export function ResellerRejectModal({
         <div className="flex items-center justify-between pb-3 border-b border-border">
           <div className="flex items-center gap-2">
             <AlertTriangle className="size-5 text-danger shrink-0" />
-            <h3 className="font-heading text-base font-bold text-foreground">
+            <h3 className="font-body text-base font-bold text-foreground">
               Konfirmasi Penolakan
             </h3>
           </div>
@@ -79,7 +79,7 @@ export function ResellerRejectModal({
         {/* Body */}
         <p className="text-xs text-foreground/80 font-body leading-relaxed">
           Apakah Anda yakin ingin menolak pengajuan reseller untuk{" "}
-          <strong className="font-heading font-bold">{applicantName}</strong>{" "}
+          <strong className="font-body font-bold">{applicantName}</strong>{" "}
           <span className="font-mono text-[10px] bg-accent-soft-blue px-1.5 py-0.5 border border-border">
             {applicantId}
           </span>
@@ -90,7 +90,7 @@ export function ResellerRejectModal({
         <div className="space-y-1.5">
           <label
             htmlFor="rejectReason"
-            className="block font-heading text-xs font-bold text-foreground"
+            className="block font-body text-xs font-semibold text-foreground"
           >
             Alasan Penolakan (Wajib):
           </label>
@@ -99,7 +99,7 @@ export function ResellerRejectModal({
             value={selectedReason}
             onChange={(e) => setSelectedReason(e.target.value as RejectReason)}
             className={cn(
-              "w-full border-2 border-border bg-muted px-3 py-2 text-xs font-body",
+              "w-full bg-muted px-3 py-2 text-xs font-body",
               "focus:outline-none focus:bg-card focus:shadow-[2px_2px_0px_0px_#2483D0]",
               "transition-shadow duration-100"
             )}
@@ -118,8 +118,8 @@ export function ResellerRejectModal({
             type="button"
             onClick={onClose}
             className={cn(
-              "border-2 border-border bg-card hover:bg-muted",
-              "px-4 py-2 text-xs font-heading font-bold",
+              "bg-card hover:bg-muted",
+              "px-4 py-2 text-xs font-body font-bold",
               "transition-all duration-100 active:translate-x-0.5 active:translate-y-0.5"
             )}
           >
@@ -129,8 +129,8 @@ export function ResellerRejectModal({
             type="button"
             onClick={handleConfirm}
             className={cn(
-              "border-2 border-border bg-danger-bg hover:bg-accent-pink text-danger",
-              "px-4 py-2 text-xs font-heading font-bold neo-shadow neo-shadow-hover",
+              "bg-danger-bg hover:bg-accent-pink text-danger",
+              "px-4 py-2 text-xs font-body font-bold",
               "transition-all duration-100"
             )}
           >

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import type { LowStockItem } from "@/types";
@@ -40,7 +40,7 @@ export function LowStockBanner({ items, isLoading }: LowStockBannerProps) {
 
         <div className="flex-1 space-y-2">
           <div>
-            <p className="font-heading text-sm font-bold text-amber-800 dark:text-amber-300">
+            <p className="font-body text-sm font-semibold text-amber-800 dark:text-amber-300">
               {items.length} varian dengan stok menipis
             </p>
             <p className="font-body text-xs text-amber-700 dark:text-amber-400">

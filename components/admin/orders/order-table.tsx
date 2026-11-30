@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
@@ -76,11 +76,11 @@ export function OrderTable({ data, isLoading = false }: OrderTableProps) {
 
   return (
     <>
-      <div className="bg-card rounded-2xl border-2 border-border overflow-hidden shadow-xs">
+      <div className="bg-card rounded-2xl overflow-hidden shadow-xs">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse font-body text-sm">
           <thead>
-            <tr className="border-b-2 border-border bg-accent-soft-blue/40 text-xs font-heading font-bold uppercase tracking-wider text-muted-foreground">
+            <tr className="border-b border-border/20 bg-accent-soft-blue/40 text-xs font-body font-bold uppercase tracking-wider text-muted-foreground">
               <th className="py-3.5 px-4">No. Order</th>
               <th className="py-3.5 px-4">Customer</th>
               <th className="py-3.5 px-4">Item &amp; Produk</th>
@@ -112,7 +112,7 @@ export function OrderTable({ data, isLoading = false }: OrderTableProps) {
                 >
                   <div className="flex flex-col items-center justify-center gap-2">
                     <XCircle className="size-8 text-muted-foreground" />
-                    <p className="font-heading font-bold text-sm">
+                    <p className="font-body font-semibold text-sm">
                       Tidak ada pesanan ditemukan
                     </p>
                     <p className="text-xs">
@@ -133,7 +133,7 @@ export function OrderTable({ data, isLoading = false }: OrderTableProps) {
                 >
                   {/* Order Number & Date */}
                   <td className="py-3.5 px-4">
-                    <div className="font-heading font-bold text-foreground group-hover:text-primary transition-colors">
+                    <div className="font-body font-bold text-foreground group-hover:text-primary transition-colors">
                       {order.order_number}
                     </div>
                     <div className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
@@ -170,7 +170,7 @@ export function OrderTable({ data, isLoading = false }: OrderTableProps) {
 
                   {/* Total */}
                   <td className="py-3.5 px-4">
-                    <div className="font-heading font-bold text-foreground">
+                    <div className="font-body font-bold text-foreground">
                       {formatIDR(order.total)}
                     </div>
                     <div className="text-[11px] text-muted-foreground mt-0.5">
@@ -188,7 +188,7 @@ export function OrderTable({ data, isLoading = false }: OrderTableProps) {
                           customLabel={display.label}
                           statusTheme={display.theme}
                           size="sm"
-                          neo
+                          neo={false}
                         />
                       );
                     })()}
@@ -202,6 +202,7 @@ export function OrderTable({ data, isLoading = false }: OrderTableProps) {
                     <div className="flex items-center justify-center gap-1.5">
                       {/* Detail — icon only */}
                       <Button
+                        neo={false}
                         type="button"
                         variant="outline"
                         size="xs"
@@ -217,6 +218,7 @@ export function OrderTable({ data, isLoading = false }: OrderTableProps) {
 
                       {/* Edit Status */}
                       <Button
+                        neo={false}
                         type="button"
                         variant="outline"
                         size="xs"

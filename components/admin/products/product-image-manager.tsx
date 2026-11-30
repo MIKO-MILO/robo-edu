@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef } from "react";
 import type { ProductImage, UUID } from "@/types";
@@ -85,7 +85,7 @@ export function ProductImageManager({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
         <div>
-          <h3 className="font-heading text-lg font-bold text-foreground flex items-center gap-2">
+          <h3 className="font-body text-lg font-bold text-foreground flex items-center gap-2">
             <ImageIcon className="size-5 text-primary" />
             <span>Galeri Foto Produk</span>
           </h3>
@@ -104,10 +104,11 @@ export function ProductImageManager({
               onChange={handleFileChange}
             />
             <Button
+              neo={false}
               type="button"
               variant="accent-yellow"
               size="sm"
-              neo={false}
+
               disabled={isUploading}
               onClick={() => fileInputRef.current?.click()}
             >
@@ -189,6 +190,7 @@ export function ProductImageManager({
                   {/* Move Buttons */}
                   <div className="flex items-center gap-1">
                     <Button
+                      neo={false}
                       type="button"
                       variant="ghost"
                       size="icon-xs"
@@ -199,6 +201,7 @@ export function ProductImageManager({
                       <ArrowUpIcon className="size-3" />
                     </Button>
                     <Button
+                      neo={false}
                       type="button"
                       variant="ghost"
                       size="icon-xs"
@@ -213,10 +216,11 @@ export function ProductImageManager({
                   {/* Delete Button */}
                   {onDeleteImage && (
                     <Button
+                      neo={false}
                       type="button"
                       variant="danger"
                       size="icon-xs"
-                      neo={false}
+
                       onClick={() => onDeleteImage(img.id)}
                       title="Hapus Gambar"
                     >
@@ -228,6 +232,7 @@ export function ProductImageManager({
                 {/* Set Primary Button */}
                 {!img.is_primary && onReorderImage && (
                   <Button
+                    neo={false}
                     type="button"
                     variant="outline"
                     size="xs"

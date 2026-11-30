@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Inbox } from "lucide-react";
+import { Inbox } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 const SOFT_SHADOW = {

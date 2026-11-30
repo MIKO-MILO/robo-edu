@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface OrderInfoCardProps {
@@ -22,11 +22,11 @@ export function OrderInfoCard({
   return (
     <div
       className={cn(
-        "p-5 rounded-2xl bg-card border-2 border-border shadow-xs space-y-3",
+        "p-5 rounded-2xl bg-card shadow-xs space-y-3",
         className
       )}
     >
-      <h2 className="font-heading font-bold text-base text-foreground flex items-center gap-2">
+      <h2 className="font-body font-bold text-base text-foreground flex items-center gap-2">
         <span className="text-primary">{icon}</span>
         {title}
       </h2>

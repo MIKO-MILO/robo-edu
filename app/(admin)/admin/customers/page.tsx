@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useMemo, useState, Suspense, useTransition } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
@@ -204,7 +204,7 @@ function AdminCustomersContent() {
         <div className="flex items-start gap-3 rounded-2xl border-2 border-destructive/30 bg-destructive/10 p-4 text-destructive">
           <AlertTriangle className="size-5 shrink-0 mt-0.5" />
           <div className="flex-1 space-y-1">
-            <p className="font-heading font-bold text-sm">
+            <p className="font-body font-semibold text-sm">
               Gagal memuat data pelanggan
             </p>
             <p className="text-xs opacity-90">
@@ -214,6 +214,7 @@ function AdminCustomersContent() {
             </p>
           </div>
           <Button
+            neo={false}
             type="button"
             variant="outline"
             size="sm"
@@ -232,7 +233,7 @@ function AdminCustomersContent() {
             {/* <div className="p-2 rounded-xl bg-primary/10 text-primary border border-primary/20">
               <Users className="size-5" />
             </div> */}
-            <h1 className="text-2xl md:text-3xl font-heading font-bold text-foreground">
+            <h1 className="text-2xl md:text-3xl font-body font-extrabold text-foreground">
               Manajemen Pelanggan
             </h1>
           </div>
@@ -244,12 +245,13 @@ function AdminCustomersContent() {
 
         <div className="flex items-center gap-2">
           <Button
+            neo={false}
             type="button"
             variant="outline"
             size="sm"
             onClick={handleExport}
             disabled={isExporting}
-            className="gap-1.5 rounded-xl border-2 border-border font-heading font-bold text-xs"
+            className="gap-1.5 rounded-xl font-body font-semibold text-xs"
           >
             {isExporting ? (
               <Loader2 className="size-3.5 animate-spin" />

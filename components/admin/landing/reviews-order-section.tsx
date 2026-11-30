@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef, useCallback } from "react";
 import Link from "next/link";
@@ -117,7 +117,7 @@ function DraggableReviewList({ items, onReorder }: DragListProps) {
           <GripVertical className="size-4 text-muted-foreground/60 shrink-0" aria-hidden="true" />
 
           {/* Position badge */}
-          <span className="w-5 text-center text-xs font-heading font-bold text-muted-foreground shrink-0">
+          <span className="w-5 text-center text-xs font-body font-bold text-muted-foreground shrink-0">
             {idx + 1}
           </span>
 
@@ -129,7 +129,7 @@ function DraggableReviewList({ items, onReorder }: DragListProps) {
           {/* Info */}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
-              <p className="text-xs font-heading font-bold text-foreground truncate">
+              <p className="text-xs font-body font-bold text-foreground truncate">
                 {entry.review.user_name}
               </p>
               <StarRow rating={entry.review.rating} />
@@ -144,7 +144,7 @@ function DraggableReviewList({ items, onReorder }: DragListProps) {
           {/* Status badge */}
           <span
             className={cn(
-              "shrink-0 text-[10px] font-heading font-bold px-1.5 py-0.5 rounded-lg border",
+              "shrink-0 text-[10px] font-body font-bold px-1.5 py-0.5 rounded-lg border",
               entry.review.status === "PUBLISHED"
                 ? "bg-success-bg text-success border-success/30"
                 : "bg-muted text-muted-foreground border-border",
@@ -206,7 +206,7 @@ export function ReviewsOrderSection() {
           </div>
 
           {/* Counter */}
-          <div className="shrink-0 flex items-center gap-1.5 rounded-xl border border-border bg-muted/40 px-3 py-1.5 text-xs font-heading font-bold text-foreground">
+          <div className="shrink-0 flex items-center gap-1.5 rounded-xl border border-border bg-muted/40 px-3 py-1.5 text-xs font-body font-bold text-foreground">
             <MessageSquare className="size-3.5 text-amber-500" />
             <span>{displayItems.length}</span>
           </div>
@@ -217,7 +217,7 @@ export function ReviewsOrderSection() {
           <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-danger/30 bg-danger-bg px-4 py-3 text-xs text-danger">
             <AlertCircle className="size-4 shrink-0" />
             <span>{error instanceof Error ? error.message : "Gagal memuat data."}</span>
-            <Button variant="outline" size="xs" onClick={() => void refetch()} className="ml-auto">
+            <Button neo={false} variant="outline" size="xs" onClick={() => void refetch()} className="ml-auto">
               Coba Lagi
             </Button>
           </div>
@@ -238,7 +238,7 @@ export function ReviewsOrderSection() {
               <MessageSquare className="size-6 text-muted-foreground" />
             </div>
             <div>
-              <p className="text-sm font-heading font-bold text-foreground">Belum Ada Review Featured</p>
+              <p className="text-sm font-body font-bold text-foreground">Belum Ada Review Featured</p>
               <p className="text-xs text-muted-foreground mt-1">
                 Aktifkan toggle "Featured" di{" "}
                 <Link

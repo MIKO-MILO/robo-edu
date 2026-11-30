@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
@@ -98,7 +98,7 @@ export function ResellerTable({ data, isLoading = false }: ResellerTableProps) {
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse font-body text-sm">
           <thead>
-            <tr className="border-b-2 border-border bg-accent-soft-blue/40 text-xs font-heading font-bold uppercase tracking-wider text-muted-foreground">
+            <tr className="border-b border-border/20 bg-accent-soft-blue/40 text-xs font-body font-bold uppercase tracking-wider text-muted-foreground">
               <th className="py-3.5 px-4">Member</th>
               <th className="py-3.5 px-4">Kontak</th>
               <th className="py-3.5 px-4">Status</th>
@@ -131,7 +131,7 @@ export function ResellerTable({ data, isLoading = false }: ResellerTableProps) {
                 >
                   <div className="flex flex-col items-center justify-center gap-2">
                     <XCircle className="size-8 text-muted-foreground" />
-                    <p className="font-heading font-bold text-sm">
+                    <p className="font-body font-semibold text-sm">
                       Tidak ada member ditemukan
                     </p>
                     <p className="text-xs">
@@ -158,11 +158,11 @@ export function ResellerTable({ data, isLoading = false }: ResellerTableProps) {
                     {/* Member (Avatar + Nama + Email) */}
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="size-9 rounded-full bg-primary/10 border border-primary/30 text-primary font-heading font-bold text-xs flex items-center justify-center shrink-0">
+                        <div className="size-9 rounded-full bg-primary/10 border border-primary/30 text-primary font-body font-semibold text-xs flex items-center justify-center shrink-0">
                           {getInitials(member.name)}
                         </div>
                         <div>
-                          <div className="font-heading font-bold text-foreground group-hover:text-primary transition-colors text-sm">
+                          <div className="font-body font-bold text-foreground group-hover:text-primary transition-colors text-sm">
                             {member.name}
                           </div>
                           <div className="text-xs text-muted-foreground">
@@ -225,6 +225,7 @@ export function ResellerTable({ data, isLoading = false }: ResellerTableProps) {
                       onClick={(e) => e.stopPropagation()}
                     >
                       <Button
+                        neo={false}
                         type="button"
                         variant="outline"
                         size="xs"

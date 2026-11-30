@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface CustomerKpiCardProps {
@@ -33,7 +33,7 @@ export function CustomerKpiCard({
       </div>
       <div>
         <div className="text-xs text-muted-foreground font-body">{label}</div>
-        <div className="text-xl font-heading font-bold text-foreground">
+        <div className="text-xl font-body font-bold text-foreground">
           {value}
         </div>
       </div>

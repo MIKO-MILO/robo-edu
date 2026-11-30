@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
@@ -48,10 +48,10 @@ export function OrderDetailHeader({
 
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="font-heading text-2xl font-bold text-foreground tracking-tight">
+            <h1 className="font-body text-2xl font-extrabold text-foreground tracking-tight">
               {orderNumber}
             </h1>
-            <StatusBadge status={status} size="md" neo />
+            <StatusBadge status={status} size="md" />
           </div>
           <p className="font-body text-xs text-muted-foreground mt-0.5 flex items-center gap-1.5">
             <Calendar className="size-3.5" />
@@ -65,7 +65,7 @@ export function OrderDetailHeader({
           href={`/admin/customers/${customerId}`}
           className={cn(
             buttonVariants({ variant: "outline", size: "sm", neo: true }),
-            "rounded-xl gap-1.5 font-heading font-bold text-xs"
+            "rounded-xl gap-1.5 font-body font-semibold text-xs"
           )}
         >
           <User className="size-3.5" />

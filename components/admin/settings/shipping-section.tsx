@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
@@ -107,7 +107,7 @@ export function ShippingSection() {
     <div className="bg-card rounded-2xl border border-border shadow-sm divide-y divide-border">
       {/* Header */}
       <div className="p-6">
-        <h2 className="text-xl font-heading font-extrabold text-foreground mb-1">
+        <h2 className="text-xl font-body font-extrabold text-foreground mb-1">
           Konfigurasi Pengiriman
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -197,6 +197,7 @@ export function ShippingSection() {
       {/* Footer Action */}
       <div className="p-6 flex justify-end bg-muted/20">
         <Button
+          neo={false}
           variant="primary"
           onClick={handleSave}
           disabled={isSaving || pendingDefault === defaultProviderId}

@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import Link from "next/link";
 import { MessageSquareWarning, Calendar, ExternalLink, XCircle } from "@/components/ui/icons";
 import { StatusBadge } from "@/components/admin/status-badge";
@@ -24,7 +24,7 @@ export function CustomerComplaintsTab({ complaints }: CustomerComplaintsTabProps
     return (
       <div className="bg-card rounded-2xl border border-border p-10 text-center text-muted-foreground flex flex-col items-center justify-center gap-2">
         <XCircle className="size-8 text-muted-foreground" />
-        <p className="font-heading font-bold text-sm text-foreground">
+        <p className="font-body font-semibold text-sm text-foreground">
           Tidak ada komplain atau klaim garansi
         </p>
         <p className="text-xs">
@@ -38,10 +38,10 @@ export function CustomerComplaintsTab({ complaints }: CustomerComplaintsTabProps
     <div className="bg-card rounded-2xl border border-border p-5 space-y-4">
       <div className="flex items-center gap-2 border-b border-border pb-3">
         <MessageSquareWarning className="size-4 text-primary" />
-        <h3 className="font-heading font-bold text-base text-foreground">
+        <h3 className="font-body font-bold text-base text-foreground">
           Riwayat Komplain &amp; Garansi
         </h3>
-        <span className="text-xs font-heading font-bold bg-muted px-2 py-0.5 rounded-full text-muted-foreground">
+        <span className="text-xs font-body font-bold bg-muted px-2 py-0.5 rounded-full text-muted-foreground">
           {complaints.length} Komplain
         </span>
       </div>
@@ -53,10 +53,10 @@ export function CustomerComplaintsTab({ complaints }: CustomerComplaintsTabProps
             className="p-4 rounded-xl border border-border bg-muted/20 space-y-2 text-xs"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="font-heading font-bold text-sm text-foreground">
+              <div className="font-body font-semibold text-sm text-foreground">
                 {item.title}
               </div>
-              <StatusBadge status={item.status} size="sm" neo />
+              <StatusBadge status={item.status} size="sm" />
             </div>
 
             <p className="text-muted-foreground leading-relaxed">

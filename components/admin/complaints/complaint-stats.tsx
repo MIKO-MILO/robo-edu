@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { MessageSquareWarning, Inbox, Clock, CheckCircle2 } from "@/components/ui/icons";
 import type { ComplaintStats } from "./complaint-list-types";
 
@@ -14,13 +14,13 @@ interface ComplaintKpiCardProps {
  */
 function ComplaintKpiCard({ icon, label, value, iconColorClass }: ComplaintKpiCardProps) {
   return (
-    <div className="bg-card border-2 border-border rounded-2xl p-4 flex items-center gap-3 shadow-xs">
+    <div className="bg-card rounded-2xl p-4 flex items-center gap-3 shadow-xs">
       <div className={`flex size-10 items-center justify-center rounded-xl shrink-0 ${iconColorClass}`}>
         {icon}
       </div>
       <div className="min-w-0">
         <p className="font-body text-xs text-muted-foreground truncate">{label}</p>
-        <p className="font-heading font-bold text-2xl text-foreground leading-tight">{value}</p>
+        <p className="font-body font-extrabold text-2xl text-foreground leading-tight">{value}</p>
       </div>
     </div>
   );

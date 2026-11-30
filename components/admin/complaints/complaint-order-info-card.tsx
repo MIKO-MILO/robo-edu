@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { Package, ShoppingCart, Banknote } from "@/components/ui/icons";
 
 export interface ComplaintOrderInfoCardProps {
@@ -26,10 +26,10 @@ export function ComplaintOrderInfoCard({
   priceSnapshot,
 }: ComplaintOrderInfoCardProps) {
   return (
-    <div className="bg-card rounded-2xl border-2 border-border p-5 shadow-xs space-y-4">
-      <div className="flex items-center gap-2 border-b-2 border-border pb-3">
+    <div className="bg-card rounded-2xl p-5 shadow-xs space-y-4">
+      <div className="flex items-center gap-2 border-b border-border/20 pb-3">
         <Package className="size-4 text-primary" />
-        <h3 className="font-heading font-bold text-base text-foreground">
+        <h3 className="font-body font-bold text-base text-foreground">
           Item yang Diklaim
         </h3>
       </div>
@@ -73,7 +73,7 @@ export function ComplaintOrderInfoCard({
               <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">
                 Harga Saat Pembelian
               </p>
-              <p className="font-heading font-bold text-foreground text-sm">
+              <p className="font-body font-bold text-foreground text-sm">
                 {formatIDR(priceSnapshot)}
               </p>
             </div>

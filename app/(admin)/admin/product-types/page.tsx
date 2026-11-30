@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { Suspense, useTransition } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
@@ -75,7 +75,7 @@ function AdminProductTypesContent() {
       {/* Header Bar */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="font-body text-2xl font-extrabold tracking-tight text-foreground">
             Manajemen Tipe Produk
           </h1>
           <p className="mt-0.5 font-body text-xs text-muted-foreground md:text-sm">
@@ -84,10 +84,11 @@ function AdminProductTypesContent() {
         </div>
 
         <Button
+          neo={false}
           type="button"
           variant="primary"
           size="default"
-          neo
+
           onClick={() => router.push("/admin/product-types/create")}
         >
           <PlusIcon className="size-4" />
@@ -109,13 +110,13 @@ function AdminProductTypesContent() {
 
       {/* Error State */}
       {isError && (
-        <div className="flex items-center gap-3 rounded-2xl border-2 border-[#3D2900] bg-danger-bg p-4 text-danger neo-shadow">
+        <div className="flex items-center gap-3 rounded-2xl bg-danger-bg p-4 text-danger">
           <AlertTriangleIcon className="size-5 shrink-0" />
           <div className="flex-1 text-xs font-medium md:text-sm">
             Gagal memuat data tipe produk:{" "}
             {error instanceof Error ? error.message : "Terjadi kesalahan server"}
           </div>
-          <Button type="button" variant="outline" size="xs" onClick={() => refetch()}>
+          <Button neo={false} type="button" variant="outline" size="xs" onClick={() => refetch()}>
             Coba Lagi
           </Button>
         </div>

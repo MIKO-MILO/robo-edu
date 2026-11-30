@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import {
@@ -29,7 +29,7 @@ export function SalesMetricsCards({
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="h-36 rounded-3xl bg-muted/60 border-2 border-border/30 animate-pulse"
+            className="h-36 rounded-3xl bg-muted/60/30 animate-pulse"
           />
         ))}
       </div>

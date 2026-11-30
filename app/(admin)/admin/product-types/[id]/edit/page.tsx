@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { use } from "react";
 import { useRouter } from "next/navigation";
@@ -65,9 +65,9 @@ export default function EditProductTypePage({
   /* ── Error State ── */
   if (isError || !productTypeDetail) {
     return (
-      <div className="mx-auto my-12 max-w-md space-y-4 rounded-2xl border-2 border-[#3D2900] bg-danger-bg p-6 text-center text-danger neo-shadow">
+      <div className="mx-auto my-12 max-w-md space-y-4 rounded-2xl bg-danger-bg p-6 text-center text-danger">
         <AlertTriangleIcon className="mx-auto size-12" />
-        <h3 className="font-heading text-lg font-bold">
+        <h3 className="font-body text-lg font-bold">
           Tipe Produk Tidak Ditemukan
         </h3>
         <p className="font-body text-xs md:text-sm">
@@ -77,6 +77,7 @@ export default function EditProductTypePage({
         </p>
         <div className="flex items-center justify-center gap-3">
           <Button
+            neo={false}
             type="button"
             variant="outline"
             size="sm"
@@ -85,6 +86,7 @@ export default function EditProductTypePage({
             Kembali
           </Button>
           <Button
+            neo={false}
             type="button"
             variant="primary"
             size="sm"
@@ -103,17 +105,18 @@ export default function EditProductTypePage({
       <div className="flex flex-col justify-between gap-4 border-b border-border/60 pb-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <Button
+            neo={false}
             type="button"
             variant="outline"
             size="icon-sm"
-            neo
+
             onClick={() => router.push("/admin/product-types")}
             title="Kembali ke Daftar Tipe Produk"
           >
             <ArrowLeftIcon className="size-4" />
           </Button>
           <div>
-            <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">
+            <h1 className="font-body text-2xl font-extrabold tracking-tight text-foreground">
               Edit Tipe Produk: {productTypeDetail.name}
             </h1>
             <p className="mt-0.5 font-body text-xs text-muted-foreground">
@@ -123,10 +126,11 @@ export default function EditProductTypePage({
         </div>
 
         <Button
+          neo={false}
           type="button"
           variant="accent-green"
           size="default"
-          neo
+
           onClick={() => router.push("/admin/product-types")}
         >
           <CheckCircle2Icon className="size-4" />

@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import Link from "next/link";
 import { User, Mail, Phone, ExternalLink } from "@/components/ui/icons";
 import { OrderInfoCard } from "./order-info-card";
@@ -37,7 +37,7 @@ export function OrderCustomerCard({ customer }: OrderCustomerCardProps) {
           <div className="pt-2 border-t border-border mt-2">
             <Link
               href={`/admin/customers/${customer.id}`}
-              className="inline-flex items-center gap-1.5 text-xs text-primary font-heading font-bold hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs text-primary font-body font-bold hover:underline"
             >
               <ExternalLink className="size-3.5" />
               <span>Lihat Detail Pelanggan</span>

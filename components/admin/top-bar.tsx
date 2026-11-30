@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -52,10 +52,10 @@ export function AdminTopBar({
         )}
 
         <Link href="/admin/dashboard" className="flex lg:hidden items-center gap-2">
-          <div className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-100 font-heading font-extrabold">
+          <div className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-100 font-body font-extrabold">
             <Bot className="size-5" />
           </div>
-          <span className="font-heading font-bold text-sm text-foreground">
+          <span className="font-body font-semibold text-sm text-foreground">
             ROBO<span className="text-primary">-EDU</span>
           </span>
         </Link>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import {
@@ -197,7 +197,7 @@ export function DataTable<TData>({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm border-collapse">
             <thead>
-              <tr className="border-b border-border bg-muted/50 text-foreground font-heading text-xs font-bold uppercase tracking-wider">
+              <tr className="border-b border-border bg-muted/50 text-foreground font-body text-xs font-bold uppercase tracking-wide">
                 {columns.map((col) => {
                   const isSorted = sortColumn === col.key;
                   return (

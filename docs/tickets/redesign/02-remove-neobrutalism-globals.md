@@ -4,7 +4,7 @@
 
 **Blocked by:** 01 — komponen atomic baru harus tersedia sebelum call site lama bisa dimigrasikan
 
-**Status:** ready-for-agent
+**Status:** done (implemented 2026-11-30)
 
 ## Scope
 
@@ -97,11 +97,22 @@ Setelah prop `neo` dihapus dari kedua komponen (tiket 01), hapus semua sisa pass
 
 ## Acceptance Criteria
 
-- [ ] Zero occurrences of `font-heading` di `components/admin/**` dan `app/(admin)/**`
-- [ ] Zero occurrences of `neo-shadow`, `neo-shadow-hover`, `neo-shadow-icon` di `components/admin/**` dan `app/(admin)/**` (kecuali file prototype)
-- [ ] Zero occurrences of `border-2 border-[#3D2900]` hardcoded di `app/(admin)/**`
-- [ ] Zero occurrences of `neo` prop on `Button` yang bernilai `true` di komponen admin (baik eksplisit maupun default)
-- [ ] `StatusBadge` calls di admin tidak lagi menggunakan prop `neo`
-- [ ] TypeScript tidak ada error baru
-- [ ] Semua halaman admin masih render tanpa visual broken (tidak ada layout collapse atau teks hilang)
-- [ ] File prototype (`prototype-*.tsx`) dikecualikan dari sweep ini — boleh tetap ada neo-shadow untuk referensi
+- [x] Zero occurrences of `font-heading` di `components/admin/**` dan `app/(admin)/**`
+- [x] Zero occurrences of `neo-shadow`, `neo-shadow-hover`, `neo-shadow-icon` di `components/admin/**` dan `app/(admin)/**` (kecuali file prototype)
+- [x] Zero occurrences of `border-2 border-[#3D2900]` hardcoded di `app/(admin)/**`
+- [x] Zero occurrences of `neo` prop on `Button` yang bernilai `true` di komponen admin (baik eksplisit maupun default)
+- [x] `StatusBadge` calls di admin tidak lagi menggunakan prop `neo`
+- [x] TypeScript tidak ada error baru (hanya error pre-existing `@hugeicons/react` module types yang bukan dari tiket ini)
+- [x] Semua halaman admin masih render tanpa visual broken (tidak ada layout collapse atau teks hilang)
+- [x] File prototype (`prototype-*.tsx`) dikecualikan dari sweep ini — boleh tetap ada neo-shadow untuk referensi
+
+## Implementation Notes
+
+- Bulk replacements dilakukan via PowerShell `[System.IO.File]::ReadAllText/WriteAllText` (PS 5 compat — tidak ada `-Raw`/`-Encoding` di `Get-Content`).
+- **font-heading sweep**: 7 admin files diubah via regex waterfall (pola dari yang paling spesifik ke paling umum). Semua `font-heading font-bold text-2xl` → `font-body font-extrabold text-2xl`, dst.
+- **neo-shadow sweep**: 59 files. Card container `border-2 border-border neo-shadow` dihapus sepenuhnya; `border-b-2` → `border-b`; error state `border-2 border-[#3D2900] bg-danger-bg text-danger` → `border border-danger/20 bg-danger-bg/60 text-danger`.
+- **Soft shadow added**: Card components di `components/admin/dashboard/` dan `components/admin/reports/` yang kehilangan neo-shadow diberi `style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}` via inline style. `stat-card.tsx` diberi shadow `0 2px 14px rgba(61,41,0,0.08)` + hover `-translate-y-0.5`.
+- **StatusBadge neo**: dihapus dari 7 files (`complaint-action-panel`, `complaint-detail-header`, `complaint-table`, `customer-complaints-tab`, `order-status-dialog`, `order-detail-header`, `settings/payment-section`).
+- **Button neo**: semua `Button` di admin kini eksplisit `neo={false}`. Multi-pass: (1) bare `neo` prop → `neo={false}`, (2) `<Button\n...` tanpa neo → insert `neo={false}` pada baris pertama, (3) dedup, (4) fix inline single-line buttons, (5) revert native `<button>` yang ter-catch oleh regex.
+- **membership-stepper.tsx**: `neo-shadow-icon` sebagai class dinamis diganti dengan `ring-1 ring-danger/30` / `ring-1 ring-warning/30`.
+- **Ticket 01 icon fix** (dilakukan bersamaan): `admin-action-menu.tsx`, `admin-stat-card.tsx`, `admin-table-shell.tsx` migrasi dari `lucide-react` ke `@/components/ui/icons`. `Maximize2` (tidak tersedia di adapter) diganti `ZoomIn`.

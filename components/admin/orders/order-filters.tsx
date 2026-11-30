@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { SearchIcon } from "@/components/ui/icons";
@@ -28,7 +28,7 @@ export function OrderFilters({
   return (
     <div
       className={cn(
-        "flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-card p-3 rounded-2xl border-2 border-border",
+        "flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-card p-3 rounded-2xl",
         className
       )}
     >
@@ -52,7 +52,7 @@ export function OrderFilters({
             type="button"
             onClick={() => onStatusChange(tab.key)}
             className={cn(
-              "px-3 py-1.5 rounded-xl text-xs font-heading font-bold transition-all whitespace-nowrap cursor-pointer",
+              "px-3 py-1.5 rounded-xl text-xs font-body font-bold transition-all whitespace-nowrap cursor-pointer",
               statusFilter === tab.key
                 ? "bg-primary text-primary-100 border border-foreground shadow-xs"
                 : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground"

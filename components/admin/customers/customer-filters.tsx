@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { SearchIcon, Filter } from "@/components/ui/icons";
@@ -38,7 +38,7 @@ export function CustomerFilters({
   return (
     <div
       className={cn(
-        "flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-card p-3 rounded-2xl border-2 border-border shadow-xs",
+        "flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-card p-3 rounded-2xl shadow-xs",
         className
       )}
     >
@@ -65,7 +65,7 @@ export function CustomerFilters({
               <Filter className="size-3.5 mr-1.5 text-muted-foreground" />
               <SelectValue placeholder="Status Akun" />
             </SelectTrigger>
-            <SelectContent className="rounded-xl border-2 border-border">
+            <SelectContent className="rounded-xl">
               <SelectItem value="ALL">Semua Akun</SelectItem>
               <SelectItem value="ACTIVE">Hanya Aktif</SelectItem>
               <SelectItem value="INACTIVE">Nonaktif</SelectItem>
@@ -82,7 +82,7 @@ export function CustomerFilters({
             type="button"
             onClick={() => onMembershipFilterChange(tab.key)}
             className={cn(
-              "px-3 py-1.5 rounded-xl text-xs font-heading font-bold transition-all whitespace-nowrap cursor-pointer",
+              "px-3 py-1.5 rounded-xl text-xs font-body font-bold transition-all whitespace-nowrap cursor-pointer",
               membershipFilter === tab.key
                 ? "bg-primary text-primary-100 border border-foreground shadow-xs"
                 : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground"

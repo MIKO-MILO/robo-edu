@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
@@ -53,11 +53,11 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
   return (
     <>
       {/* Desktop: Table (>= lg) */}
-      <div className="hidden lg:block bg-card rounded-2xl border-2 border-border overflow-hidden shadow-xs">
+      <div className="hidden lg:block bg-card rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse font-body text-sm">
             <thead>
-              <tr className="border-b-2 border-border bg-accent-soft-blue/40 text-xs font-heading font-bold uppercase tracking-wider text-muted-foreground">
+              <tr className="border-b border-border/20 bg-accent-soft-blue/40 text-xs font-body font-bold uppercase tracking-wider text-muted-foreground">
                 <th className="py-3.5 px-4">Pelanggan</th>
                 <th className="py-3.5 px-4">Kontak</th>
                 <th className="py-3.5 px-4">Tipe Akun</th>
@@ -88,7 +88,7 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
                   <td colSpan={8} className="py-12 text-center text-muted-foreground">
                     <div className="flex flex-col items-center justify-center gap-2">
                       <XCircle className="size-8 text-muted-foreground" />
-                      <p className="font-heading font-bold text-sm">
+                      <p className="font-body font-semibold text-sm">
                         Tidak ada pelanggan ditemukan
                       </p>
                       <p className="text-xs">
@@ -110,11 +110,11 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
                     {/* Pelanggan (Avatar + Nama + Email) */}
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="size-9 rounded-full bg-primary/10 border border-primary/30 text-primary font-heading font-bold text-xs flex items-center justify-center shrink-0">
+                        <div className="size-9 rounded-full bg-primary/10 border border-primary/30 text-primary font-body font-semibold text-xs flex items-center justify-center shrink-0">
                           {getInitials(customer.name)}
                         </div>
                         <div>
-                          <div className="font-heading font-bold text-foreground group-hover:text-primary transition-colors text-sm">
+                          <div className="font-body font-bold text-foreground group-hover:text-primary transition-colors text-sm">
                             {customer.name}
                           </div>
                           <div className="text-xs text-muted-foreground">
@@ -137,7 +137,7 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
                       <StatusBadge
                         status={customer.membership_status}
                         size="sm"
-                        neo
+                        neo={false}
                         customLabel={
                           customer.membership_status === "MEMBER"
                             ? "Member Plus"
@@ -157,7 +157,7 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
 
                     {/* Total Belanja (LTV) & Total Orders */}
                     <td className="py-3.5 px-4">
-                      <div className="font-heading font-bold text-foreground">
+                      <div className="font-body font-bold text-foreground">
                         {formatIDR(customer.total_spent)}
                       </div>
                       <div className="text-[11px] text-muted-foreground flex items-center gap-1 mt-0.5">
@@ -202,6 +202,7 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
                       onClick={(e) => e.stopPropagation()}
                     >
                       <Button
+                        neo={false}
                         type="button"
                         variant="outline"
                         size="xs"
@@ -224,7 +225,7 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
         {/* Mobile skeleton */}
         {isLoading &&
           Array.from({ length: 3 }).map((_, i) => (
-            <div key={`sk-m-${i}`} className="bg-card p-4 rounded-2xl border-2 border-border space-y-3">
+            <div key={`sk-m-${i}`} className="bg-card p-4 rounded-2xl space-y-3">
               <div className="flex items-center gap-3">
                 <Skeleton className="size-10 rounded-full" />
                 <div className="space-y-2 flex-1">
@@ -238,10 +239,10 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
 
         {/* Mobile empty state */}
         {!isLoading && data.length === 0 && (
-          <div className="bg-card p-12 text-center rounded-2xl border-2 border-border shadow-xs">
+          <div className="bg-card p-12 text-center rounded-2xl shadow-xs">
             <div className="flex flex-col items-center justify-center gap-2">
               <XCircle className="size-8 text-muted-foreground" />
-              <p className="font-heading font-bold text-sm text-foreground">
+              <p className="font-body font-semibold text-sm text-foreground">
                 Tidak ada pelanggan ditemukan
               </p>
               <p className="text-xs text-muted-foreground">
@@ -265,15 +266,15 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
                   router.push(`/admin/customers/${customer.id}`);
                 }
               }}
-              className="w-full text-left bg-card p-4 rounded-2xl border-2 border-border shadow-xs hover:border-primary/40 hover:shadow-sm transition-all active:scale-[0.99] cursor-pointer"
+              className="w-full text-left bg-card p-4 rounded-2xl shadow-xs hover:border-primary/40 hover:shadow-sm transition-all active:scale-[0.99] cursor-pointer"
             >
               {/* Header: Avatar + Nama + Status Badges */}
               <div className="flex items-start gap-3">
-                <div className="size-10 rounded-full bg-primary/10 border border-primary/30 text-primary font-heading font-bold text-sm flex items-center justify-center shrink-0">
+                <div className="size-10 rounded-full bg-primary/10 border border-primary/30 text-primary font-body font-semibold text-sm flex items-center justify-center shrink-0">
                   {getInitials(customer.name)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="font-heading font-bold text-foreground text-sm truncate">
+                  <div className="font-body font-bold text-foreground text-sm truncate">
                     {customer.name}
                   </div>
                   <div className="text-xs text-muted-foreground truncate mt-0.5">
@@ -290,7 +291,7 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
                   <StatusBadge
                     status={customer.membership_status}
                     size="sm"
-                    neo
+                    neo={false}
                     customLabel={
                       customer.membership_status === "MEMBER"
                         ? "Member Plus"
@@ -308,10 +309,10 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
               {/* Body: LTV + Orders + Last Order */}
               <div className="mt-3 pt-3 border-t border-border/60 grid grid-cols-2 gap-3">
                 <div>
-                  <div className="text-[10px] font-heading uppercase tracking-wider text-muted-foreground">
+                  <div className="text-[10px] font-body uppercase tracking-wider text-muted-foreground">
                     Total Belanja
                   </div>
-                  <div className="font-heading font-bold text-foreground text-sm mt-0.5">
+                  <div className="font-body font-bold text-foreground text-sm mt-0.5">
                     {formatIDR(customer.total_spent)}
                   </div>
                   <div className="text-[11px] text-muted-foreground flex items-center gap-1 mt-0.5">
@@ -320,7 +321,7 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
                   </div>
                 </div>
                 <div>
-                  <div className="text-[10px] font-heading uppercase tracking-wider text-muted-foreground">
+                  <div className="text-[10px] font-body uppercase tracking-wider text-muted-foreground">
                     Pesanan Terakhir
                   </div>
                   {customer.last_order_at ? (
@@ -353,6 +354,7 @@ export function CustomerTable({ data, isLoading = false }: CustomerTableProps) {
                   Terdaftar: {formatDate(customer.created_at)}
                 </div>
                 <Button
+                  neo={false}
                   type="button"
                   variant="outline"
                   size="xs"

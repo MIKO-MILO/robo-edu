@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { CheckCircle2, Clock, PackageCheck, XCircle, RotateCcw, AlertCircle } from "@/components/ui/icons";
@@ -35,18 +35,19 @@ export function OrderStatusBreakdownCard({
 
   return (
     <div
-      className={`flex flex-col bg-card rounded-3xl border-2 border-border neo-shadow p-5 md:p-6 justify-between space-y-4 ${
+      className={`flex flex-col bg-card rounded-3xl p-5 md:p-6 justify-between space-y-4 ${
         className || ""
       }`}
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-3 pb-3 border-b-2 border-border/15">
+      <div className="flex items-center justify-between gap-3 pb-3 border-b border-border/15">
         <div className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-2xl bg-accent-soft-blue text-[#103B5E] border border-border neo-shadow-icon shrink-0">
+          <div className="flex size-10 items-center justify-center rounded-2xl bg-accent-soft-blue text-[#103B5E] border border-border shrink-0">
             <PackageCheck className="size-5" />
           </div>
           <div>
-            <h3 className="font-heading text-lg font-extrabold text-foreground tracking-tight flex items-center gap-2">
+            <h3 className="font-body text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
               Detail Status Pesanan Lengkap
             </h3>
             <p className="font-body text-xs text-muted-foreground font-medium">
@@ -84,6 +85,7 @@ export function OrderStatusBreakdownCard({
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
                     className={`flex size-8 items-center justify-center rounded-xl border shrink-0 ${item.color}`}
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
                   >
                     {getStatusIcon(item.status_key)}
                   </div>
@@ -98,7 +100,7 @@ export function OrderStatusBreakdownCard({
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="font-heading font-extrabold text-sm text-foreground block">
+                  <span className="font-body font-extrabold text-sm text-foreground block">
                     {formatRupiah(item.total_amount)}
                   </span>
                   {item.status_key === "CANCELLED" && (

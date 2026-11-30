@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import type { Category, PaginationMeta, UUID } from "@/types";
@@ -72,7 +72,7 @@ export function CategoryTable({
         <div className="p-4 rounded-full bg-accent-yellow/30 border border-border mb-4">
           <LayersIcon className="size-10 text-foreground" />
         </div>
-        <h3 className="font-heading font-bold text-lg text-foreground">
+        <h3 className="font-body font-bold text-lg text-foreground">
           Tidak Ada Kategori
         </h3>
         <p className="font-body text-sm text-muted-foreground mt-1 max-w-sm">
@@ -90,7 +90,7 @@ export function CategoryTable({
         <div className="overflow-x-auto rounded-2xl border border-border bg-card">
           <table className="w-full text-left border-collapse font-body">
             <thead>
-              <tr className="border-b border-border bg-accent-soft-blue/40 text-foreground font-heading text-xs uppercase tracking-wider">
+              <tr className="border-b border-border bg-accent-soft-blue/40 text-foreground font-body text-xs uppercase tracking-wider">
                 <th className="py-3.5 px-4 font-bold">Nama Kategori</th>
                 <th className="py-3.5 px-4 font-bold">Slug</th>
                 <th className="py-3.5 px-4 font-bold">Deskripsi</th>
@@ -110,7 +110,7 @@ export function CategoryTable({
                       <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent-yellow/30 border border-border">
                         <LayersIcon className="size-4 text-foreground" />
                       </div>
-                      <span className="font-heading font-bold text-foreground">
+                      <span className="font-body font-bold text-foreground">
                         {category.name}
                       </span>
                     </div>
@@ -154,10 +154,11 @@ export function CategoryTable({
                     <div className="flex items-center justify-end gap-2">
                       {onEdit && (
                         <Button
+                          neo={false}
                           type="button"
                           variant="accent-yellow"
                           size="xs"
-                          neo={false}
+
                           onClick={() => onEdit(category)}
                           title="Edit Kategori"
                         >
@@ -167,10 +168,11 @@ export function CategoryTable({
                       )}
                       {onDelete && (
                         <Button
+                          neo={false}
                           type="button"
                           variant="danger"
                           size="xs"
-                          neo={false}
+
                           onClick={() => setDeleteTarget(category)}
                           disabled={isDeletingId === category.id}
                           title="Hapus Kategori"

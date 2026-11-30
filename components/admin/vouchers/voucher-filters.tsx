@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import type { GetVouchersParams } from "@/lib/api/endpoints/vouchers";
@@ -62,10 +62,11 @@ export function VoucherFilters({ filters, onChange }: VoucherFiltersProps) {
       {/* Reset Button */}
       {hasActiveFilters && (
         <Button
+          neo={false}
           type="button"
           variant="outline"
           size="sm"
-          neo={false}
+
           onClick={handleReset}
           className="shrink-0"
           title="Reset Filter"

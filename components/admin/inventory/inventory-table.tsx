@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import type { InventoryVariantRow, PaginationMeta, UUID } from "@/types";
@@ -86,7 +86,7 @@ export function InventoryTable({
         <div className="mb-4 rounded-full border border-border bg-accent-yellow/30 p-4">
           <PackageIcon className="size-10 text-foreground" />
         </div>
-        <h3 className="font-heading text-lg font-bold text-foreground">
+        <h3 className="font-body text-lg font-bold text-foreground">
           Tidak Ada Data Stok
         </h3>
         <p className="mt-1 max-w-sm font-body text-sm text-muted-foreground">
@@ -102,7 +102,7 @@ export function InventoryTable({
       <div className="overflow-x-auto rounded-2xl border border-border bg-card">
         <table className="w-full border-collapse text-left font-body">
           <thead>
-            <tr className="border-b border-border bg-accent-soft-blue/40 font-heading text-xs uppercase tracking-wider text-foreground">
+            <tr className="border-b border-border bg-accent-soft-blue/40 font-body text-xs uppercase tracking-wider text-foreground">
               <th className="px-4 py-3.5 font-bold">Produk</th>
               <th className="px-4 py-3.5 font-bold">Varian</th>
               <th className="px-4 py-3.5 font-bold">Status</th>
@@ -124,7 +124,7 @@ export function InventoryTable({
                       <PackageIcon className="size-4 text-foreground" />
                     </div>
                     <div>
-                      <p className="font-heading font-bold text-foreground leading-tight">
+                      <p className="font-body font-bold text-foreground leading-tight">
                         {row.product_name}
                       </p>
                       <p className="font-body text-xs text-muted-foreground">
@@ -139,7 +139,7 @@ export function InventoryTable({
 
                 {/* Varian */}
                 <td className="px-4 py-3">
-                  <p className="font-heading font-semibold text-foreground">
+                  <p className="font-body font-semibold text-foreground">
                     {row.variant_name}
                   </p>
                   <span className="rounded-lg bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
@@ -164,7 +164,7 @@ export function InventoryTable({
 
                 {/* Harga */}
                 <td className="px-4 py-3">
-                  <span className="font-heading font-semibold text-foreground">
+                  <span className="font-body font-semibold text-foreground">
                     {formatIDR(row.price)}
                   </span>
                 </td>
@@ -173,10 +173,11 @@ export function InventoryTable({
                 <td className="px-4 py-3 text-right">
                   {onAdjust && (
                     <Button
+                      neo={false}
                       type="button"
                       variant="accent-yellow"
                       size="xs"
-                      neo={false}
+
                       onClick={() => onAdjust(row)}
                       disabled={isAdjustingId === row.variant_id}
                       title="Atur Stok"

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { TrendingUp, TrendingDown, Maximize2 } from "lucide-react";
+import { TrendingUp, TrendingDown, ZoomIn } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 // ─── Variant color map ─────────────────────────────────────────────────────
@@ -157,7 +157,7 @@ export function AdminStatCard({
             )}
             aria-label="Expand"
           >
-            <Maximize2 className="size-3.5" />
+            <ZoomIn className="size-3.5" />
           </button>
         )}
       </div>

@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { CreditCard, Calendar, Package } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
@@ -74,7 +74,7 @@ export function MembershipPurchasesCard({ purchases }: MembershipPurchasesCardPr
     <div className="border border-border rounded-2xl bg-card overflow-hidden">
       {/* Card header */}
       <div className="p-4 border-b border-border bg-accent-orange/60 flex items-center justify-between">
-        <h2 className="font-heading text-sm md:text-base font-bold flex items-center gap-2 text-foreground">
+        <h2 className="font-body text-sm md:text-base font-bold flex items-center gap-2 text-foreground">
           <CreditCard className="size-[18px]" />
           Riwayat Pembelian Membership
         </h2>
@@ -103,7 +103,7 @@ export function MembershipPurchasesCard({ purchases }: MembershipPurchasesCardPr
                 >
                   {/* Left: Purchase info */}
                   <div className="space-y-1.5 min-w-0">
-                    <div className="font-heading font-bold text-xs text-foreground">
+                    <div className="font-body font-semibold text-xs text-foreground">
                       {purchase.purchase_number}
                     </div>
                     <div className="text-[11px] text-muted-foreground font-body">
@@ -122,7 +122,7 @@ export function MembershipPurchasesCard({ purchases }: MembershipPurchasesCardPr
                   {/* Right: Status + Amount */}
                   <div className="flex flex-row sm:flex-col items-center sm:items-end gap-2 shrink-0">
                     <span className={statusCfg.className}>{statusCfg.label}</span>
-                    <div className="font-heading font-bold text-sm text-foreground">
+                    <div className="font-body font-semibold text-sm text-foreground">
                       {formatIDR(purchase.price_snapshot)}
                     </div>
                   </div>

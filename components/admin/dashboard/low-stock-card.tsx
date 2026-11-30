@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -30,18 +30,19 @@ export function LowStockCard({
 }: LowStockCardProps) {
   return (
     <div
-      className={`flex flex-col bg-card rounded-3xl border-2 border-border neo-shadow p-5 md:p-6 justify-between ${
+      className={`flex flex-col bg-card rounded-3xl p-5 md:p-6 justify-between ${
         className || ""
       }`}
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-3 pb-4 border-b-2 border-border/15">
+      <div className="flex items-center justify-between gap-3 pb-4 border-b border-border/15">
         <div className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-2xl bg-accent-peach text-danger border border-border neo-shadow-icon shrink-0">
+          <div className="flex size-10 items-center justify-center rounded-2xl bg-accent-peach text-danger border border-border shrink-0">
             <AlertTriangle className="size-5 text-danger fill-danger/20" />
           </div>
           <div>
-            <h3 className="font-heading text-lg font-extrabold text-foreground tracking-tight flex items-center gap-2">
+            <h3 className="font-body text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
               Stok Menipis
             </h3>
             <p className="font-body text-xs text-muted-foreground font-medium">
@@ -96,6 +97,7 @@ export function LowStockCard({
                         ? "bg-accent-peach/60 text-danger"
                         : "bg-accent-yellow/60 text-warning"
                     }`}
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
                   >
                     <Package className="size-4" />
                   </div>
@@ -115,11 +117,12 @@ export function LowStockCard({
                 {/* Stock count badge */}
                 <div className="flex items-center gap-2 shrink-0">
                   <div
-                    className={`px-3 py-1 rounded-full border text-xs font-bold neo-shadow-icon ${
+                    className={`px-3 py-1 rounded-full border text-xs font-bold ${
                       isCritical
                         ? "bg-accent-peach text-danger border-danger/40"
                         : "bg-accent-yellow text-secondary border-secondary/30"
                     }`}
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
                   >
                     Sisa {item.stock} unit
                   </div>

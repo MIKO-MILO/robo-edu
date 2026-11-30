@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { use, useState } from "react";
 import Link from "next/link";
@@ -65,7 +65,7 @@ export default function AdminCustomerDetailPage({
         <div className="flex items-start gap-3 rounded-2xl border-2 border-destructive/30 bg-destructive/10 p-4 text-destructive">
           <AlertTriangle className="size-5 shrink-0 mt-0.5" />
           <div className="flex-1 space-y-1">
-            <p className="font-heading font-bold text-sm">
+            <p className="font-body font-semibold text-sm">
               Gagal memuat detail pelanggan
             </p>
             <p className="text-xs opacity-90">
@@ -75,13 +75,14 @@ export default function AdminCustomerDetailPage({
             </p>
           </div>
           <div className="flex gap-2">
-            <Button asChild variant="outline" size="sm" className="rounded-xl">
+            <Button neo={false} asChild variant="outline" size="sm" className="rounded-xl">
               <Link href="/admin/customers">
                 <ChevronLeft className="size-4 mr-1.5" />
                 Kembali
               </Link>
             </Button>
             <Button
+              neo={false}
               type="button"
               variant="default"
               size="sm"
@@ -103,7 +104,7 @@ export default function AdminCustomerDetailPage({
           <UserX className="size-8" />
         </div>
         <div className="space-y-1">
-          <h2 className="text-lg font-heading font-bold text-foreground">
+          <h2 className="text-lg font-body font-bold text-foreground">
             Pelanggan Tidak Ditemukan
           </h2>
           <p className="text-xs text-muted-foreground">
@@ -148,7 +149,7 @@ export default function AdminCustomerDetailPage({
               type="button"
               onClick={() => setActiveMainTab("orders")}
               className={cn(
-                "flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-heading font-bold transition-all cursor-pointer whitespace-nowrap",
+                "flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-body font-bold transition-all cursor-pointer whitespace-nowrap",
                 activeMainTab === "orders"
                   ? "bg-primary text-primary-100 border border-foreground shadow-xs"
                   : "bg-transparent text-muted-foreground hover:text-foreground",
@@ -162,7 +163,7 @@ export default function AdminCustomerDetailPage({
               type="button"
               onClick={() => setActiveMainTab("complaints")}
               className={cn(
-                "flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-heading font-bold transition-all cursor-pointer whitespace-nowrap",
+                "flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-body font-bold transition-all cursor-pointer whitespace-nowrap",
                 activeMainTab === "complaints"
                   ? "bg-primary text-primary-100 border border-foreground shadow-xs"
                   : "bg-transparent text-muted-foreground hover:text-foreground",
@@ -176,7 +177,7 @@ export default function AdminCustomerDetailPage({
               type="button"
               onClick={() => setActiveMainTab("reviews")}
               className={cn(
-                "flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-heading font-bold transition-all cursor-pointer whitespace-nowrap",
+                "flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-body font-bold transition-all cursor-pointer whitespace-nowrap",
                 activeMainTab === "reviews"
                   ? "bg-primary text-primary-100 border border-foreground shadow-xs"
                   : "bg-transparent text-muted-foreground hover:text-foreground",

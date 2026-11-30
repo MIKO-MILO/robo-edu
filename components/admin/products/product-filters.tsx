@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import type { Category, ProductType, ProductStatus } from "@/types";
@@ -122,10 +122,11 @@ export function ProductFilters({
       {/* Reset Button */}
       {hasActiveFilters && (
         <Button
+          neo={false}
           type="button"
           variant="outline"
           size="sm"
-          neo={false}
+
           onClick={handleReset}
           className="shrink-0"
           title="Reset Filter"

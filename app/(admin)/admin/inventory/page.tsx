@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { Suspense, useTransition, useState } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
@@ -127,7 +127,7 @@ function AdminInventoryContent() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="font-body text-2xl font-extrabold tracking-tight text-foreground">
             Monitoring Stok
           </h1>
           <p className="mt-0.5 font-body text-xs text-muted-foreground md:text-sm">
@@ -139,7 +139,7 @@ function AdminInventoryContent() {
         {!isLowStockLoading && lowStockItems.length > 0 && (
           <div className="flex items-center gap-2 rounded-2xl border-2 border-amber-400/60 bg-amber-50 px-4 py-2 dark:border-amber-500/40 dark:bg-amber-950/20 shrink-0">
             <AlertTriangleIcon className="size-4 text-amber-600 dark:text-amber-400" />
-            <span className="font-heading text-sm font-bold text-amber-800 dark:text-amber-300">
+            <span className="font-body text-sm font-semibold text-amber-800 dark:text-amber-300">
               {lowStockItems.length} varian stok menipis
             </span>
           </div>
@@ -161,13 +161,14 @@ function AdminInventoryContent() {
 
       {/* Error State */}
       {isError && (
-        <div className="flex items-center gap-3 rounded-2xl border-2 border-[#3D2900] bg-danger-bg p-4 text-danger neo-shadow">
+        <div className="flex items-center gap-3 rounded-2xl bg-danger-bg p-4 text-danger">
           <AlertTriangleIcon className="size-5 shrink-0" />
           <div className="flex-1 text-xs font-medium md:text-sm">
             Gagal memuat data stok:{" "}
             {error instanceof Error ? error.message : "Terjadi kesalahan server"}
           </div>
           <Button
+            neo={false}
             type="button"
             variant="outline"
             size="xs"
