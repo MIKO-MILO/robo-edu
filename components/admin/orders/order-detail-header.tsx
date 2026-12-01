@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Calendar, User } from "@/components/ui/icons";
 import { BackButton, buttonVariants } from "@/components/ui/button";
-import { StatusBadge } from "@/components/admin/status-badge";
+import { AdminStatusDotBadge } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
 import type { OrderStatus } from "@/types/enums";
 
@@ -51,7 +51,7 @@ export function OrderDetailHeader({
             <h1 className="font-body text-2xl font-extrabold text-foreground tracking-tight">
               {orderNumber}
             </h1>
-            <StatusBadge status={status} size="md" />
+            <AdminStatusDotBadge status={status} />
           </div>
           <p className="font-body text-xs text-muted-foreground mt-0.5 flex items-center gap-1.5">
             <Calendar className="size-3.5" />

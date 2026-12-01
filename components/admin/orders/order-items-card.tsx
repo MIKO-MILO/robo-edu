@@ -52,7 +52,7 @@ export function OrderItemsCard({ items, pricing }: OrderItemsCardProps) {
       </div>
 
       {/* Price Summary */}
-      <div className="pt-3 border-t-2 border-border space-y-2 text-sm font-body">
+      <div className="pt-3 border-t border-border/20 space-y-2 text-sm font-body">
         <div className="flex justify-between text-muted-foreground">
           <span>Subtotal Produk</span>
           <span>{formatIDR(pricing.subtotal)}</span>

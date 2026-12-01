@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { StatusBadge } from "@/components/admin/status-badge";
+import { AdminStatusDotBadge } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
 import type { OrderStatus } from "@/types/enums";
 
@@ -179,9 +179,9 @@ export function OrderStatusDialog({
 
         <div className="space-y-4">
           {/* Current status */}
-          <div className="flex items-center justify-between text-sm bg-muted/50 rounded-xl px-4 py-3 border border-border">
+          <div className="flex items-center justify-between text-sm bg-muted/40 rounded-2xl px-4 py-3">
             <span className="text-muted-foreground font-body text-xs">Status saat ini</span>
-            <StatusBadge status={currentStatus} size="sm" />
+            <AdminStatusDotBadge status={currentStatus} />
           </div>
 
           {/* Available transitions */}
@@ -198,14 +198,14 @@ export function OrderStatusDialog({
                     disabled={isLoading}
                     onClick={() => setSelectedStatus(status)}
                     className={cn(
-                      "flex flex-col items-center justify-center gap-2 p-3 rounded-xl border transition-all text-sm font-body cursor-pointer",
+                      "flex flex-col items-center justify-center gap-2 p-3 rounded-2xl border transition-all text-sm font-body cursor-pointer",
                       selectedStatus === status
                         ? "border-primary bg-primary/5 ring-1 ring-primary/30"
-                        : "border-border/40 bg-card hover:border-primary/50 hover:bg-muted/50",
+                        : "border-border/20 bg-background hover:border-primary/50 hover:bg-muted/40",
                       isLoading && "opacity-50 cursor-not-allowed",
                     )}
                   >
-                    <StatusBadge status={status} size="sm" />
+                    <AdminStatusDotBadge status={status} />
                     <span className="text-xs text-muted-foreground">
                       {STATUS_LABELS[status]}
                     </span>

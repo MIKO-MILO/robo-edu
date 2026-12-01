@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { AdminSelect } from "@/components/admin/form/select";
 import { AdminTextarea } from "@/components/admin/form/textarea";
-import { StatusBadge } from "@/components/admin/status-badge";
+import { AdminStatusDotBadge } from "@/components/admin/ui";
 import type { ComplaintStatus } from "@/types/enums";
 
 const STATUS_OPTIONS: { value: ComplaintStatus; label: string }[] = [
@@ -104,7 +104,7 @@ export function ComplaintActionPanel({
           />
           <div className="flex items-center gap-2 mt-1.5">
             <span className="text-[11px] text-muted-foreground">Status saat ini:</span>
-            <StatusBadge status={currentStatus} size="sm" />
+            <AdminStatusDotBadge status={currentStatus} />
           </div>
         </div>
 
@@ -157,7 +157,7 @@ export function ComplaintActionPanel({
 
       {/* Rejection Confirmation Dialog */}
       <Dialog open={showRejectDialog} onOpenChange={setShowRejectDialog}>
-        <DialogContent className="border border-border bg-card max-w-sm p-6 rounded-2xl shadow-lg [&>button]:hidden">
+        <DialogContent className="border border-border/20 bg-card max-w-sm p-6 rounded-3xl [&>button]:hidden" style={{ boxShadow: "0 8px 48px rgba(61,41,0,0.15)" }}>
           <DialogHeader className="flex flex-col items-center justify-center gap-3 text-center">
             <div className="flex size-12 items-center justify-center rounded-2xl bg-danger-bg text-danger mx-auto">
               <ShieldAlert className="size-6 stroke-[2.5]" />

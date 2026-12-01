@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Calendar, MessageSquareWarning } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/admin/status-badge";
+import { AdminStatusDotBadge } from "@/components/admin/ui";
 import type { ComplaintStatus } from "@/types/enums";
 
 export interface ComplaintDetailHeaderProps {
@@ -56,7 +56,7 @@ export function ComplaintDetailHeader({
             <h1 className="font-body text-xl font-extrabold text-foreground tracking-tight leading-tight">
               {subject}
             </h1>
-            <StatusBadge status={status} size="md" />
+            <AdminStatusDotBadge status={status} />
           </div>
           <p className="font-body text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
             <Calendar className="size-3.5" />

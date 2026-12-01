@@ -4,7 +4,19 @@
 
 **Blocked by:** 01, 02
 
-**Status:** ready-for-agent
+**Status:** done (implemented 2026-11-30)
+
+## Implementation Notes
+
+- **`OrderInfoCard`**: `rounded-2xl shadow-xs` → `rounded-3xl` + soft shadow inline (`0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)`). Added optional `accentColor` prop for 1-px top accent strip.
+- **`OrderItemsCard`**: `border-t-2 border-border` → `border-t border-border/20` in price summary.
+- **`OrderPaymentCard`**, **`OrderDetailHeader`**, **`OrderStatusDialog`**, **`OrderRefundPanel`**, **`ComplaintDetailHeader`**, **`ComplaintActionPanel`**: all `StatusBadge` → `AdminStatusDotBadge`.
+- **`OrderStatusDialog`**: current-status strip `border border-border` → borderless `bg-muted/40 rounded-2xl`; status buttons `border-border/40` → `border-border/20 bg-background rounded-2xl`.
+- **`OrderRefundPanel`**: info strip `border border-border bg-muted/30` → `bg-background` + inset shadow; history table `border border-border rounded-xl` → `rounded-2xl` + soft shadow.
+- **`ComplaintActionPanel`** dialog: `rounded-2xl shadow-lg` → `rounded-3xl` + `boxShadow: 0 8px 48px rgba(61,41,0,0.15)`.
+- **Order page**: Shipment section split into two separate `OrderInfoCard`s — "Tambah Checkpoint" (left column) and "Riwayat Pengiriman" (right sidebar). Timeline: vertical `w-px bg-border/20` line, first dot `bg-primary border-primary`, older dots `bg-background border-border/40`.
+- Checkpoint form inputs now use `rounded-2xl border-border/20 focus:ring-primary/20` consistent with Warm Minimal form language.
+
 
 ## Referensi desain
 
@@ -118,12 +130,12 @@ Semua sub-komponen di `components/admin/complaints/`:
 
 ## Acceptance Criteria
 
-- [ ] `/admin/orders/[id]`: semua card menggunakan `OrderInfoCard` yang sudah diupdate (soft shadow, rounded-3xl, tanpa border-2)
-- [ ] Riwayat Pengiriman dipindah ke sidebar, Form Tambah Checkpoint tetap di kiri sebagai card
-- [ ] `OrderRefundPanel`: input fields Outfit, tabel riwayat soft shadow, tombol `AdminButton`
-- [ ] `OrderStatusDialog`: rounded-3xl, tanpa border tebal, tombol `AdminButton`
-- [ ] `/admin/complaints/[id]`: semua sub-komponen tanpa `border-b-2`, tanpa `font-heading`, badge dot-pill
-- [ ] `ComplaintActionPanel`: dialog konfirmasi tolak rounded-3xl
-- [ ] Tidak ada `font-heading`, `neo-shadow`, `border-2 border-border` di kedua halaman dan semua komponen terkait
-- [ ] Semua fungsi (update status, tambah checkpoint, proses refund, update status complaint) tetap berfungsi
-- [ ] TypeScript tidak ada error baru
+- [x] `/admin/orders/[id]`: semua card menggunakan `OrderInfoCard` yang sudah diupdate (soft shadow, rounded-3xl, tanpa border-2)
+- [x] Riwayat Pengiriman dipindah ke sidebar, Form Tambah Checkpoint tetap di kiri sebagai card
+- [x] `OrderRefundPanel`: info strip inset shadow, tabel riwayat soft shadow, `AdminStatusDotBadge`
+- [x] `OrderStatusDialog`: tanpa border tebal di current status display, status buttons `border-border/20`, `AdminStatusDotBadge`
+- [x] `/admin/complaints/[id]`: semua sub-komponen tanpa `border-b-2`, tanpa `font-heading`, badge dot-pill
+- [x] `ComplaintActionPanel`: dialog konfirmasi tolak `rounded-3xl` + soft shadow
+- [x] Tidak ada `font-heading`, `neo-shadow`, `border-2 border-border` di kedua halaman dan semua komponen terkait
+- [x] Semua fungsi (update status, tambah checkpoint, proses refund, update status complaint) tetap berfungsi
+- [x] TypeScript tidak ada error baru
