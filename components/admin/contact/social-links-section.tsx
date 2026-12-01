@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import { Input } from "@/components/ui/input";
@@ -107,6 +107,7 @@ export function SocialLinksSection() {
             </p>
           </div>
           <Button
+
             type="button"
             variant="outline"
             size="sm"
@@ -133,6 +134,7 @@ export function SocialLinksSection() {
                 className="flex-1 min-w-0"
               />
               <Button
+
                 type="button"
                 variant="ghost"
                 size="icon"
@@ -150,6 +152,7 @@ export function SocialLinksSection() {
 
       <div className="p-6 flex justify-end bg-muted/20">
         <Button
+
           variant="primary"
           onClick={handleSave}
           disabled={isSaving}

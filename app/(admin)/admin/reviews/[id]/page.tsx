@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { use, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -193,9 +193,10 @@ export default function AdminReviewDetailPage({ params }: Props) {
     return (
       <div className="space-y-4 pt-1">
         <Button
+
           variant="outline"
           size="sm"
-          neo={false}
+
           onClick={() => router.push("/admin/reviews")}
           className="gap-1.5 rounded-xl"
         >
@@ -215,11 +216,12 @@ export default function AdminReviewDetailPage({ params }: Props) {
     <div className="space-y-6 pt-1 pb-20">
       {/* Back button */}
       <Button
+
         variant="outline"
         size="sm"
-        neo={false}
+
         onClick={() => router.push("/admin/reviews")}
-        className="gap-1.5 rounded-xl border-border font-heading font-bold text-xs"
+        className="gap-1.5 rounded-xl border-border font-body font-semibold text-xs"
       >
         <ArrowLeft className="size-3.5" />
         Kembali ke Daftar
@@ -232,7 +234,7 @@ export default function AdminReviewDetailPage({ params }: Props) {
             <Star className="size-5 fill-primary/30" />
           </div>
           <div>
-            <h1 className="text-2xl font-heading font-bold text-foreground">
+            <h1 className="text-2xl font-body font-extrabold text-foreground">
               Detail Ulasan Customer
             </h1>
             <div className="flex items-center gap-2 mt-1">
@@ -249,16 +251,17 @@ export default function AdminReviewDetailPage({ params }: Props) {
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <Button
+
             type="button"
             variant="outline"
             size="sm"
-            neo={false}
+
             onClick={handleToggleStatus}
             disabled={isTogglingStatus}
             className={
               review.status === "PUBLISHED"
-                ? "gap-1.5 rounded-xl text-warning border-warning/30 hover:bg-warning-bg hover:border-warning font-heading font-bold text-xs"
-                : "gap-1.5 rounded-xl text-success border-success/30 hover:bg-success-bg hover:border-success font-heading font-bold text-xs"
+                ? "gap-1.5 rounded-xl text-warning border-warning/30 hover:bg-warning-bg hover:border-warning font-body font-semibold text-xs"
+                : "gap-1.5 rounded-xl text-success border-success/30 hover:bg-success-bg hover:border-success font-body font-semibold text-xs"
             }
           >
             {review.status === "PUBLISHED" ? (
@@ -275,12 +278,13 @@ export default function AdminReviewDetailPage({ params }: Props) {
           </Button>
 
           <Button
+
             type="button"
             variant="outline"
             size="sm"
-            neo={false}
+
             onClick={() => setShowDelete(true)}
-            className="gap-1.5 rounded-xl text-danger border-danger/30 hover:bg-danger-bg hover:border-danger font-heading font-bold text-xs"
+            className="gap-1.5 rounded-xl text-danger border-danger/30 hover:bg-danger-bg hover:border-danger font-body font-semibold text-xs"
           >
             <Trash2 className="size-3.5" />
             Hapus Review
@@ -294,7 +298,7 @@ export default function AdminReviewDetailPage({ params }: Props) {
         <div className="lg:col-span-2 space-y-4">
           {/* Rating card */}
           <div className="rounded-2xl border border-border bg-card p-5 shadow-sm space-y-3">
-            <h2 className="text-sm font-heading font-bold text-foreground">Rating Pembeli</h2>
+            <h2 className="text-sm font-body font-bold text-foreground">Rating Pembeli</h2>
             <StarRating
               rating={review.rating}
               variant="full"
@@ -306,7 +310,7 @@ export default function AdminReviewDetailPage({ params }: Props) {
 
           {/* Comment card */}
           <div className="rounded-2xl border border-border bg-card p-5 shadow-sm space-y-3">
-            <h2 className="text-sm font-heading font-bold text-foreground">Isi Komentar</h2>
+            <h2 className="text-sm font-body font-bold text-foreground">Isi Komentar</h2>
             <div className="rounded-xl bg-background border border-border p-4 text-sm text-foreground leading-relaxed whitespace-pre-wrap min-h-[80px]">
               {review.comment ?? (
                 <span className="text-muted-foreground italic">(Tidak ada komentar tertulis)</span>
@@ -326,7 +330,7 @@ export default function AdminReviewDetailPage({ params }: Props) {
               <div className="p-2 rounded-xl bg-muted text-muted-foreground border border-border/40">
                 <Package className="size-4" />
               </div>
-              <h2 className="text-sm font-heading font-bold text-foreground">Produk</h2>
+              <h2 className="text-sm font-body font-bold text-foreground">Produk</h2>
             </div>
             <p className="text-sm font-semibold text-foreground leading-snug">{review.product_name}</p>
             <p className="text-[11px] text-muted-foreground font-mono">ID: {review.product_id}</p>
@@ -338,7 +342,7 @@ export default function AdminReviewDetailPage({ params }: Props) {
               <div className="p-2 rounded-xl bg-primary-100 text-primary-900 border border-primary-300">
                 <User className="size-4" />
               </div>
-              <h2 className="text-sm font-heading font-bold text-foreground">Customer</h2>
+              <h2 className="text-sm font-body font-bold text-foreground">Customer</h2>
             </div>
             <div className="space-y-1.5">
               <p className="text-sm font-semibold text-foreground">{review.user_name}</p>
@@ -355,7 +359,7 @@ export default function AdminReviewDetailPage({ params }: Props) {
               <div className="p-2 rounded-xl bg-muted text-muted-foreground border border-border/40">
                 <ShoppingBag className="size-4" />
               </div>
-              <h2 className="text-sm font-heading font-bold text-foreground">Nomor Order</h2>
+              <h2 className="text-sm font-body font-bold text-foreground">Nomor Order</h2>
             </div>
             <p className="text-sm font-mono font-semibold text-foreground">{review.order_number}</p>
           </div>

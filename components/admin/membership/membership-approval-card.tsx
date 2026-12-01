@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { Gavel, CheckCircle2, XCircle, Info, Clock, ShieldCheck } from "@/components/ui/icons";
@@ -36,7 +36,7 @@ export function ResellerApprovalCard({
     return (
       <div className="border border-border rounded-2xl bg-card overflow-hidden">
         <div className="p-4 border-b border-border bg-success-bg flex items-center justify-between rounded-t-2xl">
-          <h2 className="font-heading text-sm md:text-base font-bold flex items-center gap-2 text-success">
+          <h2 className="font-body text-sm md:text-base font-bold flex items-center gap-2 text-success">
             <ShieldCheck className="size-[18px]" />
             Status Reseller
           </h2>
@@ -48,7 +48,7 @@ export function ResellerApprovalCard({
           <div className="p-3.5 border border-border rounded-xl bg-success-bg flex items-start gap-2.5">
             <CheckCircle2 className="size-5 text-success shrink-0 mt-0.5" />
             <p className="text-xs font-body text-foreground leading-relaxed">
-              <strong className="font-heading">{applicantName}</strong> telah mendapatkan akses harga{" "}
+              <strong className="font-body">{applicantName}</strong> telah mendapatkan akses harga{" "}
               <code className="font-mono bg-muted px-1 py-0.5 border border-border">reseller_price</code>{" "}
               di seluruh katalog RoboEdu.
             </p>
@@ -67,7 +67,7 @@ export function ResellerApprovalCard({
     return (
       <div className="border border-border rounded-2xl bg-card overflow-hidden">
         <div className="p-4 border-b border-border bg-danger-bg flex items-center justify-between rounded-t-2xl">
-          <h2 className="font-heading text-sm md:text-base font-bold flex items-center gap-2 text-danger">
+          <h2 className="font-body text-sm md:text-base font-bold flex items-center gap-2 text-danger">
             <XCircle className="size-[18px]" />
             Status Verifikasi
           </h2>
@@ -79,7 +79,7 @@ export function ResellerApprovalCard({
           <div className="p-3.5 border border-border rounded-xl bg-danger-bg flex items-start gap-2.5">
             <XCircle className="size-5 text-danger shrink-0 mt-0.5" />
             <p className="text-xs font-body text-foreground leading-relaxed">
-              Pengajuan dari <strong className="font-heading">{applicantName}</strong> telah ditolak.
+              Pengajuan dari <strong className="font-body">{applicantName}</strong> telah ditolak.
               Customer tetap berstatus pelanggan reguler dengan harga normal.
             </p>
           </div>
@@ -96,7 +96,7 @@ export function ResellerApprovalCard({
     <div className="border border-border rounded-2xl bg-card relative overflow-hidden">
       {/* Header */}
       <div className="p-4 border-b border-border bg-accent-soft-blue flex items-center justify-between rounded-t-2xl">
-        <h2 className="font-heading text-sm md:text-base font-bold flex items-center gap-2 text-foreground">
+        <h2 className="font-body text-sm md:text-base font-bold flex items-center gap-2 text-foreground">
           <Gavel className="size-[18px]" />
           Keputusan Verifikasi
         </h2>
@@ -121,7 +121,7 @@ export function ResellerApprovalCard({
         <div className="space-y-1.5">
           <label
             htmlFor="adminNotes"
-            className="block font-heading text-xs font-bold text-foreground"
+            className="block font-body text-xs font-semibold text-foreground"
           >
             Catatan Verifikator / Alasan Keputusan:
           </label>
@@ -132,7 +132,7 @@ export function ResellerApprovalCard({
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Contoh: Dokumen legalitas valid, total omzet melebihi standar minimum institusi."
             className={cn(
-              "w-full border-2 border-border bg-muted p-3 text-xs md:text-sm font-body",
+              "w-full bg-muted p-3 text-xs md:text-sm font-body",
               "focus:outline-none focus:bg-card focus:shadow-[2px_2px_0px_0px_#2483D0]",
               "transition-shadow duration-100 resize-none"
             )}
@@ -142,23 +142,25 @@ export function ResellerApprovalCard({
         {/* Action buttons stack */}
         <div className="grid grid-cols-1 gap-3 pt-1">
           <Button
+
             type="button"
             onClick={onApprove}
             variant="success"
             size="lg"
-            neo={false}
-            className="w-full font-heading font-bold text-xs md:text-sm rounded-xl"
+
+            className="w-full font-body font-semibold text-xs md:text-sm rounded-xl"
           >
             <CheckCircle2 className="size-5" />
             SETUJUI RESELLER (APPROVED)
           </Button>
           <Button
+
             type="button"
             onClick={onReject}
             variant="danger"
             size="lg"
-            neo={false}
-            className="w-full font-heading font-bold md:text-sm text-xs rounded-xl"
+
+            className="w-full font-body font-bold md:text-sm text-xs rounded-xl"
           >
             <XCircle className="size-5" />
             TOLAK PENGAJUAN (REJECTED)

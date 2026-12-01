@@ -13,14 +13,9 @@ const adminTextareaVariants = cva(
         error: "border-danger text-danger focus:border-danger focus:ring-danger/20",
         success: "border-success text-foreground focus:border-success focus:ring-success/20",
       },
-      neo: {
-        true: "shadow-sm",
-        false: "",
-      },
     },
     defaultVariants: {
       variant: "default",
-      neo: false,
     },
   }
 );
@@ -48,7 +43,6 @@ export const AdminTextarea = React.forwardRef<
       error,
       variant,
       maxChars,
-      neo,
       id,
       disabled,
       value,
@@ -84,7 +78,6 @@ export const AdminTextarea = React.forwardRef<
           className={cn(
             adminTextareaVariants({
               variant: computedVariant,
-              neo,
               className,
             })
           )}

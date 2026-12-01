@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -84,10 +84,10 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-border pb-4">
         <div className="flex items-center gap-2">
           <ShoppingBag className="size-4 text-primary" />
-          <h3 className="font-heading font-bold text-base text-foreground">
+          <h3 className="font-body font-bold text-base text-foreground">
             Riwayat Pesanan Pelanggan
           </h3>
-          <span className="text-xs font-heading font-bold bg-muted px-2 py-0.5 rounded-full text-muted-foreground">
+          <span className="text-xs font-body font-bold bg-muted px-2 py-0.5 rounded-full text-muted-foreground">
             {orders.length} Transaksi
           </span>
         </div>
@@ -100,7 +100,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
               type="button"
               onClick={() => setActiveTab(tab.key)}
               className={cn(
-                "px-3 py-1 rounded-xl text-xs font-heading font-bold transition-all whitespace-nowrap cursor-pointer",
+                "px-3 py-1 rounded-xl text-xs font-body font-bold transition-all whitespace-nowrap cursor-pointer",
                 activeTab === tab.key
                   ? "bg-primary text-primary-100 border border-foreground shadow-xs"
                   : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground"
@@ -116,7 +116,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
       {filteredOrders.length === 0 ? (
         <div className="py-12 text-center text-muted-foreground flex flex-col items-center justify-center gap-2">
           <XCircle className="size-8 text-muted-foreground" />
-          <p className="font-heading font-bold text-sm">
+          <p className="font-body font-semibold text-sm">
             Tidak ada riwayat pesanan
           </p>
           <p className="text-xs">
@@ -129,7 +129,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
           <div className="hidden lg:block overflow-x-auto -mx-5 -mb-5">
             <table className="w-full text-left border-collapse font-body text-sm">
               <thead>
-                <tr className="border-b-2 border-border bg-muted/40 text-xs font-heading font-bold uppercase tracking-wider text-muted-foreground">
+                <tr className="border-b border-border/20 bg-muted/40 text-xs font-body font-bold uppercase tracking-wider text-muted-foreground">
                   <th className="py-3 px-4">No. Order &amp; Waktu</th>
                   <th className="py-3 px-4">Item Produk</th>
                   <th className="py-3 px-4">Total Tagihan</th>
@@ -150,7 +150,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                     <td className="py-3.5 px-4">
                       <Link
                         href={`/admin/orders/${order.id}`}
-                        className="font-heading font-bold text-foreground group-hover:text-primary transition-colors block text-xs"
+                        className="font-body font-bold text-foreground group-hover:text-primary transition-colors block text-xs"
                       >
                         {order.order_number}
                       </Link>
@@ -177,7 +177,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
 
                     {/* Total Tagihan */}
                     <td className="py-3.5 px-4">
-                      <div className="font-heading font-bold text-foreground text-xs">
+                      <div className="font-body font-bold text-foreground text-xs">
                         {formatIDR(order.total)}
                       </div>
                       {order.shipping_cost > 0 && (
@@ -201,7 +201,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                       <StatusBadge
                         status={order.status as OrderStatus}
                         size="sm"
-                        neo
+
                       />
                     </td>
 
@@ -233,6 +233,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                     {/* Aksi */}
                     <td className="py-3.5 px-4 text-center">
                       <Button
+
                         asChild
                         variant="outline"
                         size="xs"
@@ -262,7 +263,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                   <div className="min-w-0 flex-1">
                     <Link
                       href={`/admin/orders/${order.id}`}
-                      className="font-heading font-bold text-foreground hover:text-primary transition-colors text-sm block truncate"
+                      className="font-body font-bold text-foreground hover:text-primary transition-colors text-sm block truncate"
                     >
                       {order.order_number}
                     </Link>
@@ -275,7 +276,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                     <StatusBadge
                       status={order.status as OrderStatus}
                       size="sm"
-                      neo
+
                     />
                     <StatusBadge status={order.payment_status} size="sm" />
                   </div>
@@ -284,7 +285,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                 {/* Produk & Total */}
                 <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/60">
                   <div>
-                    <div className="text-[10px] font-heading uppercase tracking-wider text-muted-foreground">
+                    <div className="text-[10px] font-body uppercase tracking-wider text-muted-foreground">
                       Produk
                     </div>
                     <div
@@ -300,10 +301,10 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                     )}
                   </div>
                   <div>
-                    <div className="text-[10px] font-heading uppercase tracking-wider text-muted-foreground">
+                    <div className="text-[10px] font-body uppercase tracking-wider text-muted-foreground">
                       Total Tagihan
                     </div>
-                    <div className="font-heading font-bold text-foreground text-sm mt-0.5">
+                    <div className="font-body font-bold text-foreground text-sm mt-0.5">
                       {formatIDR(order.total)}
                     </div>
                     {order.shipping_cost > 0 && (
@@ -317,7 +318,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                 {/* Pembayaran & Pengiriman */}
                 <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/60">
                   <div>
-                    <div className="text-[10px] font-heading uppercase tracking-wider text-muted-foreground">
+                    <div className="text-[10px] font-body uppercase tracking-wider text-muted-foreground">
                       Pembayaran
                     </div>
                     <div className="text-xs font-semibold text-foreground flex items-center gap-1 mt-0.5">
@@ -326,7 +327,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] font-heading uppercase tracking-wider text-muted-foreground">
+                    <div className="text-[10px] font-body uppercase tracking-wider text-muted-foreground">
                       Pengiriman
                     </div>
                     {order.shipping_courier ? (
@@ -356,6 +357,7 @@ export function CustomerOrdersTab({ orders }: CustomerOrdersTabProps) {
                 {/* Footer: Aksi */}
                 <div className="pt-2 border-t border-border/60 flex justify-end">
                   <Button
+
                     asChild
                     variant="outline"
                     size="xs"

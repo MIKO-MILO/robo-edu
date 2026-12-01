@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { use } from "react";
 import { useRouter } from "next/navigation";
@@ -61,14 +61,15 @@ export default function EditCategoryPage({
   /* ── Error State ── */
   if (isError || !categoryDetail) {
     return (
-      <div className="max-w-md mx-auto my-12 p-6 rounded-2xl border-2 border-[#3D2900] bg-danger-bg text-danger text-center space-y-4 neo-shadow">
+      <div className="max-w-md mx-auto my-12 p-6 rounded-2xl border border-danger/20 bg-danger-bg/60 text-danger text-center space-y-4">
         <AlertTriangleIcon className="size-12 mx-auto" />
-        <h3 className="font-heading text-lg font-bold">Kategori Tidak Ditemukan</h3>
+        <h3 className="font-body text-lg font-bold">Kategori Tidak Ditemukan</h3>
         <p className="font-body text-xs md:text-sm">
           {error instanceof Error ? error.message : "Gagal memuat data kategori."}
         </p>
         <div className="flex items-center justify-center gap-3">
           <Button
+
             type="button"
             variant="outline"
             size="sm"
@@ -77,6 +78,7 @@ export default function EditCategoryPage({
             Kembali
           </Button>
           <Button
+
             type="button"
             variant="primary"
             size="sm"
@@ -95,17 +97,18 @@ export default function EditCategoryPage({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
         <div className="flex items-center gap-3">
           <Button
+
             type="button"
             variant="outline"
             size="icon-sm"
-            neo
+
             onClick={() => router.push("/admin/categories")}
             title="Kembali ke Daftar Kategori"
           >
             <ArrowLeftIcon className="size-4" />
           </Button>
           <div>
-            <h1 className="font-heading text-2xl font-bold text-foreground tracking-tight">
+            <h1 className="font-body text-2xl font-extrabold text-foreground tracking-tight">
               Edit Kategori: {categoryDetail.name}
             </h1>
             <p className="font-body text-xs text-muted-foreground mt-0.5">
@@ -115,10 +118,11 @@ export default function EditCategoryPage({
         </div>
 
         <Button
+
           type="button"
           variant="accent-green"
           size="default"
-          neo
+
           onClick={() => router.push("/admin/categories")}
         >
           <CheckCircle2Icon className="size-4" />

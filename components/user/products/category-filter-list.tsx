@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -63,7 +63,7 @@ export function CategoryFilterList({
             type="button"
             onClick={() => handleCategoryClick(cat.id)}
             aria-pressed={isActive}
-            neo={false}
+
             className={cn(
               "rounded-full px-5 py-2.5 font-body text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap active:scale-95 h-auto",
               isAlwaysVertical || orientation === "responsive"

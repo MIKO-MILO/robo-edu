@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Search, X } from "@/components/ui/icons";
+import { AdminCard } from "@/components/admin/ui/admin-card";
 import { AdminInput } from "@/components/admin/form/input";
 import { AdminSelect } from "@/components/admin/form/select";
 import { COMPLAINT_STATUS_TABS } from "./complaint-list-types";
@@ -28,7 +29,7 @@ export function ComplaintFilters({
   }));
 
   return (
-    <div className="bg-card rounded-2xl border-2 border-border p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center shadow-xs">
+    <AdminCard className="p-3 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
       {/* Search */}
       <div className="relative flex-1 min-w-0">
         <AdminInput
@@ -65,6 +66,6 @@ export function ComplaintFilters({
           options={statusOptions}
         />
       </div>
-    </div>
+    </AdminCard>
   );
 }

@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import type { ProductVariant, UUID } from "@/types";
 import { Button } from "@/components/ui/button";
 import { ProductStatusBadge } from "./product-status-badge";
@@ -34,7 +34,7 @@ export function VariantRow({
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-border bg-background">
       <div className="space-y-1">
         <div className="flex items-center gap-2">
-          <span className="font-heading font-bold text-foreground text-base">
+          <span className="font-body font-bold text-foreground text-base">
             {variant.variant_name}
           </span>
           <ProductStatusBadge status={variant.status} />
@@ -49,7 +49,7 @@ export function VariantRow({
       <div className="flex items-center justify-between sm:justify-end gap-4">
         {/* Prices */}
         <div className="text-right">
-          <div className="font-heading font-bold text-foreground text-sm">
+          <div className="font-body font-bold text-foreground text-sm">
             {formatIDR(variant.price)}
           </div>
           {variant.reseller_price !== null && (
@@ -63,10 +63,11 @@ export function VariantRow({
         <div className="flex items-center gap-2">
           {onEdit && (
             <Button
+
               type="button"
               variant="accent-yellow"
               size="icon-sm"
-              neo={false}
+
               disabled={disabled}
               onClick={() => onEdit(variant)}
               title="Edit Varian"
@@ -76,10 +77,11 @@ export function VariantRow({
           )}
           {onDelete && (
             <Button
+
               type="button"
               variant="danger"
               size="icon-sm"
-              neo={false}
+
               disabled={disabled}
               onClick={() => onDelete(variant.id)}
               title="Hapus Varian"

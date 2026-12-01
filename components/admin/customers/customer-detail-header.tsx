@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import {
@@ -85,19 +85,19 @@ export function CustomerDetailHeader({
       <div className="bg-card p-6 rounded-2xl border border-border flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         {/* Left: Avatar + Info */}
         <div className="flex items-center gap-4">
-          <div className="size-16 rounded-full bg-primary/10 border border-primary/30 text-primary font-heading font-bold text-xl flex items-center justify-center shrink-0">
+          <div className="size-16 rounded-full bg-primary/10 border border-primary/30 text-primary font-body font-extrabold text-xl flex items-center justify-center shrink-0">
             {getInitials(name)}
           </div>
 
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-heading font-bold text-foreground">
+              <h1 className="text-2xl font-body font-extrabold text-foreground">
                 {name}
               </h1>
               <StatusBadge
                 status={membershipStatus}
                 size="sm"
-                neo
+
                 customLabel={
                   membershipStatus === "MEMBER"
                     ? "Member Plus"
@@ -139,7 +139,7 @@ export function CustomerDetailHeader({
               className={buttonVariants({
                 variant: "outline",
                 size: "sm",
-                className: "gap-1.5 rounded-xl border-2 border-border font-heading font-bold text-xs",
+                className: "gap-1.5 rounded-xl font-body font-semibold text-xs",
               })}
             >
               <MessageCircle className="size-4 text-emerald-600" />
@@ -149,9 +149,10 @@ export function CustomerDetailHeader({
 
           {membershipStatus === "NOT_MEMBER" && (
             <Button
+
               variant="default"
               size="sm"
-              className="gap-1.5 rounded-xl bg-primary hover:bg-primary-600 font-heading font-bold text-xs"
+              className="gap-1.5 rounded-xl bg-primary hover:bg-primary-600 font-body font-semibold text-xs"
               onClick={handleGrantMembership}
               disabled={isActionDisabled}
             >
@@ -166,9 +167,10 @@ export function CustomerDetailHeader({
 
           {isActive ? (
             <Button
+
               variant="outline"
               size="sm"
-              className="gap-1.5 rounded-xl text-destructive hover:text-destructive border-2 border-border font-heading font-bold text-xs"
+              className="gap-1.5 rounded-xl text-destructive hover:text-destructive font-body font-semibold text-xs"
               onClick={handleToggleUserStatus}
               disabled={isActionDisabled}
             >
@@ -181,9 +183,10 @@ export function CustomerDetailHeader({
             </Button>
           ) : (
             <Button
+
               variant="outline"
               size="sm"
-              className="gap-1.5 rounded-xl text-success hover:text-success border-2 border-border font-heading font-bold text-xs"
+              className="gap-1.5 rounded-xl text-success hover:text-success font-body font-semibold text-xs"
               onClick={handleToggleUserStatus}
               disabled={isActionDisabled}
             >

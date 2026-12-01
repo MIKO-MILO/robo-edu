@@ -1,28 +1,33 @@
-import React, { useRef, useState } from "react";
+﻿"use client";
+
+import React from "react";
 import type { ProductListItem, PaginationMeta, ProductStatus } from "@/types";
-import { ProductStatusBadge } from "./product-status-badge";
-import { Button } from "@/components/ui/button";
+import {
+  AdminTableShell,
+  AdminTableRow,
+  AdminTableCell,
+  AdminStatusDotBadge,
+  AdminActionMenu,
+  type ActionMenuItem,
+} from "@/components/admin/ui";
 import { Pagination } from "@/components/ui/pagination";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Edit2Icon, Trash2Icon, PackageIcon, ChevronDownIcon } from "@/components/ui/icons";
-import { cn } from "@/lib/utils";
+import {
+  Trash2Icon,
+  Pencil,
+  CheckCircle2,
+  Ban,
+} from "@/components/ui/icons";
 
 export interface ProductTableProps {
   data: ProductListItem[];
   isLoading?: boolean;
   meta?: PaginationMeta;
+  page?: number;
   onPageChange?: (page: number) => void;
   onEdit?: (product: ProductListItem) => void;
   onDelete?: (product: ProductListItem) => void;
   onStatusChange?: (product: ProductListItem, newStatus: ProductStatus) => void;
 }
-
-const STATUS_OPTIONS: { value: ProductStatus; label: string }[] = [
-  { value: "ACTIVE",       label: "Aktif" },
-  { value: "DRAFT",        label: "Draft" },
-  { value: "INACTIVE",     label: "Nonaktif" },
-  { value: "OUT_OF_STOCK", label: "Stok Habis" },
-];
 
 function formatIDR(amount: number): string {
   return new Intl.NumberFormat("id-ID", {
@@ -32,254 +37,130 @@ function formatIDR(amount: number): string {
   }).format(amount);
 }
 
-// ── Inline Status Dropdown ────────────────────────────────────────────────
-
-function StatusDropdown({
-  product,
-  onStatusChange,
-}: {
-  product: ProductListItem;
-  onStatusChange: (product: ProductListItem, newStatus: ProductStatus) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  // Tutup kalau klik di luar
-  React.useEffect(() => {
-    if (!open) return;
-    const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, [open]);
-
-  return (
-    <div ref={ref} className="relative inline-block">
-      {/* Badge yang bisa diklik */}
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        title="Klik untuk ubah status"
-        className="flex items-center gap-1 group"
-      >
-        <ProductStatusBadge status={product.status} />
-        <ChevronDownIcon
-          className={cn(
-            "size-3 text-muted-foreground transition-transform duration-150",
-            open && "rotate-180",
-          )}
-        />
-      </button>
-
-      {/* Dropdown */}
-      {open && (
-        <div className="absolute left-0 top-full mt-1 z-50 min-w-[130px] rounded-2xl border-2 border-border bg-card shadow-lg overflow-hidden">
-          {STATUS_OPTIONS.filter((opt) => opt.value !== product.status).map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                onStatusChange(product, opt.value);
-              }}
-              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-body text-foreground hover:bg-muted/50 transition-colors"
-            >
-              <ProductStatusBadge status={opt.value} />
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-// ── Main Table ─────────────────────────────────────────────────────────────
+const COLUMNS = [
+  { key: "produk",   header: "Produk" },
+  { key: "kategori", header: "Kategori" },
+  { key: "harga",    header: "Harga Base" },
+  { key: "status",   header: "Status",   headerClassName: "w-32" },
+  { key: "aksi",     header: "Aksi",     headerClassName: "w-16 text-right" },
+] as const;
 
 export function ProductTable({
   data,
   isLoading,
   meta,
+  page = 1,
   onPageChange,
   onEdit,
   onDelete,
   onStatusChange,
 }: ProductTableProps) {
-  if (isLoading) {
-    return (
-      <div className="w-full space-y-4">
-        <div className="overflow-hidden rounded-2xl border border-border bg-card p-4">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-4 py-3 border-b border-border/50 last:border-0"
-            >
-              <Skeleton className="h-12 w-12 rounded-xl" />
-              <div className="space-y-2 flex-1">
-                <Skeleton className="h-4 w-1/3" />
-                <Skeleton className="h-3 w-1/4" />
-              </div>
-              <Skeleton className="h-6 w-20 rounded-full" />
-              <Skeleton className="h-6 w-24" />
-              <Skeleton className="h-8 w-20 rounded-full" />
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (!data || data.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card p-12 text-center">
-        <div className="p-4 rounded-full bg-accent-yellow/30 border border-border mb-4">
-          <PackageIcon className="size-10 text-foreground" />
-        </div>
-        <h3 className="font-heading font-bold text-lg text-foreground">
-          Tidak Ada Produk
-        </h3>
-        <p className="font-body text-sm text-muted-foreground mt-1 max-w-sm">
-          Belum ada produk yang tersedia atau tidak ada produk yang cocok dengan
-          filter pencarian.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div className="w-full space-y-4">
-      <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-        <table className="w-full text-left border-collapse font-body">
-          <thead>
-            <tr className="border-b border-border bg-accent-soft-blue/40 text-foreground font-heading text-xs uppercase tracking-wider">
-              <th className="py-3.5 px-4 font-bold">Produk</th>
-              <th className="py-3.5 px-4 font-bold">Kategori</th>
-              <th className="py-3.5 px-4 font-bold">Harga Base</th>
-              <th className="py-3.5 px-4 font-bold">
-                Status
-                <span className="ml-1 text-[10px] font-normal text-muted-foreground normal-case">
-                  (klik untuk ubah)
-                </span>
-              </th>
-              <th className="py-3.5 px-4 font-bold text-right">Aksi</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border/60 text-sm">
-            {data.map((product) => (
-              <tr
-                key={product.id}
-                className="hover:bg-muted/40 transition-colors duration-150"
-              >
-                {/* Thumbnail & Info */}
-                <td className="py-3 px-4">
-                  <div className="flex items-center gap-3">
-                    <div className="relative size-12 shrink-0 overflow-hidden rounded-xl border border-border bg-muted">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={
-                          product.primary_image_url &&
-                          !product.primary_image_url.includes("coresg-normal.trae.ai") &&
-                          !product.primary_image_url.includes("text_to_image")
-                            ? product.primary_image_url
-                            : `https://placehold.co/48x48/e8f4fd/2483d0?text=${encodeURIComponent(
-                                product.name.slice(0, 2).toUpperCase(),
-                              )}`
-                        }
-                        alt={product.name}
-                        className="size-full object-cover"
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src =
-                            `https://placehold.co/48x48/e8f4fd/2483d0?text=${encodeURIComponent(
-                              product.name.slice(0, 2).toUpperCase(),
-                            )}`;
-                        }}
-                      />
-                    </div>
-                    <div>
-                      <div className="font-heading font-bold text-foreground line-clamp-1">
-                        {product.name}
-                      </div>
-                      <div className="text-xs text-muted-foreground font-mono">
-                        SKU: {product.sku}
-                      </div>
-                    </div>
+      <AdminTableShell
+        columns={[...COLUMNS]}
+        rows={data}
+        loading={isLoading}
+        page={page}
+        pageSize={meta?.per_page ?? 10}
+        emptyMessage="Belum ada produk atau tidak ada yang cocok dengan filter."
+        
+        renderRow={(product, displayNo) => {
+          // Build toggle-active menu item based on current status
+          const isActive = product.status === "ACTIVE";
+          const toggleItem: ActionMenuItem | null =
+            onStatusChange
+              ? isActive
+                ? {
+                    label: "Nonaktifkan",
+                    icon: <Ban className="size-4" />,
+                    onClick: () => onStatusChange(product, "INACTIVE"),
+                  }
+                : {
+                    label: "Aktifkan",
+                    icon: <CheckCircle2 className="size-4" />,
+                    onClick: () => onStatusChange(product, "ACTIVE"),
+                  }
+              : null;
+
+          const menuItems: ActionMenuItem[] = [
+            ...(onEdit
+              ? [{ label: "Edit Produk", icon: <Pencil className="size-4" />, onClick: () => onEdit(product) }]
+              : []),
+            ...(toggleItem ? [toggleItem] : []),
+            ...(onDelete
+              ? [{
+                  label: "Hapus Produk",
+                  icon: <Trash2Icon className="size-4" />,
+                  onClick: () => onDelete(product),
+                  variant: "destructive" as const,
+                }]
+              : []),
+          ];
+
+          return (
+            <AdminTableRow key={product.id}>
+              {/* No. */}
+              <AdminTableCell className="w-12 text-center text-xs font-semibold text-muted-foreground">
+                {displayNo}
+              </AdminTableCell>
+
+              {/* Produk — name + SKU only, no thumbnail */}
+              <AdminTableCell>
+                <div className="min-w-0">
+                  <div className="font-body font-bold text-foreground text-sm line-clamp-1">
+                    {product.name}
                   </div>
-                </td>
+                  <div className="text-xs text-muted-foreground font-mono">
+                    SKU: {product.sku}
+                  </div>
+                </div>
+              </AdminTableCell>
 
-                {/* Category */}
-                <td className="py-3 px-4 font-medium text-foreground">
-                  {product.category?.name || "-"}
-                </td>
+              {/* Kategori */}
+              <AdminTableCell className="text-sm font-medium text-foreground">
+                {product.category?.name || "-"}
+              </AdminTableCell>
 
-                {/* Price */}
-                <td className="py-3 px-4 font-bold text-foreground">
+              {/* Harga */}
+              <AdminTableCell>
+                <span className="font-body font-bold text-foreground text-sm">
                   {formatIDR(product.price.base_price)}
-                  {product.price.reseller_price !== null && (
-                    <div className="text-xs text-emerald-700 dark:text-emerald-400 font-normal">
-                      Reseller: {formatIDR(product.price.reseller_price)}
-                    </div>
-                  )}
-                </td>
-
-                {/* Status — inline dropdown jika onStatusChange tersedia */}
-                <td className="py-3 px-4">
-                  {onStatusChange ? (
-                    <StatusDropdown
-                      product={product}
-                      onStatusChange={onStatusChange}
-                    />
-                  ) : (
-                    <ProductStatusBadge status={product.status} />
-                  )}
-                </td>
-
-                {/* Actions */}
-                <td className="py-3 px-4 text-right">
-                  <div className="flex items-center justify-end gap-2">
-                    {onEdit && (
-                      <Button
-                        type="button"
-                        variant="accent-yellow"
-                        size="xs"
-                        neo={false}
-                        onClick={() => onEdit(product)}
-                        title="Edit Produk"
-                      >
-                        <Edit2Icon className="size-3.5" />
-                        <span>Edit</span>
-                      </Button>
-                    )}
-                    {onDelete && (
-                      <Button
-                        type="button"
-                        variant="danger"
-                        size="xs"
-                        neo={false}
-                        onClick={() => onDelete(product)}
-                        title="Hapus Produk"
-                      >
-                        <Trash2Icon className="size-3.5" />
-                        <span>Hapus</span>
-                      </Button>
-                    )}
+                </span>
+                {product.price.reseller_price !== null && (
+                  <div className="text-xs text-emerald-700 font-normal">
+                    Reseller: {formatIDR(product.price.reseller_price)}
                   </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                )}
+              </AdminTableCell>
 
-      {/* Pagination */}
-      {meta && meta.total_pages > 1 && onPageChange && (
-        <div className="flex justify-end pt-2">
-          <Pagination
-            currentPage={meta.current_page}
-            totalPages={meta.total_pages}
-            onPageChange={onPageChange}
-          />
-        </div>
-      )}
+              {/* Status — fixed width prevents layout shift between badge lengths */}
+              <AdminTableCell className="w-32">
+                <AdminStatusDotBadge status={product.status} />
+              </AdminTableCell>
+
+              {/* Aksi */}
+              <AdminTableCell className="w-16 text-right">
+                <AdminActionMenu items={menuItems} />
+              </AdminTableCell>
+            </AdminTableRow>
+          );
+        }}
+        footer={
+          meta && meta.total_pages > 1 && onPageChange ? (
+            <div className="w-full flex items-center justify-between">
+              <span className="text-xs text-muted-foreground font-body">
+                {meta.total_count} produk
+              </span>
+              <Pagination
+                currentPage={meta.current_page}
+                totalPages={meta.total_pages}
+                onPageChange={onPageChange}
+              />
+            </div>
+          ) : null
+        }
+      />
     </div>
   );
 }

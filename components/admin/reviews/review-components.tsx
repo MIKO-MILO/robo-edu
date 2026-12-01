@@ -7,19 +7,22 @@ import {
   CheckCircle2,
   XCircle,
   MessageSquare,
-  Package,
-  User,
   Calendar,
-  ExternalLink,
   Eye,
   EyeOff,
+  Pencil,
+  Bookmark,
+  BookmarkCheck,
 } from "@/components/ui/icons";
 import { useRouter } from "next/navigation";
 import { DataTable, type ColumnDef, type DataTableFilter } from "@/components/admin/data-table";
 import { StarRating } from "@/components/ui/star-rating";
 import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/admin/status-badge";
-import { LandingFeaturedToggle } from "@/components/admin/landing-featured-toggle";
+import {
+  AdminStatCard,
+  AdminStatusDotBadge,
+  AdminActionMenu,
+} from "@/components/admin/ui";
 import {
   useLandingFeaturedReviews,
   useAddFeaturedReview,
@@ -100,45 +103,30 @@ function formatDate(dateStr: string) {
 export function ReviewStatsCards({ stats }: { stats: ReviewStats }) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div className="p-4 rounded-2xl bg-card border border-border shadow-sm flex items-center gap-3">
-        <div className="p-3 rounded-2xl bg-primary/10 text-primary border border-primary/20 shrink-0">
-          <MessageSquare className="size-5" />
-        </div>
-        <div>
-          <p className="text-xs text-muted-foreground font-semibold">Total Review</p>
-          <p className="text-xl font-bold font-heading text-foreground">{stats.totalReviews}</p>
-        </div>
-      </div>
-
-      <div className="p-4 rounded-2xl bg-card border border-border shadow-sm flex items-center gap-3">
-        <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-500 border border-amber-500/20 shrink-0">
-          <Star className="size-5 fill-amber-400" />
-        </div>
-        <div>
-          <p className="text-xs text-muted-foreground font-semibold">Rata-rata Rating</p>
-          <p className="text-xl font-bold font-heading text-foreground">{stats.averageRating} / 5.0</p>
-        </div>
-      </div>
-
-      <div className="p-4 rounded-2xl bg-card border border-border shadow-sm flex items-center gap-3">
-        <div className="p-3 rounded-2xl bg-success-bg text-success border border-success/30 shrink-0">
-          <CheckCircle2 className="size-5" />
-        </div>
-        <div>
-          <p className="text-xs text-muted-foreground font-semibold">Tampil (Visible)</p>
-          <p className="text-xl font-bold font-heading text-foreground">{stats.visibleReviews}</p>
-        </div>
-      </div>
-
-      <div className="p-4 rounded-2xl bg-card border border-border shadow-sm flex items-center gap-3">
-        <div className="p-3 rounded-2xl bg-muted text-muted-foreground border border-border shrink-0">
-          <XCircle className="size-5" />
-        </div>
-        <div>
-          <p className="text-xs text-muted-foreground font-semibold">Disembunyikan (Hidden)</p>
-          <p className="text-xl font-bold font-heading text-foreground">{stats.hiddenReviews}</p>
-        </div>
-      </div>
+      <AdminStatCard
+        variant="blue"
+        label="Total Review"
+        value={stats.totalReviews}
+        icon={<MessageSquare className="size-5" />}
+      />
+      <AdminStatCard
+        variant="yellow"
+        label="Rata-rata Rating"
+        value={`${stats.averageRating} / 5.0`}
+        icon={<Star className="size-5 fill-amber-400" />}
+      />
+      <AdminStatCard
+        variant="green"
+        label="Tampil (Visible)"
+        value={stats.visibleReviews}
+        icon={<CheckCircle2 className="size-5" />}
+      />
+      <AdminStatCard
+        variant="peach"
+        label="Disembunyikan (Hidden)"
+        value={stats.hiddenReviews}
+        icon={<XCircle className="size-5" />}
+      />
     </div>
   );
 }
@@ -153,6 +141,8 @@ export interface ReviewTableProps {
   searchPlaceholder?: string;
   filters?: DataTableFilter[];
   toolbarActions?: React.ReactNode;
+  page?: number;
+  pageSize?: number;
 }
 
 export function ReviewTable({
@@ -165,12 +155,14 @@ export function ReviewTable({
   searchPlaceholder,
   filters,
   toolbarActions,
+  page = 1,
+  pageSize = 20,
 }: ReviewTableProps) {
   const router = useRouter();
 
   // ── Featured reviews state ────────────────────────────────────────────
-  const { data: featuredEntries, isLoading: isFeaturedLoading } = useLandingFeaturedReviews();
-  const addFeatured    = useAddFeaturedReview();
+  const { data: featuredEntries } = useLandingFeaturedReviews();
+  const addFeatured = useAddFeaturedReview();
   const removeFeatured = useRemoveFeaturedReview();
 
   // Map review_id → entry id for quick lookup
@@ -191,22 +183,24 @@ export function ReviewTable({
 
   const columns: ColumnDef<AdminReviewRow>[] = [
     {
+      key: "no",
+      header: "No.",
+      headerClassName: "w-12 text-center",
+      className: "w-12 text-center text-xs text-muted-foreground font-mono",
+      cell: (_row, idx) => (page - 1) * pageSize + idx + 1,
+    },
+    {
       key: "product_name",
       header: "Produk",
       sortable: true,
       cell: (row) => (
-        <div className="flex items-center gap-2 max-w-[220px]">
-          <div className="p-2 rounded-xl bg-muted text-muted-foreground shrink-0 border border-border/40">
-            <Package className="size-4" />
-          </div>
-          <div className="truncate flex flex-col">
-            <span className="font-bold text-foreground truncate" title={row.product_name}>
-              {row.product_name}
-            </span>
-            <span className="text-[10px] text-muted-foreground font-mono">
-              ID: {row.product_id}
-            </span>
-          </div>
+        <div className="flex flex-col max-w-[220px]">
+          <span className="font-bold text-foreground truncate" title={row.product_name}>
+            {row.product_name}
+          </span>
+          <span className="text-[10px] text-muted-foreground font-mono">
+            ID: {row.product_id}
+          </span>
         </div>
       ),
     },
@@ -215,20 +209,15 @@ export function ReviewTable({
       header: "Customer",
       sortable: true,
       cell: (row) => (
-        <div className="flex items-center gap-2 max-w-[180px]">
-          <div className="p-2 rounded-xl bg-primary-100 text-primary-900 shrink-0 border border-primary-300">
-            <User className="size-4" />
-          </div>
-          <div className="truncate flex flex-col">
-            <span className="font-semibold text-foreground truncate" title={row.user_name}>
-              {row.user_name}
+        <div className="flex flex-col max-w-[180px]">
+          <span className="font-semibold text-foreground truncate" title={row.user_name}>
+            {row.user_name}
+          </span>
+          {row.user_email && (
+            <span className="text-[10px] text-muted-foreground truncate" title={row.user_email}>
+              {row.user_email}
             </span>
-            {row.user_email && (
-              <span className="text-[10px] text-muted-foreground truncate" title={row.user_email}>
-                {row.user_email}
-              </span>
-            )}
-          </div>
+          )}
         </div>
       ),
     },
@@ -277,94 +266,78 @@ export function ReviewTable({
       key: "status",
       header: "Status",
       cell: (row) => (
-        <StatusBadge
+        <AdminStatusDotBadge
           status={row.status}
           customLabel={row.status === "PUBLISHED" ? "Tampil" : "Disembunyikan"}
-          size="sm"
-          showDot
+          size="md"
         />
       ),
-    },
-    {
-      key: "featured",
-      header: "Featured",
-      cell: (row) => {
-        const isFeatured = featuredByReviewId.has(row.id);
-        const isPending  =
-          (addFeatured.isPending    && addFeatured.variables    === row.id) ||
-          (removeFeatured.isPending  && removeFeatured.variables === featuredByReviewId.get(row.id));
-
-        let disabledReason: string | undefined;
-        if (row.status !== "PUBLISHED") {
-          disabledReason = "Hanya ulasan yang berstatus Tampil (PUBLISHED) dapat ditampilkan di landing page.";
-        }
-
-        return (
-          <LandingFeaturedToggle
-            isFeatured={isFeatured}
-            isLoading={isFeaturedLoading}
-            isPending={isPending}
-            disabledReason={disabledReason}
-            onToggle={() => handleToggleFeatured(row)}
-          />
-        );
-      },
     },
     {
       key: "actions",
       header: "Aksi",
       headerClassName: "text-right",
       className: "text-right",
-      cell: (row) => (
-        <div className="flex items-center justify-end gap-1.5">
-          {onToggleStatus && (
+      cell: (row) => {
+        const isFeatured = featuredByReviewId.has(row.id);
+        const isPending =
+          (addFeatured.isPending && addFeatured.variables === row.id) ||
+          (removeFeatured.isPending && removeFeatured.variables === featuredByReviewId.get(row.id));
+
+        return (
+          <div className="flex items-center justify-end gap-1.5">
+            {/* Standalone Detail Button */}
             <Button
               type="button"
               variant="outline"
-              size="sm"
-              neo={false}
-              onClick={() => void onToggleStatus(row)}
-              className={
-                row.status === "PUBLISHED"
-                  ? "h-8 w-8 p-0 rounded-xl text-muted-foreground border-border hover:bg-muted transition-colors"
-                  : "h-8 w-8 p-0 rounded-xl text-success border-success/30 hover:bg-success-bg hover:border-success transition-colors"
-              }
-              title={row.status === "PUBLISHED" ? "Sembunyikan ulasan" : "Tampilkan ulasan"}
+              size="xs"
+              onClick={() => router.push(`/admin/reviews/${row.id}`)}
+              className="rounded-xl px-2.5 py-1 text-xs gap-1 font-body"
+              title="Lihat Detail"
             >
-              {row.status === "PUBLISHED" ? (
-                <EyeOff className="size-3.5" />
-              ) : (
-                <Eye className="size-3.5" />
-              )}
+              <Eye className="size-3.5" />
+              <span>Detail</span>
             </Button>
-          )}
 
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            neo={false}
-            onClick={() => router.push(`/admin/reviews/${row.id}`)}
-            className="h-8 px-2.5 text-xs font-semibold rounded-xl gap-1.5 border-border hover:bg-muted"
-            title="Lihat detail review"
-          >
-            <ExternalLink className="size-3.5" />
-            <span className="hidden sm:inline">Lihat Detail</span>
-          </Button>
-
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            neo={false}
-            onClick={() => onDeleteReview(row)}
-            className="h-8 w-8 p-0 rounded-xl text-danger border-danger/30 hover:bg-danger-bg hover:border-danger transition-colors"
-            title="Hapus Review"
-          >
-            <Trash2 className="size-3.5" />
-          </Button>
-        </div>
-      ),
+            {/* AdminActionMenu */}
+            <AdminActionMenu
+              items={[
+                {
+                  label: "Edit Ulasan",
+                  icon: <Pencil className="size-3.5" />,
+                  onClick: () => router.push(`/admin/reviews/${row.id}`),
+                },
+                {
+                  label: row.status === "PUBLISHED" ? "Sembunyikan" : "Tampilkan",
+                  icon:
+                    row.status === "PUBLISHED" ? (
+                      <EyeOff className="size-3.5" />
+                    ) : (
+                      <Eye className="size-3.5" />
+                    ),
+                  onClick: () => void onToggleStatus?.(row),
+                },
+                {
+                  label: isFeatured ? "Hapus dari Landing" : "Tampilkan di Landing",
+                  icon: isFeatured ? (
+                    <BookmarkCheck className="size-3.5" />
+                  ) : (
+                    <Bookmark className="size-3.5" />
+                  ),
+                  onClick: () => handleToggleFeatured(row),
+                  disabled: row.status !== "PUBLISHED" || isPending,
+                },
+                {
+                  label: "Hapus Ulasan",
+                  icon: <Trash2 className="size-3.5" />,
+                  onClick: () => onDeleteReview(row),
+                  variant: "destructive",
+                },
+              ]}
+            />
+          </div>
+        );
+      },
     },
   ];
 

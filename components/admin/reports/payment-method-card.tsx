@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { QrCode, Building2, Wallet, CreditCard } from "@/components/ui/icons";
@@ -33,18 +33,19 @@ export function PaymentMethodCard({
 
   return (
     <div
-      className={`flex flex-col bg-card rounded-3xl border-2 border-border neo-shadow p-5 md:p-6 justify-between space-y-4 ${
+      className={`flex flex-col bg-card rounded-3xl p-5 md:p-6 justify-between space-y-4 ${
         className || ""
       }`}
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-3 pb-3 border-b-2 border-border/15">
+      <div className="flex items-center justify-between gap-3 pb-3 border-b border-border/15">
         <div className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-2xl bg-accent-blue text-[#0C4A6E] border border-border neo-shadow-icon shrink-0">
+          <div className="flex size-10 items-center justify-center rounded-2xl bg-accent-blue text-[#0C4A6E] border border-border shrink-0">
             <QrCode className="size-5" />
           </div>
           <div>
-            <h3 className="font-heading text-lg font-extrabold text-foreground tracking-tight flex items-center gap-2">
+            <h3 className="font-body text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
               Breakdown Metode Pembayaran
             </h3>
             <p className="font-body text-xs text-muted-foreground font-medium">
@@ -82,6 +83,7 @@ export function PaymentMethodCard({
                 <div className="flex items-center gap-3 min-w-0">
                   <div
                     className={`flex size-9 items-center justify-center rounded-xl border border-border/30 shrink-0 ${item.color_class}`}
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
                   >
                     {getMethodIcon(item.method_key)}
                   </div>
@@ -96,7 +98,7 @@ export function PaymentMethodCard({
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="font-heading font-extrabold text-sm text-foreground block">
+                  <span className="font-body font-extrabold text-sm text-foreground block">
                     {formatRupiah(item.total_revenue)}
                   </span>
                   <span className="text-xs font-bold text-primary">

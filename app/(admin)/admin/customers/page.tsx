@@ -5,7 +5,7 @@ import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Download, AlertTriangle, Loader2 } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
-import { Pagination } from "@/components/ui/pagination";
+import { AdminPageHeader } from "@/components/admin/ui/admin-page-header";
 import {
   CustomerStatsGrid,
   CustomerFilters,
@@ -201,10 +201,10 @@ function AdminCustomersContent() {
   return (
     <div className="space-y-6">
       {isError && (
-        <div className="flex items-start gap-3 rounded-2xl border-2 border-destructive/30 bg-destructive/10 p-4 text-destructive">
+        <div className="flex items-start gap-3 rounded-2xl border border-danger/20 bg-danger-bg/60 p-4 text-danger font-body">
           <AlertTriangle className="size-5 shrink-0 mt-0.5" />
           <div className="flex-1 space-y-1">
-            <p className="font-heading font-bold text-sm">
+            <p className="font-semibold text-sm">
               Gagal memuat data pelanggan
             </p>
             <p className="text-xs opacity-90">
@@ -218,7 +218,7 @@ function AdminCustomersContent() {
             variant="outline"
             size="sm"
             onClick={() => refetch()}
-            className="shrink-0 rounded-xl border-2 border-destructive/40 text-destructive hover:bg-destructive/20 hover:text-destructive"
+            className="shrink-0 rounded-xl border border-danger/30 text-danger hover:bg-danger/10"
           >
             Coba Lagi
           </Button>
@@ -226,30 +226,17 @@ function AdminCustomersContent() {
       )}
 
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            {/* <div className="p-2 rounded-xl bg-primary/10 text-primary border border-primary/20">
-              <Users className="size-5" />
-            </div> */}
-            <h1 className="text-2xl md:text-3xl font-heading font-bold text-foreground">
-              Manajemen Pelanggan
-            </h1>
-          </div>
-          <p className="text-xs md:text-sm text-muted-foreground mt-1">
-            Pantau seluruh data pelanggan terdaftar, status kemitraan membership,
-            dan akumulasi nilai belanja (LTV).
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
+      <AdminPageHeader
+        title="Manajemen Pelanggan"
+        subtitle="Pantau seluruh data pelanggan terdaftar, status kemitraan membership, dan akumulasi nilai belanja (LTV)."
+        action={
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={handleExport}
             disabled={isExporting}
-            className="gap-1.5 rounded-xl border-2 border-border font-heading font-bold text-xs"
+            className="gap-1.5 rounded-xl font-body font-semibold text-xs"
           >
             {isExporting ? (
               <Loader2 className="size-3.5 animate-spin" />
@@ -258,8 +245,8 @@ function AdminCustomersContent() {
             )}
             <span>{isExporting ? "Mengekspor..." : "Ekspor CSV"}</span>
           </Button>
-        </div>
-      </div>
+        }
+      />
 
       {/* KPI Stats Grid */}
       <CustomerStatsGrid
@@ -278,28 +265,16 @@ function AdminCustomersContent() {
       />
 
       {/* Data Table */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs text-muted-foreground px-1 font-body">
-          <span>
-            Menampilkan{" "}
-            <strong className="text-foreground font-semibold">
-              {filteredCustomers.length}
-            </strong>{" "}
-            dari {totalCount} pelanggan
-          </span>
-        </div>
-
-        <CustomerTable data={paginatedCustomers} isLoading={isLoading} />
-
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <Pagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={setCurrentPage}
-          />
-        )}
-      </div>
+      <CustomerTable
+        data={paginatedCustomers}
+        isLoading={isLoading}
+        page={currentPage}
+        pageSize={ITEMS_PER_PAGE}
+        totalCount={totalCount}
+        filteredCount={filteredCustomers.length}
+        totalPages={totalPages}
+        onPageChange={setCurrentPage}
+      />
     </div>
   );
 }

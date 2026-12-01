@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Minus, Plus } from "@/components/ui/icons";
@@ -57,7 +57,7 @@ export function QuantityStepper({
         type="button"
         variant="card"
         size="icon-sm"
-        neo={false}
+
         disabled={disabled || value <= min}
         onClick={handleDecrement}
         aria-label="Kurangi jumlah"
@@ -80,7 +80,7 @@ export function QuantityStepper({
         type="button"
         variant="card"
         size="icon-sm"
-        neo={false}
+
         disabled={disabled || (max !== undefined && value >= max)}
         onClick={handleIncrement}
         aria-label="Tambah jumlah"

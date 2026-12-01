@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef, useState } from "react";
 import type { UUID } from "@/types";
@@ -77,7 +77,7 @@ function VideoCard({
 
   return (
     <>
-      <div className="group relative flex flex-col overflow-hidden rounded-xl border-2 border-border bg-background transition-transform duration-150 hover:-translate-y-0.5">
+      <div className="group relative flex flex-col overflow-hidden rounded-xl bg-background transition-transform duration-150 hover:-translate-y-0.5">
         {/* Video container */}
         <div className="relative aspect-video w-full bg-foreground/5 overflow-hidden">
           <video
@@ -96,7 +96,7 @@ function VideoCard({
             className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"
             aria-label={playing ? "Jeda video" : "Putar video"}
           >
-            <div className="size-12 rounded-full bg-background/90 border-2 border-border flex items-center justify-center">
+            <div className="size-12 rounded-full bg-background/90 flex items-center justify-center">
               {playing ? (
                 <PauseIcon className="size-5 text-foreground" />
               ) : (
@@ -112,10 +112,11 @@ function VideoCard({
             {video.title || `Video ${video.sort_order + 1}`}
           </span>
           <Button
+
             type="button"
             variant="danger"
             size="icon-xs"
-            neo={false}
+
             onClick={() => setConfirmOpen(true)}
             title="Hapus Video"
           >
@@ -171,7 +172,7 @@ export function ProductVideoManager({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
         <div>
-          <h3 className="font-heading text-lg font-bold text-foreground flex items-center gap-2">
+          <h3 className="font-body text-lg font-bold text-foreground flex items-center gap-2">
             <FilmIcon className="size-5 text-primary" />
             <span>Video Produk</span>
           </h3>
@@ -201,7 +202,7 @@ export function ProductVideoManager({
             onChange={(e) => setTitleInput(e.target.value)}
             placeholder="Judul video (opsional)"
             disabled={isUploading}
-            className="flex-1 h-9 rounded-xl border-2 border-border bg-background px-3 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50"
+            className="flex-1 h-9 rounded-xl bg-background px-3 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50"
           />
           <input
             ref={fileInputRef}
@@ -211,10 +212,11 @@ export function ProductVideoManager({
             onChange={handleFileChange}
           />
           <Button
+
             type="button"
             variant="accent-soft-blue"
             size="sm"
-            neo={false}
+
             disabled={isUploading}
             onClick={() => fileInputRef.current?.click()}
             className="shrink-0"

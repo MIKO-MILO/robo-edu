@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { Star, Calendar, XCircle } from "@/components/ui/icons";
 import { StatusBadge } from "@/components/admin/status-badge";
 import type { CustomerReviewRow } from "./customer-list-types";
@@ -23,7 +23,7 @@ export function CustomerReviewsTab({ reviews }: CustomerReviewsTabProps) {
     return (
       <div className="bg-card rounded-2xl border border-border p-10 text-center text-muted-foreground flex flex-col items-center justify-center gap-2">
         <XCircle className="size-8 text-muted-foreground" />
-        <p className="font-heading font-bold text-sm text-foreground">
+        <p className="font-body font-semibold text-sm text-foreground">
           Belum ada ulasan produk
         </p>
         <p className="text-xs">
@@ -37,10 +37,10 @@ export function CustomerReviewsTab({ reviews }: CustomerReviewsTabProps) {
     <div className="bg-card rounded-2xl border border-border p-5 space-y-4">
       <div className="flex items-center gap-2 border-b border-border pb-3">
         <Star className="size-4 text-warning fill-warning" />
-        <h3 className="font-heading font-bold text-base text-foreground">
+        <h3 className="font-body font-bold text-base text-foreground">
           Riwayat Ulasan Produk
         </h3>
-        <span className="text-xs font-heading font-bold bg-muted px-2 py-0.5 rounded-full text-muted-foreground">
+        <span className="text-xs font-body font-bold bg-muted px-2 py-0.5 rounded-full text-muted-foreground">
           {reviews.length} Ulasan
         </span>
       </div>
@@ -53,7 +53,7 @@ export function CustomerReviewsTab({ reviews }: CustomerReviewsTabProps) {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="font-heading font-bold text-sm text-foreground">
+                <div className="font-body font-semibold text-sm text-foreground">
                   {rev.product_name}
                 </div>
                 {/* Star rating */}

@@ -3,7 +3,7 @@
 import React, { useMemo, Suspense, useTransition, useState, useEffect } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Pagination } from "@/components/ui/pagination";
+import { AdminPageHeader } from "@/components/admin/ui/admin-page-header";
 import {
   OrderStatsGrid,
   OrderFilters,
@@ -121,25 +121,17 @@ function AdminOrdersContent() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-heading text-2xl font-bold text-foreground tracking-tight flex items-center gap-2.5">
-            {/* <ShoppingCart className="size-6 text-primary" /> */}
-            Manajemen Pesanan
-          </h1>
-          <p className="font-body text-xs md:text-sm text-muted-foreground mt-0.5">
-            Kelola transaksi, update status pesanan, dan pantau pengiriman
-            RoboEdu.
-          </p>
-        </div>
-      </div>
+      <AdminPageHeader
+        title="Manajemen Pesanan"
+        subtitle="Kelola transaksi, update status pesanan, dan pantau pengiriman RoboEdu."
+      />
 
       {/* KPI Stats */}
       <OrderStatsGrid stats={allStats} />
 
       {/* Error state */}
       {isError && (
-        <div className="rounded-2xl border-2 border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700 font-medium">
+        <div className="rounded-2xl border border-danger/20 bg-danger-bg/60 px-5 py-4 text-sm text-danger font-medium font-body">
           Gagal memuat data pesanan. Silakan refresh halaman.
         </div>
       )}
@@ -153,16 +145,15 @@ function AdminOrdersContent() {
       />
 
       {/* Orders Table */}
-      <OrderTable data={orders} isLoading={isLoading} />
-
-      {/* Pagination */}
-      {meta && meta.total_pages > 1 && (
-        <Pagination
-          currentPage={page}
-          totalPages={meta.total_pages}
-          onPageChange={handlePageChange}
-        />
-      )}
+      <OrderTable
+        data={orders}
+        isLoading={isLoading}
+        page={page}
+        pageSize={10}
+        totalCount={meta?.total ?? orders.length}
+        totalPages={meta?.total_pages ?? 1}
+        onPageChange={handlePageChange}
+      />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -206,17 +206,18 @@ export default function CreateProductPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
         <div className="flex items-center gap-3">
           <Button
+
             type="button"
             variant="outline"
             size="icon-sm"
-            neo
+
             onClick={() => router.push("/admin/products")}
             title="Kembali ke Daftar Produk"
           >
             <ArrowLeftIcon className="size-4" />
           </Button>
           <div>
-            <h1 className="font-heading text-2xl font-bold text-foreground tracking-tight">
+            <h1 className="font-body text-2xl font-extrabold text-foreground tracking-tight">
               Tambah Produk Baru
             </h1>
             <p className="font-body text-xs text-muted-foreground mt-0.5">
@@ -229,10 +230,11 @@ export default function CreateProductPage() {
 
         {createdProduct && (
           <Button
+
             type="button"
             variant="accent-green"
             size="default"
-            neo
+
             onClick={() => router.push("/admin/products")}
           >
             <CheckCircle2Icon className="size-4" />
@@ -242,13 +244,13 @@ export default function CreateProductPage() {
       </div>
 
       {/* Steps Indicator */}
-      <div className="flex items-center gap-4 p-3 rounded-2xl border-2 border-[#3D2900] bg-card neo-shadow">
-        <div className={`flex items-center gap-2 text-xs font-bold font-heading px-3 py-1.5 rounded-full border-2 border-[#3D2900] ${createdProduct ? "bg-emerald-100 text-emerald-800" : "bg-accent-yellow text-[#3D2900]"}`}>
+      <div className="flex items-center gap-4 p-3 rounded-2xl bg-card">
+        <div className={`flex items-center gap-2 text-xs font-bold font-body px-3 py-1.5 rounded-full ${createdProduct ? "bg-emerald-100 text-emerald-800" : "bg-accent-yellow text-[#3D2900]"}`}>
           {createdProduct ? <CheckIcon className="size-3.5" /> : <span>1</span>}
           <span>Informasi Produk</span>
         </div>
         <div className="h-0.5 flex-1 bg-border" />
-        <div className={`flex items-center gap-2 text-xs font-bold font-heading px-3 py-1.5 rounded-full border-2 border-[#3D2900] ${createdProduct ? "bg-accent-yellow text-[#3D2900]" : "bg-muted text-muted-foreground opacity-60"}`}>
+        <div className={`flex items-center gap-2 text-xs font-bold font-body px-3 py-1.5 rounded-full ${createdProduct ? "bg-accent-yellow text-[#3D2900]" : "bg-muted text-muted-foreground opacity-60"}`}>
           <span>2</span>
           <span>Varian & Foto Produk</span>
         </div>

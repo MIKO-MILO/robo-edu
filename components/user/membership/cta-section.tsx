@@ -84,7 +84,7 @@ export function ResellerCtaSection() {
                 <Button
                   asChild
                   variant="primary"
-                  neo={false}
+
                   size="lg"
                   className="rounded-full font-heading font-bold text-xs sm:text-sm"
                 >

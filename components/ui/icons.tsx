@@ -26,6 +26,8 @@ import {
   BanknoteIcon as Huge_BanknoteIcon,
   BarChartIcon as Huge_BarChartIcon,
   BookOpen01Icon as Huge_BookOpen01Icon,
+  Bookmark02Icon as Huge_Bookmark02Icon,
+  BookmarkCheck01Icon as Huge_BookmarkCheck01Icon,
   Building01Icon as Huge_Building01Icon,
   Building02Icon as Huge_Building02Icon,
   BulbIcon as Huge_BulbIcon,
@@ -35,6 +37,7 @@ import {
   Camera01Icon as Huge_Camera01Icon,
   Cancel01Icon as Huge_Cancel01Icon,
   CancelCircleIcon as Huge_CancelCircleIcon,
+  CheckIcon as Huge_CheckIcon,
   CheckmarkBadge01Icon as Huge_CheckmarkBadge01Icon,
   CheckmarkCircle01Icon as Huge_CheckmarkCircle01Icon,
   CheckmarkCircle02Icon as Huge_CheckmarkCircle02Icon,
@@ -58,6 +61,7 @@ import {
   FilterIcon as Huge_FilterIcon,
   FireIcon as Huge_FireIcon,
   FlashIcon as Huge_FlashIcon,
+  FlaskConicalIcon as Huge_FlaskConicalIcon,
   FloppyDiskIcon as Huge_FloppyDiskIcon,
   GavelIcon as Huge_GavelIcon,
   Globe02Icon as Huge_Globe02Icon,
@@ -83,6 +87,7 @@ import {
   Logout01Icon as Huge_Logout01Icon,
   Mail01Icon as Huge_Mail01Icon,
   MailValidation01Icon as Huge_MailValidation01Icon,
+  Maximize01Icon as Huge_Maximize01Icon,
   Menu01Icon as Huge_Menu01Icon,
   Message01Icon as Huge_Message01Icon,
   MessageSquareWarningIcon as Huge_MessageSquareWarningIcon,
@@ -223,8 +228,8 @@ export const ChevronUpIcon = createIcon(Huge_ArrowUp01Icon, "ChevronUpIcon");
 export const ChevronDown = createIcon(Huge_ArrowDown01Icon, "ChevronDown");
 export const ChevronDownIcon = createIcon(Huge_ArrowDown01Icon, "ChevronDownIcon");
 export const ChevronsUpDown = createIcon(Huge_Sorting01Icon, "ChevronsUpDown");
-export const Check = createIcon(Huge_CheckmarkBadge01Icon, "Check");
-export const CheckIcon = createIcon(Huge_CheckmarkBadge01Icon, "CheckIcon");
+export const Check = createIcon(Huge_CheckIcon, "Check");
+export const CheckIcon = createIcon(Huge_CheckIcon, "CheckIcon");
 export const CheckCircle = createIcon(Huge_CheckmarkCircle01Icon, "CheckCircle");
 export const CheckCircleIcon = createIcon(Huge_CheckmarkCircle01Icon, "CheckCircleIcon");
 export const CheckCircle2 = createIcon(Huge_CheckmarkCircle02Icon, "CheckCircle2");
@@ -371,5 +376,9 @@ export const MessageSquareWarning = createIcon(Huge_MessageSquareWarningIcon, "M
 export const Settings = createIcon(Huge_Settings01Icon, "Settings");
 export const ZoomIn = createIcon(Huge_ZoomInAreaIcon, "ZoomIn");
 export const ZoomOut = createIcon(Huge_ZoomOutAreaIcon, "ZoomOut");
+export const FlaskConical = createIcon(Huge_FlaskConicalIcon, "FlaskConical");
+export const Maximize2 = createIcon(Huge_Maximize01Icon, "Maximize2");
+export const Bookmark = createIcon(Huge_Bookmark02Icon, "Bookmark");
+export const BookmarkCheck = createIcon(Huge_BookmarkCheck01Icon, "BookmarkCheck");
 
 export { HugeiconsIcon };

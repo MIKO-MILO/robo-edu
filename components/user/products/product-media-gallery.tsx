@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo } from "react";
 import { ArrowLeft, ArrowRight, PlayCircle } from "@/components/ui/icons";
@@ -124,7 +124,7 @@ export function ProductMediaGallery({
           type="button"
           variant="ghost"
           size="icon-sm"
-          neo={false}
+
           onClick={handlePrev}
           aria-label="Media sebelumnya"
           className="text-foreground hover:text-primary transition-colors cursor-pointer shrink-0"
@@ -179,7 +179,7 @@ export function ProductMediaGallery({
           type="button"
           variant="ghost"
           size="icon-sm"
-          neo={false}
+
           onClick={handleNext}
           aria-label="Media selanjutnya"
           className="text-foreground hover:text-primary transition-colors cursor-pointer shrink-0"

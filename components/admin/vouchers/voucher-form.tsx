@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
@@ -163,7 +163,7 @@ export function VoucherForm({ initialData }: VoucherFormProps) {
       {/* Header Form */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
         <div>
-          <h2 className="font-heading text-lg font-bold text-foreground">
+          <h2 className="font-body text-lg font-bold text-foreground">
             {isEdit ? "Edit Voucher" : "Tambah Voucher Baru"}
           </h2>
           <p className="font-body text-sm text-muted-foreground mt-1">
@@ -175,9 +175,10 @@ export function VoucherForm({ initialData }: VoucherFormProps) {
 
         <div className="flex items-center gap-3">
           <Button
+
             type="button"
             variant="outline"
-            neo={false}
+
             onClick={() => router.back()}
             disabled={isSubmitting}
           >
@@ -185,9 +186,10 @@ export function VoucherForm({ initialData }: VoucherFormProps) {
             Batal
           </Button>
           <Button
+
             type="submit"
             variant="primary"
-            neo
+
             disabled={isSubmitting}
           >
             {isSubmitting ? (
@@ -204,7 +206,7 @@ export function VoucherForm({ initialData }: VoucherFormProps) {
         {/* Kolom Kiri */}
         <div className="space-y-6">
           <div className="p-5 rounded-2xl border border-border bg-card shadow-sm space-y-4">
-            <h3 className="font-heading font-bold text-base text-foreground mb-4">
+            <h3 className="font-body font-bold text-base text-foreground mb-4">
               Informasi Umum
             </h3>
             
@@ -263,7 +265,7 @@ export function VoucherForm({ initialData }: VoucherFormProps) {
         {/* Kolom Kanan */}
         <div className="space-y-6">
           <div className="p-5 rounded-2xl border border-border bg-card shadow-sm space-y-4">
-            <h3 className="font-heading font-bold text-base text-foreground mb-4">
+            <h3 className="font-body font-bold text-base text-foreground mb-4">
               Pengaturan Diskon & Limit
             </h3>
 
@@ -351,7 +353,7 @@ export function VoucherForm({ initialData }: VoucherFormProps) {
       <div className="p-5 sm:p-6 rounded-2xl border border-border bg-card shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
           <div>
-            <h3 className="font-heading font-bold text-base text-foreground flex items-center gap-2">
+            <h3 className="font-body font-bold text-base text-foreground flex items-center gap-2">
               <EyeIcon className="size-4 text-primary" />
               Live Preview Kartu Voucher
             </h3>

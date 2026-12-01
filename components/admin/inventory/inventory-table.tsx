@@ -1,14 +1,18 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import type { InventoryVariantRow, PaginationMeta, UUID } from "@/types";
-import { ProductStatusBadge } from "@/components/admin/products/product-status-badge";
-import { Button } from "@/components/ui/button";
+import {
+  AdminTableShell,
+  AdminTableRow,
+  AdminTableCell,
+  AdminStatusDotBadge,
+  AdminActionMenu,
+  type ActionMenuItem,
+} from "@/components/admin/ui";
 import { Pagination } from "@/components/ui/pagination";
-import { Skeleton } from "@/components/ui/skeleton";
-import { PackageIcon, SlidersHorizontalIcon } from "@/components/ui/icons";
+import { PackageIcon, SlidersHorizontalIcon, Pencil, ChevronRight } from "@/components/ui/icons";
 import { LOW_STOCK_THRESHOLD } from "@/lib/api/endpoints/inventory";
-import { cn } from "@/lib/utils";
 
 function formatIDR(amount: number): string {
   return new Intl.NumberFormat("id-ID", {
@@ -18,190 +22,154 @@ function formatIDR(amount: number): string {
   }).format(amount);
 }
 
-function StockBadge({ stock }: { stock: number }) {
-  const isCritical = stock === 0;
-  const isLow = stock > 0 && stock <= LOW_STOCK_THRESHOLD;
-
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums",
-        isCritical && "border-danger/30 bg-danger-bg text-danger",
-        isLow &&
-          "border-amber-400/30 bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300",
-        !isCritical && !isLow && "border-success/20 bg-success-bg text-success",
-      )}
-    >
-      {stock}
-    </span>
-  );
+/** Map stock level to AdminStatusDotBadge status key */
+function stockStatusKey(stock: number): { statusKey: string; label: string } {
+  if (stock === 0) return { statusKey: "OUT_OF_STOCK", label: String(stock) };
+  if (stock <= LOW_STOCK_THRESHOLD) return { statusKey: "PENDING", label: String(stock) };
+  return { statusKey: "ACTIVE", label: String(stock) };
 }
 
 export interface InventoryTableProps {
   data: InventoryVariantRow[];
   isLoading?: boolean;
   meta?: PaginationMeta;
+  page?: number;
   onPageChange?: (page: number) => void;
   onAdjust?: (row: InventoryVariantRow) => void;
+  onEditVariant?: (row: InventoryVariantRow) => void;
   isAdjustingId?: UUID | null;
 }
+
+const COLUMNS = [
+  { key: "produk",  header: "Produk" },
+  { key: "varian", header: "Varian" },
+  { key: "status", header: "Status", headerClassName: "w-28" },
+  { key: "stok",    header: "Stok / Kuota" },
+  { key: "harga",   header: "Harga" },
+  { key: "aksi", header: "Aksi", headerClassName: "w-14 text-right" },
+] as const;
 
 export function InventoryTable({
   data,
   isLoading,
   meta,
+  page = 1,
   onPageChange,
   onAdjust,
+  onEditVariant,
   isAdjustingId,
 }: InventoryTableProps) {
-  /* ── Loading Skeleton ── */
-  if (isLoading) {
-    return (
-      <div className="w-full space-y-4">
-        <div className="overflow-hidden rounded-2xl border border-border bg-card p-4">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-4 border-b border-border/50 py-3 last:border-0"
-            >
-              <div className="flex-1 space-y-2">
-                <Skeleton className="h-4 w-2/5" />
-                <Skeleton className="h-3 w-1/4" />
-              </div>
-              <Skeleton className="h-6 w-16 rounded-full" />
-              <Skeleton className="h-6 w-12 rounded-full" />
-              <Skeleton className="h-6 w-20 rounded-full" />
-              <Skeleton className="h-8 w-24 rounded-xl" />
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  /* ── Empty State ── */
-  if (!data || data.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card p-12 text-center">
-        <div className="mb-4 rounded-full border border-border bg-accent-yellow/30 p-4">
-          <PackageIcon className="size-10 text-foreground" />
-        </div>
-        <h3 className="font-heading text-lg font-bold text-foreground">
-          Tidak Ada Data Stok
-        </h3>
-        <p className="mt-1 max-w-sm font-body text-sm text-muted-foreground">
-          Tidak ada varian produk yang ditemukan. Coba ubah filter pencarian.
-        </p>
-      </div>
-    );
-  }
-
-  /* ── Table ── */
   return (
-    <div className="w-full space-y-4">
-      <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-        <table className="w-full border-collapse text-left font-body">
-          <thead>
-            <tr className="border-b border-border bg-accent-soft-blue/40 font-heading text-xs uppercase tracking-wider text-foreground">
-              <th className="px-4 py-3.5 font-bold">Produk</th>
-              <th className="px-4 py-3.5 font-bold">Varian</th>
-              <th className="px-4 py-3.5 font-bold">Status</th>
-              <th className="px-4 py-3.5 font-bold">Stok / Kuota</th>
-              <th className="px-4 py-3.5 font-bold">Harga</th>
-              <th className="px-4 py-3.5 text-right font-bold">Aksi</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border/60 text-sm">
-            {data.map((row) => (
-              <tr
-                key={row.variant_id}
-                className="transition-colors duration-150 hover:bg-muted/40"
-              >
-                {/* Produk */}
-                <td className="px-4 py-3">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-accent-yellow/30">
-                      <PackageIcon className="size-4 text-foreground" />
-                    </div>
-                    <div>
-                      <p className="font-heading font-bold text-foreground leading-tight">
-                        {row.product_name}
-                      </p>
-                      <p className="font-body text-xs text-muted-foreground">
-                        SKU:{" "}
-                        <code className="font-mono">{row.product_sku}</code>
-                        {" · "}
-                        {row.category_name}
-                      </p>
-                    </div>
-                  </div>
-                </td>
+    <AdminTableShell
+      columns={[...COLUMNS]}
+      rows={data}
+      loading={isLoading}
+      skeletonRows={6}
+      page={page}
+      pageSize={meta?.per_page ?? 15}
+      emptyMessage="Tidak ada varian produk yang ditemukan. Coba ubah kata kunci pencarian atau filter yang diterapkan."
+        
+      renderRow={(row, displayNo) => {
+        const menuItems: ActionMenuItem[] = [
+          ...(onAdjust
+            ? [{
+                label: "Atur Stok",
+                icon: <SlidersHorizontalIcon className="size-4" />,
+                onClick: () => onAdjust(row),
+                disabled: isAdjustingId === row.variant_id,
+              }]
+            : []),
+          ...(onEditVariant
+            ? [{
+                label: "Edit Varian",
+                icon: <Pencil className="size-4" />,
+                onClick: () => onEditVariant(row),
+              }]
+            : []),
+        ];
 
-                {/* Varian */}
-                <td className="px-4 py-3">
-                  <p className="font-heading font-semibold text-foreground">
-                    {row.variant_name}
+        return (
+          <AdminTableRow key={row.variant_id}>
+            {/* No. */}
+            <AdminTableCell className="w-12 text-center text-xs font-semibold text-muted-foreground">
+              {displayNo}
+            </AdminTableCell>
+
+            {/* Produk */}
+            <AdminTableCell>
+              <div className="flex items-center gap-2.5">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-accent-yellow/30">
+                  <PackageIcon className="size-4 text-foreground" />
+                </div>
+                <div>
+                  <p className="font-body font-bold text-foreground text-sm leading-tight">
+                    {row.product_name}
                   </p>
-                  <span className="rounded-lg bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-                    {row.variant_sku}
-                  </span>
-                </td>
+                  <p className="font-body text-xs text-muted-foreground">
+                    SKU: <code className="font-mono">{row.product_sku}</code>
+                    {" · "}
+                    {row.category_name}
+                  </p>
+                </div>
+              </div>
+            </AdminTableCell>
 
-                {/* Status */}
-                <td className="px-4 py-3">
-                  <ProductStatusBadge status={row.status} />
-                </td>
+            {/* Varian */}
+            <AdminTableCell>
+              <p className="font-body font-semibold text-foreground text-sm">
+                {row.variant_name}
+              </p>
+              <span className="rounded-lg bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                {row.variant_sku}
+              </span>
+            </AdminTableCell>
 
-                {/* Stok */}
-                <td className="px-4 py-3">
-                  <StockBadge stock={row.stock} />
-                  {row.stock <= LOW_STOCK_THRESHOLD && (
-                    <p className="mt-0.5 font-body text-[11px] text-amber-600 dark:text-amber-400">
-                      {row.stock === 0 ? "Habis" : "Stok menipis"}
-                    </p>
-                  )}
-                </td>
+            {/* Status */}
+            <AdminTableCell>
+              <AdminStatusDotBadge status={row.status} />
+            </AdminTableCell>
 
-                {/* Harga */}
-                <td className="px-4 py-3">
-                  <span className="font-heading font-semibold text-foreground">
-                    {formatIDR(row.price)}
-                  </span>
-                </td>
+            {/* Stok */}
+            <AdminTableCell>
+              <AdminStatusDotBadge
+                status={stockStatusKey(row.stock).statusKey}
+                customLabel={stockStatusKey(row.stock).label}
+              />
+              {row.stock <= LOW_STOCK_THRESHOLD && (
+                <p className="mt-0.5 font-body text-[11px] text-warning">
+                  {row.stock === 0 ? "Habis" : "Stok menipis"}
+                </p>
+              )}
+            </AdminTableCell>
 
-                {/* Aksi */}
-                <td className="px-4 py-3 text-right">
-                  {onAdjust && (
-                    <Button
-                      type="button"
-                      variant="accent-yellow"
-                      size="xs"
-                      neo={false}
-                      onClick={() => onAdjust(row)}
-                      disabled={isAdjustingId === row.variant_id}
-                      title="Atur Stok"
-                    >
-                      <SlidersHorizontalIcon className="size-3.5" />
-                      <span>Atur Stok</span>
-                    </Button>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            {/* Harga */}
+            <AdminTableCell>
+              <span className="font-body font-semibold text-foreground text-sm">
+                {formatIDR(row.price)}
+              </span>
+            </AdminTableCell>
 
-      {/* Pagination */}
-      {meta && meta.total_pages > 1 && onPageChange && (
-        <div className="flex justify-end pt-2">
-          <Pagination
-            currentPage={meta.current_page}
-            totalPages={meta.total_pages}
-            onPageChange={onPageChange}
-          />
-        </div>
-      )}
-    </div>
+            {/* Aksi */}
+            <AdminTableCell className="text-right">
+              <AdminActionMenu items={menuItems} />
+            </AdminTableCell>
+          </AdminTableRow>
+        );
+      }}
+      footer={
+        meta && meta.total_pages > 1 && onPageChange ? (
+          <div className="w-full flex items-center justify-between">
+            <span className="text-xs text-muted-foreground font-body">
+              {meta.total_count} varian
+            </span>
+            <Pagination
+              currentPage={meta.current_page}
+              totalPages={meta.total_pages}
+              onPageChange={onPageChange}
+            />
+          </div>
+        ) : null
+      }
+    />
   );
 }

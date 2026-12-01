@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
@@ -179,7 +179,7 @@ export function AdminSearchBar({ className }: AdminSearchBarProps) {
         >
           {/* Section header */}
           <div className="px-3 py-2 border-b border-border/60">
-            <span className="font-heading text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+            <span className="font-body text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               {value.trim() ? "Cari di halaman" : "Navigasi cepat"}
             </span>
           </div>

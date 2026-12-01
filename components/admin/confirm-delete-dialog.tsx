@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { AlertTriangle, Trash2, Loader2 } from "@/components/ui/icons";
@@ -67,7 +67,7 @@ export function ConfirmDeleteDialog({
           </div>
 
           <div className="space-y-1 text-center">
-            <DialogTitle className="text-lg font-bold font-heading text-foreground">
+            <DialogTitle className="text-lg font-bold font-body text-foreground">
               {title}
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground font-body leading-relaxed">
@@ -99,10 +99,11 @@ export function ConfirmDeleteDialog({
 
         <DialogFooter className="flex-col sm:flex-row gap-2 mt-4">
           <Button
+
             type="button"
             variant="outline"
             size="default"
-            neo={false}
+
             onClick={() => onOpenChange(false)}
             disabled={isLoading}
             className="w-full sm:w-auto"
@@ -111,10 +112,11 @@ export function ConfirmDeleteDialog({
           </Button>
 
           <Button
+
             type="button"
             variant="danger-solid"
             size="default"
-            neo={false}
+
             onClick={handleConfirm}
             disabled={isConfirmDisabled}
             className="w-full sm:w-auto font-bold gap-2"

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Users, Clock, AlertCircle, CheckCircle2 } from "@/components/ui/icons";
-import { ResellerKpiCard } from "./membership-kpi-card";
+import { AdminStatCard } from "@/components/admin/ui";
 import type { AdminMemberStats } from "./membership-list-types";
 
 export interface ResellerStatsProps {
@@ -10,36 +10,35 @@ export interface ResellerStatsProps {
 }
 
 /**
- * Molecule — grid 4 KPI cards ringkasan status member.
- * Mendukung klik untuk filter terkait.
+ * Molecule — grid 4 KPI cards (Warm Minimal, pastel full background).
  */
 export function ResellerStatsGrid({ stats, totalCount, onFilterStatus }: ResellerStatsProps) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <ResellerKpiCard
-        icon={<Users className="size-5" />}
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <AdminStatCard
+        variant="blue"
         label="Total Member"
         value={totalCount ?? stats.total_members}
-        iconColorClass="bg-primary/10 text-primary"
+        icon={<Users className="size-5" />}
         onClick={onFilterStatus ? () => onFilterStatus("ALL") : undefined}
       />
-      <ResellerKpiCard
-        icon={<CheckCircle2 className="size-5" />}
+      <AdminStatCard
+        variant="green"
         label="Member Aktif"
         value={stats.active_members}
-        iconColorClass="bg-success/10 text-success"
+        icon={<CheckCircle2 className="size-5" />}
       />
-      <ResellerKpiCard
-        icon={<Clock className="size-5" />}
+      <AdminStatCard
+        variant="yellow"
         label="Segera Expired"
         value={stats.expiring_soon}
-        iconColorClass="bg-warning/10 text-warning"
+        icon={<Clock className="size-5" />}
       />
-      <ResellerKpiCard
-        icon={<AlertCircle className="size-5" />}
+      <AdminStatCard
+        variant="peach"
         label="Sudah Expired"
         value={stats.expired_members}
-        iconColorClass="bg-danger/10 text-danger"
+        icon={<AlertCircle className="size-5" />}
       />
     </div>
   );

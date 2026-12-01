@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { BarChart3, TrendingUp, Calendar, ArrowUpRight } from "@/components/ui/icons";
@@ -27,18 +27,19 @@ export function RevenueChartCard({
 
   return (
     <div
-      className={`flex flex-col bg-card rounded-3xl border-2 border-border neo-shadow p-5 md:p-6 justify-between space-y-4 ${
+      className={`flex flex-col bg-card rounded-3xl p-5 md:p-6 justify-between space-y-4 ${
         className || ""
       }`}
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
     >
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-border/15">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/15">
         <div className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-2xl bg-accent-green text-[#1A472A] border border-border neo-shadow-icon shrink-0">
+          <div className="flex size-10 items-center justify-center rounded-2xl bg-accent-green text-[#1A472A] border border-border shrink-0">
             <BarChart3 className="size-5" />
           </div>
           <div>
-            <h3 className="font-heading text-lg font-extrabold text-foreground tracking-tight flex items-center gap-2">
+            <h3 className="font-body text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
               Tren Omzet Revenue & Pesanan
             </h3>
             <p className="font-body text-xs text-muted-foreground font-medium">
@@ -54,9 +55,10 @@ export function RevenueChartCard({
             onClick={() => setActiveTab("revenue")}
             className={`px-3 py-1 text-xs font-bold rounded-xl transition-all ${
               activeTab === "revenue"
-                ? "bg-card text-foreground neo-shadow-icon border border-border"
+                ? "bg-card text-foreground border border-border"
                 : "text-muted-foreground hover:text-foreground"
             }`}
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
           >
             Revenue (Rp)
           </button>
@@ -65,9 +67,10 @@ export function RevenueChartCard({
             onClick={() => setActiveTab("orders")}
             className={`px-3 py-1 text-xs font-bold rounded-xl transition-all ${
               activeTab === "orders"
-                ? "bg-card text-foreground neo-shadow-icon border border-border"
+                ? "bg-card text-foreground border border-border"
                 : "text-muted-foreground hover:text-foreground"
             }`}
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
           >
             Jumlah Pesanan
           </button>
@@ -80,7 +83,7 @@ export function RevenueChartCard({
           <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
             Total Revenue Periode
           </span>
-          <span className="font-heading font-extrabold text-lg md:text-xl text-success">
+          <span className="font-body font-bold text-lg md:text-xl text-success">
             {formatRupiah(totalRevenue)}
           </span>
         </div>
@@ -88,7 +91,7 @@ export function RevenueChartCard({
           <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
             Total Volume Pesanan
           </span>
-          <span className="font-heading font-extrabold text-lg md:text-xl text-primary">
+          <span className="font-body font-bold text-lg md:text-xl text-primary">
             {formatNumber(totalOrders)} Order
           </span>
         </div>

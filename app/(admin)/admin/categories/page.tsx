@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { Suspense, useTransition } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
@@ -7,9 +7,10 @@ import {
   useDeleteCategory,
 } from "@/hooks/admin/categories";
 import { CategoryTable } from "@/components/admin/categories";
+import { AdminPageHeader } from "@/components/admin/ui";
+import { AdminInput } from "@/components/admin/form/input";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Input } from "@/components/ui/input";
 import { Pagination } from "@/components/ui/pagination";
 import { PlusIcon, AlertTriangleIcon, SearchIcon } from "@/components/ui/icons";
 import type { Category, UUID } from "@/types";
@@ -72,44 +73,38 @@ function AdminCategoriesContent() {
 
   return (
     <div className="space-y-6">
-      {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-heading text-2xl font-bold text-foreground tracking-tight">
-            Manajemen Kategori
-          </h1>
-          <p className="font-body text-xs md:text-sm text-muted-foreground mt-0.5">
-            Kelola kategori produk RoboEdu — tambah, edit, atau hapus kategori.
-          </p>
-        </div>
+      {/* Header */}
+      <AdminPageHeader
+        title="Manajemen Kategori"
+        subtitle="Kelola kategori produk RoboEdu — tambah, edit, atau hapus kategori."
+        action={
+          <Button
+            type="button"
+            variant="primary"
+            size="default"
+            onClick={() => router.push("/admin/categories/create")}
+          >
+            <PlusIcon className="size-4" />
+            <span>Tambah Kategori</span>
+          </Button>
+        }
+      />
 
-        <Button
-          type="button"
-          variant="primary"
-          size="default"
-          neo
-          onClick={() => router.push("/admin/categories/create")}
-        >
-          <PlusIcon className="size-4" />
-          <span>Tambah Kategori</span>
-        </Button>
-      </div>
-
-      {/* Search Bar */}
-      <div className="relative max-w-sm">
-        <SearchIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
-        <Input
+      {/* Search */}
+      <div className="max-w-sm">
+        <AdminInput
           type="search"
           placeholder="Cari nama kategori..."
           defaultValue={filters.search || ""}
           onChange={handleSearchChange}
-          className="pl-10"
+          inputSize="sm"
+          leftIcon={<SearchIcon />}
         />
       </div>
 
       {/* Error State */}
       {isError && (
-        <div className="flex items-center gap-3 p-4 rounded-2xl border-2 border-[#3D2900] bg-danger-bg text-danger neo-shadow">
+        <div className="flex items-center gap-3 p-4 rounded-2xl border border-danger/20 bg-danger-bg/60 text-danger">
           <AlertTriangleIcon className="size-5 shrink-0" />
           <div className="flex-1 text-xs md:text-sm font-medium">
             Gagal memuat data kategori:{" "}
@@ -126,6 +121,7 @@ function AdminCategoriesContent() {
         data={categoriesList}
         isLoading={isLoading || isPending}
         meta={meta}
+        page={filters.page}
         onPageChange={handlePageChange}
         onEdit={handleEditCategory}
         onDelete={handleDeleteCategory}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
@@ -95,7 +95,7 @@ export function InfoCardsEditorSection() {
               key={card.id}
               className="border border-border rounded-xl p-4 bg-muted/10 space-y-4"
             >
-              <p className="text-xs font-bold text-foreground font-heading uppercase tracking-wide">
+              <p className="text-xs font-bold text-foreground font-body uppercase tracking-wide">
                 Kartu {idx + 1}
               </p>
               <AdminInput
@@ -126,6 +126,7 @@ export function InfoCardsEditorSection() {
       {/* Footer */}
       <div className="p-6 flex justify-end bg-muted/20">
         <Button
+
           variant="primary"
           onClick={handleSave}
           disabled={isSaving}

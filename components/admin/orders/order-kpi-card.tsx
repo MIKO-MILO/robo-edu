@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface OrderKpiCardProps {
@@ -26,7 +26,7 @@ export function OrderKpiCard({
   return (
     <div
       className={cn(
-        "p-4 rounded-2xl bg-card border-2 border-border shadow-xs flex items-center gap-3",
+        "p-4 rounded-2xl bg-card shadow-xs flex items-center gap-3",
         onClick && "cursor-pointer hover:bg-muted/30 transition-colors"
       )}
       onClick={onClick}
@@ -36,7 +36,7 @@ export function OrderKpiCard({
       </div>
       <div>
         <div className="text-xs text-muted-foreground font-body">{label}</div>
-        <div className="text-lg font-heading font-bold text-foreground">
+        <div className="text-lg font-body font-bold text-foreground">
           {value}
         </div>
       </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -40,7 +40,7 @@ export default function AdminLandingPageCMS() {
     <div className="space-y-6 pb-10">
       {/* Page Header */}
       <div>
-        <h1 className="text-3xl font-heading font-extrabold text-foreground tracking-tight">
+        <h1 className="text-3xl font-body font-extrabold text-foreground tracking-tight">
           Kelola Landing Page
         </h1>
         <p className="text-sm text-muted-foreground mt-1 font-medium">
@@ -56,7 +56,7 @@ export default function AdminLandingPageCMS() {
             type="button"
             onClick={() => setActiveTab(tab.key)}
             className={cn(
-              "px-4 py-1.5 rounded-xl text-xs font-heading font-bold transition-all whitespace-nowrap cursor-pointer",
+              "px-4 py-1.5 rounded-xl text-xs font-body font-bold transition-all whitespace-nowrap cursor-pointer",
               activeTab === tab.key
                 ? "bg-primary text-primary-100 border border-foreground shadow-xs"
                 : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground",

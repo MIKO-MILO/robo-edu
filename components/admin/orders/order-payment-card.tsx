@@ -1,6 +1,6 @@
 import * as React from "react";
 import { CreditCard } from "@/components/ui/icons";
-import { StatusBadge } from "@/components/admin/status-badge";
+import { AdminStatusDotBadge } from "@/components/admin/ui";
 import { OrderInfoCard } from "./order-info-card";
 import type { PaymentStatus } from "@/types/enums";
 
@@ -28,7 +28,7 @@ export function OrderPaymentCard({ payment }: OrderPaymentCardProps) {
       <div className="space-y-2 text-xs font-body">
         <div className="flex items-center justify-between">
           <span className="text-muted-foreground">Status</span>
-          <StatusBadge status={payment.status} size="sm" />
+          <AdminStatusDotBadge status={payment.status} />
         </div>
         <div className="flex items-center justify-between">
           <span className="text-muted-foreground">Metode</span>

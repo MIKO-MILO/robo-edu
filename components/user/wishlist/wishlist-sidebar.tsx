@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
@@ -39,7 +39,7 @@ function EmptyWishlist() {
         <Button
           variant="accent-yellow"
           size="sm"
-          neo={false}
+
           className="gap-2 rounded-full text-love-red border border-foreground/15 shadow-none"
         >
           <PackageSearch className="w-4 h-4 text-love-red" aria-hidden="true" />
@@ -136,7 +136,7 @@ export function WishlistSidebar() {
             ref={closeButtonRef}
             variant="ghost"
             size="icon-sm"
-            neo={false}
+
             onClick={closeSidebar}
             aria-label="Tutup wishlist"
             className="hover:bg-muted rounded-full"
@@ -168,7 +168,7 @@ export function WishlistSidebar() {
             <Link href="/product" onClick={closeSidebar} className="block">
               <Button
                 size="lg"
-                neo={false}
+
                 className="w-full rounded-full font-body font-bold gap-2 bg-accent-yellow text-love-red hover:opacity-90 border border-foreground/15 shadow-none"
               >
                 <ShoppingBag className="w-4 h-4 text-love-red" aria-hidden="true" />

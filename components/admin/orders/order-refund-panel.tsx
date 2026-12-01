@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import {
@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { StatusBadge } from "@/components/admin/status-badge";
+import { AdminStatusDotBadge } from "@/components/admin/ui";
 import { OrderInfoCard } from "./order-info-card";
 import { toast } from "@/components/admin/use-toast";
 import { cn } from "@/lib/utils";
@@ -169,7 +169,7 @@ function RefundHistoryRow({ refund, orderId, onProofUploaded }: RefundHistoryRow
       </td>
       {/* Status */}
       <td className="py-2.5 px-3 whitespace-nowrap">
-        <StatusBadge status={refund.status} size="sm" />
+        <AdminStatusDotBadge status={refund.status} />
       </td>
       {/* Bukti */}
       <td className="py-2.5 px-3">
@@ -198,6 +198,7 @@ function RefundHistoryRow({ refund, orderId, onProofUploaded }: RefundHistoryRow
               disabled={uploading}
             />
             <Button
+
               type="button"
               variant="outline"
               size="xs"
@@ -470,7 +471,7 @@ function OrderRefundPanelContent({
     <OrderInfoCard icon={<RotateCcw className="size-4" />} title="Refund">
       <div className="space-y-5">
         {/* Info sisa refund */}
-        <div className="flex flex-wrap gap-4 rounded-xl border border-border bg-muted/30 px-4 py-3 text-xs font-body">
+        <div className="flex flex-wrap gap-4 rounded-2xl bg-background px-4 py-3 text-xs font-body" style={{ boxShadow: "inset 0 1px 4px rgba(61,41,0,0.05)" }}>
           <div className="flex flex-col gap-0.5">
             <span className="text-muted-foreground">Total Pembayaran</span>
             <span className="font-semibold text-foreground">{formatRupiah(paymentAmount)}</span>
@@ -511,6 +512,7 @@ function OrderRefundPanelContent({
                   className="h-9 rounded-xl text-sm"
                 />
                 <Button
+
                   type="button"
                   variant="outline"
                   size="sm"
@@ -592,7 +594,7 @@ function OrderRefundPanelContent({
                 {proofFile ? (
                   <div className="relative inline-block">
                     {proofPreview ? (
-                      <div className="relative size-24 rounded-xl border-2 border-border overflow-hidden">
+                      <div className="relative size-24 rounded-xl overflow-hidden">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={proofPreview}
@@ -655,6 +657,7 @@ function OrderRefundPanelContent({
 
             {/* Submit */}
             <Button
+
               type="button"
               variant="primary"
               size="sm"
@@ -689,7 +692,7 @@ function OrderRefundPanelContent({
             <h4 className="text-xs font-semibold text-muted-foreground font-body uppercase tracking-wide">
               Riwayat Refund
             </h4>
-            <div className="overflow-x-auto rounded-xl border border-border">
+            <div className="overflow-x-auto rounded-2xl" style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}>
               <table className="w-full min-w-[560px]">
                 <thead>
                   <tr className="bg-muted/40 border-b border-border text-xs font-body">

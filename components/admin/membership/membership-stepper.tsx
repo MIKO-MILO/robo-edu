@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Check } from "@/components/ui/icons";
 import type { ResellerStatus } from "@/types/enums";
@@ -53,24 +53,24 @@ export function ResellerStepper({ memberStatus }: ResellerStepperProps) {
           const isPending = stepNum > 3 && memberStatus !== "APPROVED";
 
           let bgColor = "bg-muted opacity-80";
-          let numberBg = "bg-card text-muted-foreground border-2 border-border";
+          let numberBg = "bg-card text-muted-foreground";
           let sublabelColor = "text-muted-foreground";
           let shadowClass = "";
 
           if (isDone) {
             bgColor = "bg-success-bg";
-            numberBg = "bg-card border-2 border-border text-success";
+            numberBg = "bg-card text-success";
             sublabelColor = "text-muted-foreground";
           } else if (isCurrent && isRejected) {
             bgColor = "bg-danger-bg";
-            numberBg = "bg-foreground border-2 border-border text-white";
+            numberBg = "bg-foreground text-white";
             sublabelColor = "text-danger";
-            shadowClass = "neo-shadow-icon";
+            shadowClass = "ring-1 ring-danger/30";
           } else if (isCurrent) {
             bgColor = "bg-warning-bg";
-            numberBg = "bg-foreground border-2 border-border text-white";
+            numberBg = "bg-foreground text-white";
             sublabelColor = "text-warning";
-            shadowClass = "neo-shadow-icon";
+            shadowClass = "ring-1 ring-warning/30";
           }
 
           return (
@@ -85,7 +85,7 @@ export function ResellerStepper({ memberStatus }: ResellerStepperProps) {
               {/* Step number / checkmark */}
               <div
                 className={cn(
-                  "size-7 flex items-center justify-center shrink-0 font-heading text-xs font-bold",
+                  "size-7 flex items-center justify-center shrink-0 font-body text-xs font-semibold",
                   numberBg
                 )}
               >
@@ -97,7 +97,7 @@ export function ResellerStepper({ memberStatus }: ResellerStepperProps) {
                 <div className={cn("text-[10px] uppercase tracking-wider font-bold", sublabelColor)}>
                   {isCurrent ? "Tahap Saat Ini" : isPending ? "Keluaran PRD" : step.sublabel}
                 </div>
-                <div className="text-xs font-heading font-bold text-foreground">{step.label}</div>
+                <div className="text-xs font-body font-bold text-foreground">{step.label}</div>
               </div>
             </div>
           );

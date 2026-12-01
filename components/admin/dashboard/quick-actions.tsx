@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -67,7 +67,7 @@ export function QuickActions({ className }: QuickActionsProps) {
   return (
     <div className={cn("space-y-3", className)}>
       <div className="flex items-center justify-between">
-        <h3 className="font-heading text-lg font-extrabold text-foreground tracking-tight">
+        <h3 className="font-body text-lg font-bold text-foreground tracking-tight">
           Aksi Cepat Admin
         </h3>
         <span className="text-xs font-semibold text-muted-foreground">
@@ -80,11 +80,11 @@ export function QuickActions({ className }: QuickActionsProps) {
           <Link
             key={act.href}
             href={act.href}
-            className="group relative flex flex-col justify-between p-4 rounded-2xl border-2 border-border bg-card neo-shadow neo-shadow-hover transition-all duration-200"
+            className="group relative flex flex-col justify-between p-4 rounded-2xl bg-card transition-all duration-200"
           >
             <div
               className={cn(
-                "flex size-10 items-center justify-center rounded-xl border border-border neo-shadow-icon mb-3 transition-transform group-hover:scale-110",
+                "flex size-10 items-center justify-center rounded-xl border border-border mb-3 transition-transform group-hover:scale-110",
                 act.bgColor
               )}
             >

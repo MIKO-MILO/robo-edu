@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { Loader2, ShieldAlert, Save } from "@/components/ui/icons";
@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { AdminSelect } from "@/components/admin/form/select";
 import { AdminTextarea } from "@/components/admin/form/textarea";
-import { StatusBadge } from "@/components/admin/status-badge";
+import { AdminStatusDotBadge } from "@/components/admin/ui";
 import type { ComplaintStatus } from "@/types/enums";
 
 const STATUS_OPTIONS: { value: ComplaintStatus; label: string }[] = [
@@ -81,10 +81,10 @@ export function ComplaintActionPanel({
 
   return (
     <>
-      <div className="bg-card rounded-2xl border-2 border-border p-5 shadow-xs space-y-5">
-        <div className="flex items-center gap-2 border-b-2 border-border pb-3">
+      <div className="bg-card rounded-2xl p-5 shadow-xs space-y-5">
+        <div className="flex items-center gap-2 border-b border-border/20 pb-3">
           <Save className="size-4 text-primary" />
-          <h3 className="font-heading font-bold text-base text-foreground">
+          <h3 className="font-body font-bold text-base text-foreground">
             Tindak Lanjut Admin
           </h3>
         </div>
@@ -104,7 +104,7 @@ export function ComplaintActionPanel({
           />
           <div className="flex items-center gap-2 mt-1.5">
             <span className="text-[11px] text-muted-foreground">Status saat ini:</span>
-            <StatusBadge status={currentStatus} size="sm" neo />
+            <AdminStatusDotBadge status={currentStatus} />
           </div>
         </div>
 
@@ -127,6 +127,7 @@ export function ComplaintActionPanel({
 
         {/* Submit button */}
         <Button
+
           type="button"
           variant={selectedStatus === "REJECTED" ? "danger-solid" : "default"}
           size="default"
@@ -156,13 +157,13 @@ export function ComplaintActionPanel({
 
       {/* Rejection Confirmation Dialog */}
       <Dialog open={showRejectDialog} onOpenChange={setShowRejectDialog}>
-        <DialogContent className="border border-border bg-card max-w-sm p-6 rounded-2xl shadow-lg [&>button]:hidden">
+        <DialogContent className="border border-border/20 bg-card max-w-sm p-6 rounded-3xl [&>button]:hidden" style={{ boxShadow: "0 8px 48px rgba(61,41,0,0.15)" }}>
           <DialogHeader className="flex flex-col items-center justify-center gap-3 text-center">
             <div className="flex size-12 items-center justify-center rounded-2xl bg-danger-bg text-danger mx-auto">
               <ShieldAlert className="size-6 stroke-[2.5]" />
             </div>
             <div className="space-y-1 text-center">
-              <DialogTitle className="text-lg font-bold font-heading text-foreground">
+              <DialogTitle className="text-lg font-bold font-body text-foreground">
                 Konfirmasi Tolak Klaim
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground font-body leading-relaxed">
@@ -176,10 +177,10 @@ export function ComplaintActionPanel({
 
           <DialogFooter className="flex-col sm:flex-row gap-2 mt-4">
             <Button
+
               type="button"
               variant="outline"
               size="default"
-              neo={false}
               onClick={() => setShowRejectDialog(false)}
               disabled={isSubmitting}
               className="w-full sm:w-auto"
@@ -187,10 +188,10 @@ export function ComplaintActionPanel({
               Batal
             </Button>
             <Button
+
               type="button"
               variant="danger-solid"
               size="default"
-              neo={false}
               onClick={() => void doSubmit()}
               disabled={isSubmitting}
               className="w-full sm:w-auto font-bold gap-2"

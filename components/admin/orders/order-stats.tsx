@@ -1,6 +1,6 @@
 import * as React from "react";
-import { ShoppingCart, Clock, Truck, CheckCircle2 } from "@/components/ui/icons";
-import { OrderKpiCard } from "./order-kpi-card";
+import { ShoppingCart, Clock, Package, CheckCircle2 } from "@/components/ui/icons";
+import { AdminStatCard } from "@/components/admin/ui/admin-stat-card";
 import type { OrderStats } from "./order-list-types";
 
 export interface OrderStatsProps {
@@ -9,34 +9,34 @@ export interface OrderStatsProps {
 
 /**
  * Molecule — grid 4 KPI cards ringkasan status pesanan.
- * Menerima `stats` yang sudah dihitung di parent / hook.
+ * Menggunakan AdminStatCard dengan palet pastel Warm Minimal.
  */
 export function OrderStatsGrid({ stats }: OrderStatsProps) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <OrderKpiCard
-        icon={<ShoppingCart className="size-5" />}
+      <AdminStatCard
+        variant="blue"
         label="Total Pesanan"
         value={stats.total}
-        iconColorClass="bg-primary/10 text-primary"
+        icon={<ShoppingCart className="size-5" />}
       />
-      <OrderKpiCard
-        icon={<Clock className="size-5" />}
-        label="Menunggu"
+      <AdminStatCard
+        variant="yellow"
+        label="Menunggu Dibayar"
         value={stats.pending}
-        iconColorClass="bg-warning/10 text-warning"
+        icon={<Clock className="size-5" />}
       />
-      <OrderKpiCard
-        icon={<Truck className="size-5" />}
-        label="Diproses / Kirim"
-        value={stats.processing_shipped}
-        iconColorClass="bg-purple-500/10 text-purple-600"
+      <AdminStatCard
+        variant="purple"
+        label="Perlu Diproses"
+        value={stats.paid}
+        icon={<Package className="size-5" />}
       />
-      <OrderKpiCard
-        icon={<CheckCircle2 className="size-5" />}
+      <AdminStatCard
+        variant="green"
         label="Selesai"
         value={stats.completed}
-        iconColorClass="bg-success/10 text-success"
+        icon={<CheckCircle2 className="size-5" />}
       />
     </div>
   );

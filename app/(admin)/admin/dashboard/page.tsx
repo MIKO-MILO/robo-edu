@@ -1,7 +1,14 @@
-"use client";
+﻿/*  */"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PROTOTYPE — Dashboard Admin UI Variants
+// Aktifkan prototype dengan menambahkan ?prototype=1 ke URL.
+// Tanpa param tersebut, halaman ini render seperti biasa.
+// Gunakan ?variant=A|B|C untuk berpindah antar varian.
+// ─────────────────────────────────────────────────────────────────────────────
 
 import React, { Suspense } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   DollarSign,
   ShoppingBag,
@@ -19,12 +26,38 @@ import {
   LowStockCard,
   QuickActions,
 } from "@/components/admin/dashboard";
+import { VariantA, VariantB, VariantC } from "@/components/admin/dashboard/prototype-variants";
+import { PrototypeSwitcher } from "@/components/admin/dashboard/prototype-switcher";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatRupiah, formatNumber } from "@/lib/utils";
 
+const PROTOTYPE_VARIANTS = [
+  { key: "A", name: "Soft Neo" },
+  { key: "B", name: "Pastel Pop" },
+  { key: "C", name: "Warm Minimal" },
+];
+
 function AdminDashboardContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // ── PROTOTYPE gate ───────────────────────────────────────────────────────
+  if (process.env.NODE_ENV !== "production" && searchParams.get("prototype") === "1") {
+    const variant = searchParams.get("variant") ?? "A";
+    return (
+      <>
+        {variant === "A" && <VariantA />}
+        {variant === "B" && <VariantB />}
+        {variant === "C" && <VariantC />}
+        <Suspense>
+          <PrototypeSwitcher variants={PROTOTYPE_VARIANTS} current={variant} />
+        </Suspense>
+      </>
+    );
+  }
+  // ── end PROTOTYPE gate ───────────────────────────────────────────────────
+
   const { data: response, isLoading, isError, error, refetch, isFetching } =
     useDashboardSummary();
 
@@ -46,10 +79,10 @@ function AdminDashboardContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
+            <h1 className="font-body text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
               Dashboard Admin
             </h1>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-accent-yellow text-secondary border border-secondary neo-shadow-icon">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-accent-yellow text-secondary border border-secondary">
               <Sparkles className="size-3 fill-current" />
               RoboEdu
             </span>
@@ -62,10 +95,11 @@ function AdminDashboardContent() {
         {/* Action Controls */}
         <div className="flex items-center gap-2">
           <Button
+
             type="button"
             variant="outline"
             size="default"
-            neo
+
             onClick={() => refetch()}
             disabled={isFetching}
             className="bg-card"
@@ -82,10 +116,10 @@ function AdminDashboardContent() {
 
       {/* Error State — shown when request fails; hides data cards to avoid misleading zeros */}
       {isError && (
-        <div className="flex flex-col items-center justify-center gap-4 py-16 px-6 rounded-3xl border-2 border-danger/30 bg-danger-bg text-danger neo-shadow">
+        <div className="flex flex-col items-center justify-center gap-4 py-16 px-6 rounded-3xl border border-danger/20 bg-danger-bg/60 text-danger">
           <AlertTriangleIcon className="size-10 stroke-[1.5]" />
           <div className="text-center">
-            <p className="font-heading text-lg font-extrabold text-danger">
+            <p className="font-body text-lg font-bold text-danger">
               Gagal Memuat Data Dashboard
             </p>
             <p className="font-body text-sm text-muted-foreground mt-1 max-w-sm">
@@ -95,6 +129,7 @@ function AdminDashboardContent() {
             </p>
           </div>
           <Button
+
             type="button"
             variant="outline"
             size="default"
@@ -118,7 +153,7 @@ function AdminDashboardContent() {
               {[1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
-                  className="h-36 rounded-3xl bg-muted/60 border-2 border-border/30 animate-pulse"
+                  className="h-36 rounded-3xl bg-muted/60/30 animate-pulse"
                 />
               ))}
             </>

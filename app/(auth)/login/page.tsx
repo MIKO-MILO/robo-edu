@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 // Login Page Component - Roboedu Auth Group
 
@@ -353,7 +353,7 @@ export default function LoginPage() {
               type="submit"
               variant="primary"
               size="lg"
-              neo
+
               disabled={isLoading}
               className="w-full rounded-lg uppercase tracking-wide font-body font-bold text-sm"
             >
@@ -375,7 +375,7 @@ export default function LoginPage() {
               type="button"
               variant="default"
               size="lg"
-              neo
+
               onClick={handleGoogleSignIn}
               className="w-full rounded-lg font-body font-bold text-sm gap-3"
             >

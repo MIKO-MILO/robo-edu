@@ -11,7 +11,7 @@ export interface CustomerKpiCardProps {
 
 /**
  * Atom — satu KPI card di halaman daftar pelanggan admin.
- * Menampilkan ikon + label + nilai dengan border neo-brutalist.
+ * Menampilkan ikon + label + nilai.
  */
 export function CustomerKpiCard({
   icon,
@@ -33,7 +33,7 @@ export function CustomerKpiCard({
       </div>
       <div>
         <div className="text-xs text-muted-foreground font-body">{label}</div>
-        <div className="text-xl font-heading font-bold text-foreground">
+        <div className="text-xl font-body font-bold text-foreground">
           {value}
         </div>
       </div>

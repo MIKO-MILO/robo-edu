@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import {
@@ -67,7 +67,7 @@ function FAQItemRow({
       <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-muted/20 border-b border-border">
         <div className="flex items-center gap-2 text-muted-foreground">
           <GripVertical className="size-4 shrink-0 opacity-50" aria-hidden="true" />
-          <span className="text-xs font-heading font-bold text-foreground uppercase tracking-wide">
+          <span className="text-xs font-body font-bold text-foreground uppercase tracking-wide">
             Pertanyaan {index + 1}
           </span>
         </div>
@@ -378,6 +378,7 @@ export function FAQEditorSection() {
             </p>
           </div>
           <Button
+
             type="button"
             variant="outline"
             onClick={addItem}
@@ -413,6 +414,7 @@ export function FAQEditorSection() {
       {/* Footer */}
       <div className="p-6 flex justify-end bg-muted/20">
         <Button
+
           variant="primary"
           onClick={handleSave}
           disabled={isSaving}

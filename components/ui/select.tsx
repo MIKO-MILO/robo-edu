@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "@/components/ui/icons"
 
 const Select = SelectPrimitive.Root
+const SelectIcon = SelectPrimitive.Icon
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
@@ -47,6 +48,13 @@ function SelectTrigger({
       {...props}
     >
       {children}
+      <SelectPrimitive.Icon
+        render={
+          <span className="pointer-events-none flex size-4 items-center justify-center text-muted-foreground opacity-60">
+            <ChevronDownIcon className="size-4" />
+          </span>
+        }
+      />
     </SelectPrimitive.Trigger>
   )
 }
@@ -189,6 +197,7 @@ export {
   Select,
   SelectContent,
   SelectGroup,
+  SelectIcon,
   SelectItem,
   SelectLabel,
   SelectScrollDownButton,

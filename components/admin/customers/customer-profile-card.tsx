@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import {
   User,
   MapPin,
@@ -64,7 +64,7 @@ export function CustomerProfileCard({
       <div className="bg-card p-5 rounded-2xl border border-border space-y-4">
         <div className="flex items-center gap-2 border-b border-border pb-3">
           <User className="size-4 text-primary" />
-          <h3 className="font-heading font-bold text-sm text-foreground">
+          <h3 className="font-body font-semibold text-sm text-foreground">
             Data Pribadi &amp; Kontak
           </h3>
         </div>
@@ -119,11 +119,11 @@ export function CustomerProfileCard({
         <div className="flex items-center justify-between border-b border-border pb-3">
           <div className="flex items-center gap-2">
             <MapPin className="size-4 text-primary" />
-            <h3 className="font-heading font-bold text-sm text-foreground">
+            <h3 className="font-body font-semibold text-sm text-foreground">
               Alamat Pengiriman
             </h3>
           </div>
-          <span className="text-[11px] font-heading font-bold bg-muted px-2 py-0.5 rounded-full text-muted-foreground">
+          <span className="text-[11px] font-body font-bold bg-muted px-2 py-0.5 rounded-full text-muted-foreground">
             {addresses.length} Alamat
           </span>
         </div>
@@ -140,12 +140,12 @@ export function CustomerProfileCard({
                 className="p-3.5 rounded-xl border border-border bg-muted/20 space-y-1.5 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 font-heading font-bold text-foreground">
+                  <div className="flex items-center gap-1.5 font-body font-bold text-foreground">
                     <Building2 className="size-3.5 text-muted-foreground" />
                     <span>{addr.label || "Alamat Pengiriman"}</span>
                   </div>
                   {addr.is_primary && (
-                    <span className="bg-primary/15 text-primary text-[10px] font-heading font-bold px-2 py-0.5 rounded-full border border-primary/30">
+                    <span className="bg-primary/15 text-primary text-[10px] font-body font-bold px-2 py-0.5 rounded-full border border-primary/30">
                       Utama
                     </span>
                   )}
@@ -172,7 +172,7 @@ export function CustomerProfileCard({
       <div className="bg-card p-5 rounded-2xl border border-border space-y-3 text-xs">
         <div className="flex items-center gap-2 border-b border-border pb-2.5">
           <Clock className="size-4 text-primary" />
-          <h3 className="font-heading font-bold text-sm text-foreground">
+          <h3 className="font-body font-semibold text-sm text-foreground">
             Informasi Akun
           </h3>
         </div>

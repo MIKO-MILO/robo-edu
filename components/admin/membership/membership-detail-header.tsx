@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import {
@@ -127,7 +127,7 @@ export function ResellerDetailHeader({
           <span
             className={cn(
               "border border-border rounded-full px-3 py-1",
-              "font-heading text-xs font-bold flex items-center gap-1.5",
+              "font-body text-xs font-semibold flex items-center gap-1.5",
               statusCfg.bgColor,
               statusCfg.textColor
             )}
@@ -155,7 +155,7 @@ export function ResellerDetailHeader({
               className={cn(
                 "size-20 rounded-full bg-accent-soft-blue border border-border",
                 "flex items-center justify-center shrink-0",
-                "font-heading font-extrabold text-2xl text-primary"
+                "font-body font-extrabold text-2xl text-primary"
               )}
             >
               {getInitials(name)}
@@ -165,15 +165,15 @@ export function ResellerDetailHeader({
             <div className="space-y-1.5">
               {/* Name + badges */}
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                <h1 className="font-body text-2xl md:text-3xl font-bold tracking-tight text-foreground">
                   {name}
                 </h1>
                 {isActive && (
-                  <span className="border border-border bg-success-bg rounded-full px-2.5 py-0.5 text-xs font-bold font-heading uppercase text-success">
+                  <span className="border border-border bg-success-bg rounded-full px-2.5 py-0.5 text-xs font-bold font-body uppercase text-success">
                     Customer Aktif
                   </span>
                 )}
-                <span className="border-2 border-border bg-warning-bg px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-foreground">
+                <span className="bg-warning-bg px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-foreground">
                   Reseller Applicant
                 </span>
               </div>
@@ -214,8 +214,8 @@ export function ResellerDetailHeader({
                 target="_blank"
                 rel="noreferrer"
                 className={cn(
-                  buttonVariants({ variant: "default", size: "sm", neo: false }),
-                  "flex-1 sm:flex-initial font-heading font-bold text-xs"
+                  buttonVariants({ variant: "default", size: "sm" }),
+                  "flex-1 sm:flex-initial font-body font-semibold text-xs"
                 )}
               >
                 <MessageCircle className="size-4 text-green-700" />
@@ -225,23 +225,25 @@ export function ResellerDetailHeader({
             {memberStatus === "PENDING" && (
               <>
                 <Button
+
                   type="button"
                   onClick={onReject}
                   variant="danger"
                   size="sm"
-                  neo={false}
-                  className="flex-1 sm:flex-initial font-heading font-bold text-xs"
+
+                  className="flex-1 sm:flex-initial font-body font-semibold text-xs"
                 >
                   <XCircle className="size-4" />
                   TOLAK
                 </Button>
                 <Button
+
                   type="button"
                   onClick={onApprove}
                   variant="success"
                   size="sm"
-                  neo={false}
-                  className="flex-1 sm:flex-initial font-heading font-bold text-xs"
+
+                  className="flex-1 sm:flex-initial font-body font-semibold text-xs"
                 >
                   <CheckCircle2 className="size-4" />
                   SETUJUI RESELLER

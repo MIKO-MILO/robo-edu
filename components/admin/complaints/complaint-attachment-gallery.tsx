@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { Images, Play, FileQuestion, Download, X } from "@/components/ui/icons";
@@ -111,7 +111,7 @@ function AttachmentThumbnail({ attachment, onClick }: AttachmentThumbnailProps) 
       type="button"
       onClick={onClick}
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-xl border-2 border-border bg-muted/40",
+        "group relative flex flex-col overflow-hidden rounded-xl bg-muted/40",
         "hover:border-primary hover:shadow-sm transition-all duration-150 cursor-pointer",
         "aspect-square"
       )}
@@ -169,10 +169,10 @@ export function ComplaintAttachmentGallery({
 
   if (attachments.length === 0) {
     return (
-      <div className="bg-card rounded-2xl border-2 border-border p-5 shadow-xs">
-        <div className="flex items-center gap-2 border-b-2 border-border pb-3 mb-4">
+      <div className="bg-card rounded-2xl p-5 shadow-xs">
+        <div className="flex items-center gap-2 border-b border-border/20 pb-3 mb-4">
           <Images className="size-4 text-primary" />
-          <h3 className="font-heading font-bold text-base text-foreground">
+          <h3 className="font-body font-bold text-base text-foreground">
             Lampiran
           </h3>
         </div>
@@ -189,11 +189,11 @@ export function ComplaintAttachmentGallery({
 
   return (
     <>
-      <div className="bg-card rounded-2xl border-2 border-border p-5 shadow-xs space-y-4">
-        <div className="flex items-center justify-between border-b-2 border-border pb-3">
+      <div className="bg-card rounded-2xl p-5 shadow-xs space-y-4">
+        <div className="flex items-center justify-between border-b border-border/20 pb-3">
           <div className="flex items-center gap-2">
             <Images className="size-4 text-primary" />
-            <h3 className="font-heading font-bold text-base text-foreground">
+            <h3 className="font-body font-bold text-base text-foreground">
               Lampiran
             </h3>
           </div>

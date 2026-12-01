@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Clock, Zap, Flame } from "@/components/ui/icons";
@@ -21,18 +21,19 @@ export function PeakHoursCard({
 
   return (
     <div
-      className={`flex flex-col bg-card rounded-3xl border-2 border-border neo-shadow p-5 md:p-6 justify-between space-y-4 ${
+      className={`flex flex-col bg-card rounded-3xl p-5 md:p-6 justify-between space-y-4 ${
         className || ""
       }`}
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-3 pb-3 border-b-2 border-border/15">
+      <div className="flex items-center justify-between gap-3 pb-3 border-b border-border/15">
         <div className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-2xl bg-accent-yellow text-secondary border border-border neo-shadow-icon shrink-0">
+          <div className="flex size-10 items-center justify-center rounded-2xl bg-accent-yellow text-secondary border border-border shrink-0">
             <Zap className="size-5 fill-current" />
           </div>
           <div>
-            <h3 className="font-heading text-lg font-extrabold text-foreground tracking-tight flex items-center gap-2">
+            <h3 className="font-body text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
               Waktu Puncak Pesanan (Peak Hours)
             </h3>
             <p className="font-body text-xs text-muted-foreground font-medium">
@@ -42,7 +43,7 @@ export function PeakHoursCard({
         </div>
 
         {peakItem && (
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-accent-orange/60 text-secondary border border-secondary neo-shadow-icon shrink-0">
+          <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-accent-orange/60 text-secondary border border-secondary shrink-0">
             <Flame className="size-3.5 fill-current text-[#D97706]" />
             Peak: {peakItem.hour_label}
           </span>
@@ -83,9 +84,10 @@ export function PeakHoursCard({
                   <span
                     className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border transition-all ${
                       item.is_peak
-                        ? "bg-accent-yellow text-secondary border-secondary neo-shadow-icon scale-110"
+                        ? "bg-accent-yellow text-secondary border-secondary scale-110"
                         : "bg-muted text-muted-foreground border-border/20 group-hover:bg-primary group-hover:text-primary-100"
                     }`}
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
                   >
                     {item.order_count}
                   </span>

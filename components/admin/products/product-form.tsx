@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
@@ -80,7 +80,7 @@ export function ProductForm({
       className="space-y-6 rounded-2xl border border-border bg-card p-6 font-body"
     >
       <div className="border-b border-border/60 pb-3">
-        <h3 className="font-heading text-lg font-bold text-foreground">
+        <h3 className="font-body text-lg font-bold text-foreground">
           {defaultValues?.name ? "Edit Informasi Produk" : "Tambah Produk Baru"}
         </h3>
         <p className="font-body text-xs text-muted-foreground">
@@ -91,7 +91,7 @@ export function ProductForm({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Name */}
         <div className="space-y-1.5 md:col-span-2">
-          <label className="font-heading text-xs font-bold uppercase text-foreground">
+          <label className="font-body text-xs font-semibold uppercase text-foreground">
             Nama Produk <span className="text-danger">*</span>
           </label>
           <Input
@@ -108,7 +108,7 @@ export function ProductForm({
         {/* Slug */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label className="font-heading text-xs font-bold uppercase text-foreground">
+            <label className="font-body text-xs font-semibold uppercase text-foreground">
               Slug URL <span className="text-danger">*</span>
             </label>
             <button
@@ -136,7 +136,7 @@ export function ProductForm({
 
         {/* SKU */}
         <div className="space-y-1.5">
-          <label className="font-heading text-xs font-bold uppercase text-foreground">
+          <label className="font-body text-xs font-semibold uppercase text-foreground">
             SKU Produk <span className="text-danger">*</span>
           </label>
           <Input
@@ -152,7 +152,7 @@ export function ProductForm({
 
         {/* Category ID */}
         <div className="space-y-1.5">
-          <label className="font-heading text-xs font-bold uppercase text-foreground">
+          <label className="font-body text-xs font-semibold uppercase text-foreground">
             Kategori <span className="text-danger">*</span>
           </label>
           <Controller
@@ -192,7 +192,7 @@ export function ProductForm({
 
         {/* Product Type ID (Optional) */}
         <div className="space-y-1.5">
-          <label className="font-heading text-xs font-bold uppercase text-foreground">
+          <label className="font-body text-xs font-semibold uppercase text-foreground">
             Tipe Produk <span className="text-muted-foreground">(Opsional)</span>
           </label>
           <Controller
@@ -227,7 +227,7 @@ export function ProductForm({
 
         {/* Description (Optional) */}
         <div className="space-y-1.5 md:col-span-2">
-          <label className="font-heading text-xs font-bold uppercase text-foreground">
+          <label className="font-body text-xs font-semibold uppercase text-foreground">
             Deskripsi <span className="text-muted-foreground">(Opsional)</span>
           </label>
           <textarea
@@ -241,10 +241,11 @@ export function ProductForm({
 
       <div className="flex justify-end pt-2">
         <Button
+
           type="submit"
           variant="primary"
           size="default"
-          neo={false}
+
           disabled={isSubmitting}
         >
           {isSubmitting ? (

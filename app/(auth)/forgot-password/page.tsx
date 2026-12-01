@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -111,7 +111,7 @@ export default function ForgotPasswordPage() {
               type="submit"
               variant="primary"
               size="lg"
-              neo
+
               disabled={isLoading}
               className="w-full rounded-lg uppercase tracking-wide font-body font-bold text-sm"
             >

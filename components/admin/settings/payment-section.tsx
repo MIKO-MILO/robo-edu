@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import { ExternalLink, CreditCard, ShieldCheck } from "@/components/ui/icons";
@@ -70,12 +70,12 @@ function defaultChannels(): PaymentMethodsConfig {
 function MidtransHeader() {
   return (
     <div className="flex items-center gap-3">
-      <div className="flex size-11 items-center justify-center rounded-2xl bg-accent-blue/40 text-primary border-2 border-border shrink-0">
+      <div className="flex size-11 items-center justify-center rounded-2xl bg-accent-blue/40 text-primary shrink-0">
         <CreditCard className="size-6 stroke-[2.2]" aria-hidden="true" />
       </div>
       <div>
         <div className="flex items-center gap-2">
-          <h2 className="text-lg font-heading font-extrabold text-foreground tracking-tight">
+          <h2 className="text-lg font-body font-extrabold text-foreground tracking-tight">
             Midtrans
           </h2>
           <span className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-bold border border-primary/20">
@@ -90,9 +90,9 @@ function MidtransHeader() {
 
 function ConnectionStatusBadge({ isConnected }: { isConnected: boolean }) {
   return isConnected ? (
-    <StatusBadge status="APPROVED" customLabel="Aktif" size="md" neo />
+    <StatusBadge status="APPROVED" customLabel="Aktif" size="md" />
   ) : (
-    <StatusBadge status="CANCELLED" customLabel="Tidak Aktif" size="md" neo />
+    <StatusBadge status="CANCELLED" customLabel="Tidak Aktif" size="md" />
   );
 }
 
@@ -228,7 +228,7 @@ export function PaymentSection() {
   return (
     <div className="space-y-6">
       {/* Midtrans gateway status card */}
-      <div className="bg-card rounded-2xl border-2 border-border overflow-hidden divide-y-2 divide-border">
+      <div className="bg-card rounded-2xl overflow-hidden divide-y-2 divide-border">
         {/* 1. Header & Quick Status */}
         <div className="p-5 md:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-card">
           <MidtransHeader />

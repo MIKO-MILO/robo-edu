@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Calendar, Filter, RotateCcw } from "@/components/ui/icons";
@@ -59,18 +59,22 @@ export function ReportsFilters({
   };
 
   return (
-    <div className="flex flex-col space-y-4 p-4 md:p-5 rounded-3xl border-2 border-border bg-card neo-shadow">
+    <div
+      className="flex flex-col space-y-4 p-4 md:p-5 rounded-3xl bg-card"
+      style={{ boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)" }}
+    >
       <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-border/15">
         <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-100 font-bold neo-shadow-icon">
+          <div className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-100 font-bold">
             <Filter className="size-4" />
           </div>
-          <span className="font-heading font-extrabold text-sm text-foreground uppercase tracking-wider">
+          <span className="font-body font-extrabold text-sm text-foreground uppercase tracking-wider">
             Filter Periode & Rentang Laporan
           </span>
         </div>
 
         <Button
+
           type="button"
           variant="ghost"
           size="xs"
@@ -88,6 +92,7 @@ export function ReportsFilters({
           Preset:
         </span>
         <Button
+
           type="button"
           variant="outline"
           size="xs"
@@ -97,6 +102,7 @@ export function ReportsFilters({
           Hari Ini
         </Button>
         <Button
+
           type="button"
           variant="outline"
           size="xs"
@@ -106,6 +112,7 @@ export function ReportsFilters({
           7 Hari Terakhir
         </Button>
         <Button
+
           type="button"
           variant="outline"
           size="xs"
@@ -115,6 +122,7 @@ export function ReportsFilters({
           30 Hari Terakhir
         </Button>
         <Button
+
           type="button"
           variant="outline"
           size="xs"
@@ -124,6 +132,7 @@ export function ReportsFilters({
           Bulan Ini
         </Button>
         <Button
+
           type="button"
           variant="outline"
           size="xs"

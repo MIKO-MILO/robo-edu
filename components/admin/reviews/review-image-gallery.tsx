@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { Images, X } from "@/components/ui/icons";
@@ -68,7 +68,7 @@ function ReviewImageThumbnail({ image, index, onClick }: ThumbnailProps) {
       type="button"
       onClick={onClick}
       className={cn(
-        "group relative overflow-hidden rounded-xl border-2 border-border bg-muted/40",
+        "group relative overflow-hidden rounded-xl bg-muted/40",
         "hover:border-primary hover:shadow-sm transition-all duration-150 cursor-pointer",
         "aspect-square",
       )}
@@ -108,7 +108,7 @@ export function ReviewImageGallery({ images }: ReviewImageGalleryProps) {
         <div className="flex items-center justify-between border-b border-border pb-3">
           <div className="flex items-center gap-2">
             <Images className="size-4 text-primary" />
-            <h2 className="text-sm font-heading font-bold text-foreground">
+            <h2 className="text-sm font-body font-bold text-foreground">
               Foto Review
             </h2>
           </div>

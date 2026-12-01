@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { CreditCard } from "@/components/ui/icons";
@@ -12,7 +12,7 @@ export default function PaymentSettingsPage() {
         <div>
           <div className="flex items-center gap-2">
             <CreditCard className="size-6 text-primary stroke-[2.2]" aria-hidden="true" />
-            <h1 className="font-heading text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
+            <h1 className="font-body text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
               Kelola Pembayaran
             </h1>
           </div>
