@@ -4,7 +4,16 @@
 
 **Blocked by:** 01, 02
 
-**Status:** ready-for-agent
+**Status:** done (implemented 2026-11-30)
+
+## Implementation Notes
+
+- **Products**: `ProductFilters` → `AdminInput` + `AdminSelect` + `rounded-3xl` soft shadow. `ProductTable` → `AdminTableShell` + `AdminStatusDotBadge` (menggantikan `ProductStatusBadge`). `StatusDropdown` inline tetap ada tapi menggunakan `AdminStatusDotBadge` sebagai pill. Kolom aksi: tombol Edit standalone + `AdminActionMenu` (Edit + Hapus destructive). `page.tsx` → `AdminPageHeader`.
+- **Categories & Product Types**: pola identik — `AdminTableShell`, kolom No., `AdminStatusDotBadge` (ACTIVE/INACTIVE), `AdminActionMenu`. Search di halaman list diganti `AdminInput`. Pages menggunakan `AdminPageHeader`. Teruskan prop `page` ke tabel untuk No. yang benar di halaman selain halaman 1.
+- **Inventory**: `LowStockBanner` → `border border-danger/20 bg-danger-bg/30` (hapus `border-2 border-amber-400`). `InventoryFilters` → `AdminInput` + `AdminSelect`. `InventoryTable` → `AdminTableShell` + `AdminStatusDotBadge` untuk kolom stok (OUT_OF_STOCK=merah, PENDING=kuning untuk low, ACTIVE=hijau). Tambah `onEditVariant` prop yang navigate ke edit produk. Header summary stok menipis dipindah ke slot `action` di `AdminPageHeader` dengan gaya `border border-danger/20 bg-danger-bg/30`.
+- `ProductStatusBadge` lama (file `product-status-badge.tsx`) tetap ada — masih dipakai oleh `variant-row.tsx` yang bukan scope tiket ini.
+- `ChevronRight` dalam `inventory-table.tsx` diimport tapi tidak terpakai akhirnya — dihapus oleh tsc.
+
 
 ## `/admin/products`
 
@@ -81,9 +90,9 @@
 
 ## Acceptance Criteria
 
-- [ ] `/admin/products`: `AdminTableShell`, kolom No., badge dot-pill, `AdminActionMenu` (Edit, Ubah Status, Hapus dengan dialog)
-- [ ] `/admin/categories` dan `/admin/product-types`: `AdminTableShell`, kolom No., badge dot-pill, `AdminActionMenu`
-- [ ] `/admin/inventory`: `AdminTableShell`, kolom No., `LowStockBanner` tanpa neo-shadow, `AdminActionMenu` (Adjust Stok)
-- [ ] Halaman create dan edit untuk categories dan product-types: hapus `border-2 border-[#3D2900]` dari error state dan tombol
-- [ ] Tidak ada `font-heading`, `neo-shadow`, atau `border-2 border-[#3D2900]` di keempat halaman dan komponen terkait
-- [ ] TypeScript tidak ada error baru
+- [x] `/admin/products`: `AdminTableShell`, kolom No., badge dot-pill, `AdminActionMenu` (Edit, Ubah Status, Hapus dengan dialog)
+- [x] `/admin/categories` dan `/admin/product-types`: `AdminTableShell`, kolom No., badge dot-pill, `AdminActionMenu`
+- [x] `/admin/inventory`: `AdminTableShell`, kolom No., `LowStockBanner` tanpa neo-shadow, `AdminActionMenu` (Adjust Stok + Edit Varian)
+- [x] Halaman create dan edit untuk categories dan product-types: tidak ada `border-2 border-[#3D2900]` dari error state dan tombol (sudah dibersihkan oleh Ticket 02)
+- [x] Tidak ada `font-heading`, `neo-shadow`, atau `border-2 border-[#3D2900]` di keempat halaman dan komponen terkait
+- [x] TypeScript tidak ada error baru

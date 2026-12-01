@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
@@ -69,7 +69,7 @@ const CUSTOMER_COLUMNS = [
   { key: "customer", header: "Pelanggan" },
   { key: "contact", header: "Kontak" },
   { key: "membership", header: "Tipe Akun" },
-  { key: "status", header: "Status" },
+  { key: "status", header: "Status", headerClassName: "w-28" },
   { key: "total_spent", header: "Total Belanja (LTV)" },
   { key: "last_order", header: "Pesanan Terakhir" },
   { key: "created_at", header: "Terdaftar" },

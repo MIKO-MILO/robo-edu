@@ -51,8 +51,8 @@ const COLUMNS = [
   { key: "diskon", header: "Diskon" },
   { key: "limit", header: "Limit Penggunaan" },
   { key: "berlaku", header: "Masa Berlaku" },
-  { key: "status", header: "Status" },
-  { key: "aksi", header: "Aksi", headerClassName: "text-right" },
+  { key: "status", header: "Status", headerClassName: "w-28" },
+  { key: "aksi", header: "Aksi", headerClassName: "w-14 text-right" },
 ] as const;
 
 export function VoucherList({

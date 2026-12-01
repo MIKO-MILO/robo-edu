@@ -14,6 +14,7 @@ import {
   StockAdjustDialog,
   type AdjustTargetVariant,
 } from "@/components/admin/inventory";
+import { AdminPageHeader } from "@/components/admin/ui";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
@@ -125,26 +126,20 @@ function AdminInventoryContent() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-        <div>
-          <h1 className="font-body text-2xl font-extrabold tracking-tight text-foreground">
-            Monitoring Stok
-          </h1>
-          <p className="mt-0.5 font-body text-xs text-muted-foreground md:text-sm">
-            Pantau dan sesuaikan kuota/kapasitas produksi per varian produk.
-          </p>
-        </div>
-
-        {/* Summary stat */}
-        {!isLowStockLoading && lowStockItems.length > 0 && (
-          <div className="flex items-center gap-2 rounded-2xl border-2 border-amber-400/60 bg-amber-50 px-4 py-2 dark:border-amber-500/40 dark:bg-amber-950/20 shrink-0">
-            <AlertTriangleIcon className="size-4 text-amber-600 dark:text-amber-400" />
-            <span className="font-body text-sm font-semibold text-amber-800 dark:text-amber-300">
-              {lowStockItems.length} varian stok menipis
-            </span>
-          </div>
-        )}
-      </div>
+      <AdminPageHeader
+        title="Monitoring Stok"
+        subtitle="Pantau dan sesuaikan kuota/kapasitas produksi per varian produk."
+        action={
+          !isLowStockLoading && lowStockItems.length > 0 ? (
+            <div className="flex items-center gap-2 rounded-2xl border border-danger/20 bg-danger-bg/30 px-4 py-2 shrink-0">
+              <AlertTriangleIcon className="size-4 text-danger" />
+              <span className="font-body text-sm font-semibold text-danger">
+                {lowStockItems.length} varian stok menipis
+              </span>
+            </div>
+          ) : undefined
+        }
+      />
 
       {/* Low Stock Banner */}
       <LowStockBanner items={lowStockItems} isLoading={isLowStockLoading} />
@@ -161,18 +156,18 @@ function AdminInventoryContent() {
 
       {/* Error State */}
       {isError && (
-        <div className="flex items-center gap-3 rounded-2xl bg-danger-bg p-4 text-danger">
+        <div className="flex items-center gap-3 rounded-2xl border border-danger/20 bg-danger-bg/60 p-4 text-danger">
           <AlertTriangleIcon className="size-5 shrink-0" />
           <div className="flex-1 text-xs font-medium md:text-sm">
             Gagal memuat data stok:{" "}
             {error instanceof Error ? error.message : "Terjadi kesalahan server"}
           </div>
           <Button
-
             type="button"
             variant="outline"
             size="xs"
             onClick={() => refetch()}
+            className="rounded-xl border-danger/30 text-danger"
           >
             Coba Lagi
           </Button>
@@ -184,8 +179,10 @@ function AdminInventoryContent() {
         data={inventoryList}
         isLoading={isLoading || isPending}
         meta={meta}
+        page={filters.page}
         onPageChange={handlePageChange}
         onAdjust={handleOpenAdjust}
+        onEditVariant={(row) => router.push(`/admin/products/${row.product_id}/edit`)}
         isAdjustingId={
           adjustStock.isPending
             ? (adjustStock.variables?.variantId as UUID)

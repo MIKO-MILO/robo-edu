@@ -7,9 +7,10 @@ import {
   useDeleteProductType,
 } from "@/hooks/admin/product-types";
 import { ProductTypeTable } from "@/components/admin/product-types";
+import { AdminPageHeader } from "@/components/admin/ui";
+import { AdminInput } from "@/components/admin/form/input";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Input } from "@/components/ui/input";
 import { Pagination } from "@/components/ui/pagination";
 import { PlusIcon, AlertTriangleIcon, SearchIcon } from "@/components/ui/icons";
 import type { ProductType, UUID } from "@/types";
@@ -72,45 +73,38 @@ function AdminProductTypesContent() {
 
   return (
     <div className="space-y-6">
-      {/* Header Bar */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="font-body text-2xl font-extrabold tracking-tight text-foreground">
-            Manajemen Tipe Produk
-          </h1>
-          <p className="mt-0.5 font-body text-xs text-muted-foreground md:text-sm">
-            Kelola tipe produk RoboEdu — tambah, edit, atau hapus tipe produk.
-          </p>
-        </div>
+      {/* Header */}
+      <AdminPageHeader
+        title="Manajemen Tipe Produk"
+        subtitle="Kelola tipe produk RoboEdu — tambah, edit, atau hapus tipe produk."
+        action={
+          <Button
+            type="button"
+            variant="primary"
+            size="default"
+            onClick={() => router.push("/admin/product-types/create")}
+          >
+            <PlusIcon className="size-4" />
+            <span>Tambah Tipe Produk</span>
+          </Button>
+        }
+      />
 
-        <Button
-
-          type="button"
-          variant="primary"
-          size="default"
-
-          onClick={() => router.push("/admin/product-types/create")}
-        >
-          <PlusIcon className="size-4" />
-          <span>Tambah Tipe Produk</span>
-        </Button>
-      </div>
-
-      {/* Search Bar */}
-      <div className="relative max-w-sm">
-        <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
+      {/* Search */}
+      <div className="max-w-sm">
+        <AdminInput
           type="search"
           placeholder="Cari nama tipe produk..."
           defaultValue={filters.search || ""}
           onChange={handleSearchChange}
-          className="pl-10"
+          inputSize="sm"
+          leftIcon={<SearchIcon />}
         />
       </div>
 
       {/* Error State */}
       {isError && (
-        <div className="flex items-center gap-3 rounded-2xl bg-danger-bg p-4 text-danger">
+        <div className="flex items-center gap-3 rounded-2xl border border-danger/20 bg-danger-bg/60 p-4 text-danger">
           <AlertTriangleIcon className="size-5 shrink-0" />
           <div className="flex-1 text-xs font-medium md:text-sm">
             Gagal memuat data tipe produk:{" "}
@@ -127,6 +121,7 @@ function AdminProductTypesContent() {
         data={productTypesList}
         isLoading={isLoading || isPending}
         meta={meta}
+        page={filters.page}
         onPageChange={handlePageChange}
         onEdit={handleEditProductType}
         onDelete={handleDeleteProductType}

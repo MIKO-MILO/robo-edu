@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
@@ -39,7 +39,7 @@ const COMPLAINT_COLUMNS = [
   { key: "subject", header: "Subjek Klaim" },
   { key: "customer", header: "Customer" },
   { key: "product", header: "Produk yang Diklaim" },
-  { key: "status", header: "Status" },
+  { key: "status", header: "Status", headerClassName: "w-28" },
   { key: "created_at", header: "Tgl. Diajukan" },
   {
     key: "actions",

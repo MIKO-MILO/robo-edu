@@ -10,6 +10,7 @@ import {
 import { useCategories } from "@/hooks/admin/categories/use-categories";
 import { useProductTypes } from "@/hooks/admin/product-types/use-product-types";
 import { ProductFilters, ProductTable } from "@/components/admin/products";
+import { AdminPageHeader } from "@/components/admin/ui";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConfirmModal } from "@/components/ui/confirm-modal";
@@ -127,27 +128,21 @@ function AdminProductsContent() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-body text-2xl font-extrabold text-foreground tracking-tight">
-            Katalog Produk
-          </h1>
-          <p className="font-body text-xs md:text-sm text-muted-foreground mt-0.5">
-            Kelola data produk, kuota stok, varian, dan foto produk RoboEdu.
-          </p>
-        </div>
-        <Button
-
-          type="button"
-          variant="primary"
-          size="default"
-
-          onClick={() => router.push("/admin/products/create")}
-        >
-          <PlusIcon className="size-4" />
-          <span>Tambah Produk</span>
-        </Button>
-      </div>
+      <AdminPageHeader
+        title="Katalog Produk"
+        subtitle="Kelola data produk, kuota stok, varian, dan foto produk RoboEdu."
+        action={
+          <Button
+            type="button"
+            variant="primary"
+            size="default"
+            onClick={() => router.push("/admin/products/create")}
+          >
+            <PlusIcon className="size-4" />
+            <span>Tambah Produk</span>
+          </Button>
+        }
+      />
 
       {/* Filters */}
       <ProductFilters
@@ -176,6 +171,7 @@ function AdminProductsContent() {
         data={productsList}
         isLoading={isLoading || isPending}
         meta={meta}
+        page={filters.page}
         onPageChange={handlePageChange}
         onEdit={handleEditProduct}
         onDelete={handleDeleteRequest}

@@ -80,7 +80,7 @@ function getMembershipStatusKey(
 const COLUMNS = [
   { key: "member", header: "Member" },
   { key: "kontak", header: "Kontak" },
-  { key: "status", header: "Status" },
+  { key: "status", header: "Status", headerClassName: "w-28" },
   { key: "bergabung", header: "Bergabung" },
   { key: "aktif", header: "Masa Aktif" },
   { key: "pembelian", header: "Pembelian" },
