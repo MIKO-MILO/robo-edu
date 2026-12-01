@@ -25,6 +25,12 @@ import type { CartItemDetail } from "@/types/cart";
 import type { CheckoutSummary } from "@/types/order";
 import type { ValidateVoucherResponseData } from "@/types/voucher";
 import type { MembershipStatus } from "@/types/enums";
+import { useCart } from "@/contexts/cart-context";
+import {
+  validateCheckoutState,
+  buildCheckoutRequestBody,
+  newIdempotencyKey,
+} from "@/src/lib/checkout/checkout-validation";
 
 // ── API response shapes (camelCase from our routes) ───────────────────────────
 
@@ -99,6 +105,7 @@ function mapCartItem(item: ApiCartItem): CartItemDetail {
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const { refreshCart } = useCart();
 
   // ── Loading / error state ─────────────────────────────────────────────
   const [pageLoading, setPageLoading] = useState(true);
@@ -123,8 +130,8 @@ export default function CheckoutPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [selectedPayment, setSelectedPayment] = useState<SelectedPayment | null>(null);
 
-  // ── Idempotency key — generated once per page load ────────────────────
-  const idempotencyKey = useRef(crypto.randomUUID());
+  // ── Idempotency key — generated once per page load, rotated on failure ──
+  const idempotencyKey = useRef(newIdempotencyKey());
 
   // ── Initial data fetch ────────────────────────────────────────────────
   const fetchPageData = useCallback(async () => {
@@ -254,6 +261,32 @@ export default function CheckoutPage() {
     })),
   };
 
+  // ── Pre-submit validation (ticket payment/15) ─────────────────────────
+  // Recomputed on every render — covers address, kurir, metode bayar (+ OVO
+  // phone), and item count. The submit button stays disabled while any
+  // error is present, and handleSubmitOrder refuses to send a request.
+  const validationErrors = validateCheckoutState({
+    address: selectedAddress
+      ? { id: selectedAddress.id, recipient_name: selectedAddress.recipient_name }
+      : null,
+    shipping: selectedShipping
+      ? {
+          provider_id: selectedShipping.provider_id,
+          service: selectedShipping.service,
+          cost: selectedShipping.cost,
+        }
+      : null,
+    payment: selectedPayment
+      ? {
+          method: selectedPayment.method.method,
+          channel: selectedPayment.method.channel,
+          ovoPhone: selectedPayment.ovoPhone,
+        }
+      : null,
+    itemCount: cartItems.length,
+  });
+  const canSubmit = validationErrors.length === 0 && !isSubmitting && !pageLoading;
+
   // ── Voucher handler ───────────────────────────────────────────────────
   // Fungsi validasi dipakai baik saat user menekan "Terapkan" maupun saat
   // revalidasi otomatis ketika subtotal berubah (item cart diedit).
@@ -370,22 +403,15 @@ export default function CheckoutPage() {
 
   // ── Submit order ──────────────────────────────────────────────────────
   async function handleSubmitOrder() {
-    // Guard: alamat, kurir, dan metode pembayaran wajib dipilih
-    if (!selectedAddress) {
-      setSubmitError("Pilih alamat pengiriman terlebih dahulu.");
+    // Guard: pre-submit validation — specific message per invalid field.
+    // The request is NEVER sent while any mandatory state is missing.
+    if (validationErrors.length > 0) {
+      setSubmitError(validationErrors[0]);
       return;
     }
-    if (!selectedShipping) {
-      setSubmitError("Pilih layanan kurir terlebih dahulu.");
-      return;
-    }
-    if (!selectedPayment) {
-      setSubmitError("Pilih metode pembayaran terlebih dahulu.");
-      return;
-    }
-    // Guard OVO: nomor HP wajib diisi
-    if (selectedPayment.method.channel === "ovo" && !selectedPayment.ovoPhone) {
-      setSubmitError("Masukkan nomor HP OVO terlebih dahulu.");
+    if (!selectedAddress || !selectedShipping || !selectedPayment) {
+      // Defence in depth — validateCheckoutState should have caught this
+      setSubmitError("Data checkout belum lengkap. Periksa kembali isian Anda.");
       return;
     }
 
@@ -432,26 +458,33 @@ export default function CheckoutPage() {
         // sessionStorage unavailable — omit itemIds (backend falls back to all items)
       }
 
+      // Build the request body through the shared builder — it guarantees
+      // no empty/invalid fields are ever sent, so a retry after failure
+      // always transmits a complete payload (ticket payment/15).
+      const requestBody = buildCheckoutRequestBody({
+        addressId: selectedAddress.id,
+        shipping: {
+          provider_id: selectedShipping.provider_id,
+          service: selectedShipping.service,
+          cost: selectedShipping.cost,
+        },
+        payment: {
+          method: selectedPayment!.method.method,
+          channel: selectedPayment!.method.channel,
+          ovoPhone: selectedPayment!.ovoPhone,
+        },
+        voucherCode: finalVoucherCode,
+        notes,
+        itemIds,
+      });
+
       const res = await fetch("/api/checkout/midtrans", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Idempotency-Key": idempotencyKey.current,
         },
-        body: JSON.stringify({
-          addressId: selectedAddress.id,
-          shippingCost: selectedShipping.cost,
-          providerId: selectedShipping.provider_id,
-          voucherCode: finalVoucherCode,
-          notes: notes.trim() || undefined,
-          // Metode pembayaran yang dipilih user
-          paymentMethod: selectedPayment!.method.method,
-          paymentChannel: selectedPayment!.method.channel,
-          ovoPhone: selectedPayment!.method.channel === "ovo" ? selectedPayment!.ovoPhone : undefined,
-          // Selected cart item IDs — only these items will be ordered and
-          // removed from the cart; any unselected items remain in the cart.
-          itemIds,
-        }),
+        body: JSON.stringify(requestBody),
       });
 
       const json = await res.json();
@@ -469,10 +502,19 @@ export default function CheckoutPage() {
       // Redirect ke halaman pembayaran dedicated (Snap popup) — bukan ke hosted Midtrans page
       router.push(`/payment/${json.data.orderId}`);
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : "Terjadi kesalahan. Coba lagi.");
+      const errMsg = err instanceof Error ? err.message : "Terjadi kesalahan. Coba lagi.";
+      setSubmitError(errMsg);
       setIsSubmitting(false);
       // Rotate idempotency key agar retry diperlakukan sebagai request baru
-      idempotencyKey.current = crypto.randomUUID();
+      idempotencyKey.current = newIdempotencyKey();
+
+      // Sinkronkan ulang CartContext saat charge payment gateway gagal (422).
+      // Backend sudah mengembalikan item keranjang ke DB (ticket payment/13),
+      // jadi kita refresh supaya sidebar cart dan halaman keranjang menampilkan
+      // item dengan benar — tanpa error "404 Item tidak ditemukan".
+      if (errMsg.includes("PAYMENT_CHARGE_FAILED") || errMsg.includes("payment gateway")) {
+        void refreshCart();
+      }
     }
   }
 
@@ -643,6 +685,8 @@ export default function CheckoutPage() {
               onSubmit={handleSubmitOrder}
               selectedPayment={selectedPayment}
               onPaymentChange={setSelectedPayment}
+              canSubmit={canSubmit}
+              validationErrors={validationErrors}
             />
           </div>
         </div>

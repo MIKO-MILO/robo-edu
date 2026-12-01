@@ -17,6 +17,10 @@ interface CheckoutOrderSummaryProps {
   /** Metode pembayaran yang dipilih; null = belum dipilih */
   selectedPayment: SelectedPayment | null;
   onPaymentChange: (selected: SelectedPayment | null) => void;
+  /** True ketika seluruh state wajib checkout sudah valid dan tidak sedang submit (ticket payment/15) */
+  canSubmit: boolean;
+  /** Pesan validasi pra-submit spesifik per field; kosong = semua lengkap */
+  validationErrors: string[];
 }
 
 /** Format IDR currency */
@@ -69,6 +73,8 @@ export function CheckoutOrderSummary({
   onSubmit,
   selectedPayment,
   onPaymentChange,
+  canSubmit,
+  validationErrors,
 }: CheckoutOrderSummaryProps) {
   return (
     <div className="bg-card rounded-2xl p-6 shadow-sm">
@@ -155,7 +161,7 @@ export function CheckoutOrderSummary({
       <div className="mt-4">
         <Button
           onClick={onSubmit}
-          disabled={isSubmitting || !summary || !selectedPayment}
+          disabled={isSubmitting || !canSubmit || !summary || !selectedPayment}
           variant="primary"
 
           className="w-full py-4 rounded-full font-heading font-black text-base flex items-center justify-center gap-3 shadow-md hover:bg-primary-600"
@@ -163,6 +169,16 @@ export function CheckoutOrderSummary({
           <span>{isSubmitting ? "Memproses..." : "Bayar Sekarang"}</span>
           {!isSubmitting && <ArrowRight className="w-5 h-5" />}
         </Button>
+
+        {/* Pre-submit validation hints (ticket payment/15) */}
+        {validationErrors.length > 0 && (
+          <ul className="mt-3 space-y-1 list-disc list-inside text-xs text-muted-foreground font-medium">
+            {validationErrors.map((error) => (
+              <li key={error}>{error}</li>
+            ))}
+          </ul>
+        )}
+
         <p className="text-center text-[11px] text-muted-foreground font-medium mt-2">
           Dengan menekan tombol, Anda menyetujui Ketentuan Belanja RoboEdu
         </p>

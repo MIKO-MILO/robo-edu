@@ -180,8 +180,37 @@ export async function handleCheckout(request: NextRequest): Promise<NextResponse
       );
     }
     if (raw.includes("PAYMENT_CHARGE_FAILED")) {
+      // Extract any embedded gateway detail from the error message so we can
+      // give the user (and developer) a more helpful response (ticket payment/14).
+      // Format: "PAYMENT_CHARGE_FAILED: [gateway: 406] Feature not available for ..."
+      const isSandboxLimit =
+        raw.toLowerCase().includes("feature not available") ||
+        raw.toLowerCase().includes("not supported") ||
+        raw.toLowerCase().includes("not active") ||
+        raw.toLowerCase().includes("tidak aktif") ||
+        raw.toLowerCase().includes("406");
+
+      // Extract the gateway message fragment if present (after the last "]")
+      const bracketClose = raw.lastIndexOf("]");
+      const gatewayDetail =
+        bracketClose > -1 ? raw.slice(bracketClose + 1).trim() : "";
+
+      const userMessage = isSandboxLimit
+        ? "Metode pembayaran ini belum aktif di lingkungan saat ini. Silakan pilih metode lain."
+        : "Gagal menghubungi payment gateway. Pesanan belum dibuat — silakan coba lagi.";
+
+      // Log so developers can see the gateway detail server-side
+      console.error(
+        `[checkout] PAYMENT_CHARGE_FAILED | gateway_detail: ${gatewayDetail || "(none)"} | raw: ${raw}`,
+      );
+
       return NextResponse.json(
-        { success: false, error: "PAYMENT_CHARGE_FAILED", message: "Gagal menghubungi payment gateway. Pesanan belum dibuat — silakan coba lagi." },
+        {
+          success: false,
+          error: "PAYMENT_CHARGE_FAILED",
+          message: userMessage,
+          ...(isSandboxLimit ? { hint: "CHANNEL_NOT_ACTIVE" } : {}),
+        },
         { status: 422 },
       );
     }

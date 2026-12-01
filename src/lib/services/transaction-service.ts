@@ -214,6 +214,10 @@ export async function createPaymentTransaction(
     shippingCost: number;
     expiresAt: Date;
     paymentId: string;
+    /** Cart ID of the user — needed to restore items on charge failure. */
+    cartId: string | null;
+    /** Snapshot of the cart items deleted during checkout — needed for compensation. */
+    cartSnapshot: Array<{ id: string; cartId: string; productId: string; variantId: string; quantity: number }>;
   };
 
   const result = await db.transaction(async (tx) => {
@@ -299,8 +303,8 @@ export async function createPaymentTransaction(
       .where(
         and(
           eq(carts.userId, input.userId),
-          eq(products.status, "ACTIVE"),
-          eq(productVariants.status, "ACTIVE"),
+          eq(products.status, "active"),
+          eq(productVariants.status, "active"),
           scopedItemIds ? inArray(cartItems.id, scopedItemIds) : undefined,
         ),
       );
@@ -488,6 +492,19 @@ export async function createPaymentTransaction(
       .where(eq(carts.userId, input.userId))
       .limit(1);
 
+    // Snapshot of the exact cart rows about to be deleted — captured BEFORE
+    // the delete so the charge-failure compensation can restore them
+    // (ticket payment/13: restore cart items when the Midtrans charge fails).
+    const cartSnapshot = userCart
+      ? rows.map((row) => ({
+          id: row.id,
+          cartId: userCart.id,
+          productId: row.productId,
+          variantId: row.variantId,
+          quantity: row.quantity,
+        }))
+      : [];
+
     if (userCart) {
       if (fetchedCartItemIds.length > 0) {
         // Scoped delete: only remove the items that were part of this order.
@@ -517,6 +534,8 @@ export async function createPaymentTransaction(
       expiresAt,
       paymentId,
       midtransOrderId,
+      cartId: userCart?.id ?? null,
+      cartSnapshot,
       userEmail: user.email,
       userName: user.name,
       userPhone: user.phone,
@@ -681,9 +700,74 @@ export async function createPaymentTransaction(
       }
     });
 
-    // Re-throw as PAYMENT_CHARGE_FAILED so the route returns 422
-    const msg =
-      chargeError instanceof Error ? chargeError.message : "Charge failed";
-    throw new Error(`PAYMENT_CHARGE_FAILED: ${msg}`);
+    // ── 17. Restore cart items (ticket payment/13) ──────────────────────────
+    // The DB transaction above already deleted the user's cart items. Now that
+    // the charge failed, put them back so the user can retry without losing
+    // their cart. Runs in its own transaction + try/catch so a restore failure
+    // can never roll back the stock/order/voucher compensation above.
+    try {
+      if (txResult.cartId && txResult.cartSnapshot.length > 0) {
+        await db.transaction(async (tx) => {
+          // Re-fetch the cart (the row could have been deleted meanwhile).
+          const [currentCart] = await tx
+            .select({ id: carts.id })
+            .from(carts)
+            .where(eq(carts.id, txResult.cartId!))
+            .limit(1);
+          if (!currentCart) return;
+
+          for (const snapshot of txResult.cartSnapshot) {
+            // Conflict-safe: if the same variant is already back in the cart
+            // (e.g. the user re-added it in another tab), merge quantities
+            // instead of inserting a duplicate row.
+            const [existing] = await tx
+              .select({ id: cartItems.id, quantity: cartItems.quantity })
+              .from(cartItems)
+              .where(
+                and(
+                  eq(cartItems.cartId, currentCart.id),
+                  eq(cartItems.variantId, snapshot.variantId),
+                ),
+              )
+              .limit(1);
+
+            if (existing) {
+              await tx
+                .update(cartItems)
+                .set({ quantity: existing.quantity + snapshot.quantity })
+                .where(eq(cartItems.id, existing.id));
+            } else {
+              await tx.insert(cartItems).values({
+                id: crypto.randomUUID(),
+                cartId: currentCart.id,
+                productId: snapshot.productId,
+                variantId: snapshot.variantId,
+                quantity: snapshot.quantity,
+              });
+            }
+          }
+        });
+      }
+    } catch (restoreError) {
+      // Never let a cart-restore failure mask the original charge failure or
+      // abort the compensation that already succeeded.
+      console.error("[checkout] Failed to restore cart items:", restoreError);
+    }
+
+    // Re-throw as PAYMENT_CHARGE_FAILED so the route returns 422.
+    // Embed any gateway status_code / status_message so checkout-handler can
+    // surface a more specific message to the client (ticket payment/14).
+    const rawMsg = chargeError instanceof Error ? chargeError.message : "Charge failed";
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const e = chargeError as any;
+    const gatewayCode: string | undefined = e?.ApiResponse?.status_code ?? e?.status_code;
+    const gatewayMsg: string | undefined = e?.ApiResponse?.status_message ?? e?.status_message;
+
+    const detailSuffix =
+      gatewayCode || gatewayMsg
+        ? ` [gateway: ${gatewayCode ?? "?"}] ${gatewayMsg ?? ""}`
+        : ` ${rawMsg}`;
+
+    throw new Error(`PAYMENT_CHARGE_FAILED:${detailSuffix}`);
   }
 }

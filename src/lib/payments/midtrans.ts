@@ -243,11 +243,92 @@ export function getCoreApiClient() {
   });
 }
 
+// ── DANA payload builder (exported for testing) ──────────────────────────────
+
+/**
+ * Build the DANA-specific portion of a Midtrans Core API charge payload.
+ *
+ * Separated from chargeCoreApi so unit tests can verify payload structure
+ * without needing to mock the midtrans-client library (ticket payment/14).
+ */
+export function buildDanaPayload(
+  base: Record<string, unknown>,
+  expiry: { duration: number; unit: "minutes" | "hour" } | undefined,
+  appUrl: string,
+): Record<string, unknown> {
+  const payload = { ...base };
+
+  payload.payment_type = "dana";
+  payload.enabled_payments = ["dana"];
+  payload.dana = {
+    callback_url: `${appUrl}/payment/callback`,
+  };
+
+  // Override global expiry with DANA-specific custom_expiry.
+  // DANA requires a minimum of 15 minutes; clamp accordingly.
+  if (expiry) {
+    const totalMinutes =
+      expiry.unit === "minutes" ? expiry.duration : expiry.duration * 60;
+    const danaMinutes = Math.max(15, totalMinutes);
+    const startTime = new Date()
+      .toISOString()
+      .replace("T", " ")
+      .replace(/\.\d+Z$/, " +0700");
+    payload.custom_expiry = {
+      order_time: startTime,
+      expiry_duration: danaMinutes,
+      unit: "minutes",
+    };
+    // Remove the generic top-level expiry — DANA uses custom_expiry instead
+    delete payload.expiry;
+  }
+
+  return payload;
+}
+
+// ── OVO payload builder (exported for testing) ───────────────────────────────
+
+/**
+ * Build the OVO-specific portion of a Midtrans Core API charge payload.
+ *
+ * Spec notes (ticket payment/16, ref: docs.midtrans.com/reference/ewallet-ovo):
+ *   - The payer's phone must be sent as `ovo.payer_phone_number` (the old
+ *     `ovo.phone` key was wrong and Midtrans could not route push notifications).
+ *   - OVO does NOT support custom expiry — every OVO transaction has a fixed
+ *     65-second window (55 seconds for the customer to pay). The generic
+ *     top-level `expiry` key must therefore be removed from the payload.
+ */
+export function buildOvoPayload(
+  base: Record<string, unknown>,
+  payerPhoneNumber: string,
+): Record<string, unknown> {
+  const phone = payerPhoneNumber.trim();
+  if (!phone) {
+    throw new Error("payerPhoneNumber is required for OVO payments");
+  }
+
+  const payload = { ...base };
+
+  payload.payment_type = "ovo";
+  payload.ovo = { payer_phone_number: phone };
+
+  // OVO has a fixed 65-second expiry — sending an expiry configuration
+  // would be invalid. Remove the generic key entirely.
+  delete payload.expiry;
+
+  return payload;
+}
+
 // ── Core API charge ───────────────────────────────────────────────────────────
 
 /**
  * Charge Midtrans Core API and return a normalised PaymentInstruction.
  * Throws on any Midtrans error — caller maps to PAYMENT_CHARGE_FAILED.
+ *
+ * All charge attempts go through this single funnel. When the gateway rejects
+ * the request, the raw Midtrans response (status_code + status_message) is
+ * logged to the server log BEFORE re-throwing, so debugging does not rely on
+ * the generic PAYMENT_CHARGE_FAILED message alone (ticket payment/14).
  */
 export async function chargeCoreApi(
   params: ChargeCoreApiParams,
@@ -298,7 +379,7 @@ export async function chargeCoreApi(
         basePayload.payment_type = "bank_transfer";
         basePayload.bank_transfer = { bank };
       }
-      res = await coreApi.charge(basePayload);
+      res = await chargeWithLogging(coreApi, basePayload, channel);
       let vaNumber = "";
       if (Array.isArray(res.va_numbers) && res.va_numbers.length > 0) {
         vaNumber = String(res.va_numbers[0].va_number ?? "");
@@ -319,7 +400,7 @@ export async function chargeCoreApi(
         bill_info1: "RoboEdu",
         bill_info2: `Order ${midtransOrderId}`,
       };
-      res = await coreApi.charge(basePayload);
+      res = await chargeWithLogging(coreApi, basePayload, channel);
       return {
         instruction: {
           type: "echannel",
@@ -335,7 +416,7 @@ export async function chargeCoreApi(
     case "cstore": {
       basePayload.payment_type = "cstore";
       basePayload.cstore = { store: channel };
-      res = await coreApi.charge(basePayload);
+      res = await chargeWithLogging(coreApi, basePayload, channel);
       const storeName = channel === "alfamart" ? "Alfamart" : "Indomaret";
       return {
         instruction: {
@@ -355,7 +436,7 @@ export async function chargeCoreApi(
         enable_callback: true,
         callback_url: `${APP_URL}/payment/callback`,
       };
-      res = await coreApi.charge(basePayload);
+      res = await chargeWithLogging(coreApi, basePayload, channel);
       return {
         instruction: {
           type: "qr",
@@ -371,7 +452,7 @@ export async function chargeCoreApi(
     case "shopeepay": {
       basePayload.payment_type = "shopeepay";
       basePayload.shopeepay = { callback_url: `${APP_URL}/payment/callback` };
-      res = await coreApi.charge(basePayload);
+      res = await chargeWithLogging(coreApi, basePayload, channel);
       return {
         instruction: {
           type: "qr",
@@ -386,7 +467,7 @@ export async function chargeCoreApi(
 
     case "qris": {
       basePayload.payment_type = "qris";
-      res = await coreApi.charge(basePayload);
+      res = await chargeWithLogging(coreApi, basePayload, channel);
       return {
         instruction: {
           type: "qr",
@@ -402,13 +483,23 @@ export async function chargeCoreApi(
     }
 
     case "dana": {
-      basePayload.payment_type = "dana";
-      res = await coreApi.charge(basePayload);
+      // DANA payload assembled by buildDanaPayload() — see that function for
+      // the spec rationale (callback_url, enabled_payments, custom_expiry).
+      const danaPayload = buildDanaPayload(basePayload, expiry, APP_URL);
+      Object.assign(basePayload, danaPayload);
+
+      res = await chargeWithLogging(coreApi, basePayload, channel);
+
+      // Extract deeplink from actions array (preferred) or build a safe fallback
+      const danaDeeplink = qrDeeplinkFromResponse(
+        res,
+        `dana://pay?amount=${grossAmount}&order_id=${encodeURIComponent(midtransOrderId)}`,
+      );
+
       return {
         instruction: {
           type: "dana",
-          deeplink_url:
-            qrDeeplinkFromResponse(res, `dana://pay?amount=${grossAmount}`),
+          deeplink_url: danaDeeplink,
         },
         expiryTime: res.expiry_time ? new Date(res.expiry_time) : null,
         transactionStatus: res.transaction_status ?? "pending",
@@ -417,12 +508,15 @@ export async function chargeCoreApi(
     }
 
     case "ovo": {
-      if (!payerPhoneNumber) {
-        throw new Error("payerPhoneNumber is required for OVO payments");
-      }
-      basePayload.payment_type = "ovo";
-      basePayload.ovo = { phone: payerPhoneNumber };
-      res = await coreApi.charge(basePayload);
+      // OVO payload assembled by buildOvoPayload() — see that function for
+      // the spec rationale (payer_phone_number, no custom expiry).
+      const ovoPayload = buildOvoPayload(basePayload, payerPhoneNumber ?? "");
+      Object.assign(basePayload, ovoPayload);
+      // Object.assign merges keys — it cannot delete. The generic expiry key
+      // set earlier must be removed explicitly (OVO has a fixed 65s window).
+      delete basePayload.expiry;
+
+      res = await chargeWithLogging(coreApi, basePayload, channel);
       return {
         instruction: {
           type: "ovo",
@@ -443,7 +537,7 @@ export async function chargeCoreApi(
       }
       basePayload.payment_type = "credit_card";
       basePayload.credit_card = { token_id: cardToken, authentication: true };
-      res = await coreApi.charge(basePayload);
+      res = await chargeWithLogging(coreApi, basePayload, channel);
       return {
         instruction: {
           type: "credit_card",
@@ -460,6 +554,65 @@ export async function chargeCoreApi(
 
     default:
       throw new Error(`Unsupported paymentType: ${paymentType}`);
+  }
+}
+
+// ── Internal charge error logger ──────────────────────────────────────────────
+
+/**
+ * Wrap coreApi.charge so every charge failure is logged with the gateway's
+ * status_code + status_message before the error propagates (ticket payment/14).
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function chargeWithLogging(
+  coreApi: { charge: (payload: unknown) => Promise<any> },
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  payload: Record<string, any>,
+  channel: string,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+): Promise<any> {
+  try {
+    return await coreApi.charge(payload);
+  } catch (err) {
+    logMidtransChargeError(channel, err);
+    throw err;
+  }
+}
+
+/**
+ * Extract the most useful diagnostic fields from a Midtrans charge error and
+ * log them to the server console. Never throws — called inside catch blocks.
+ *
+ * Midtrans errors arrive either as a plain Error with a message string that
+ * embeds JSON, or as an ApiResponse-like object with status_code /
+ * status_message fields attached directly on the Error.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function logMidtransChargeError(channel: string, err: unknown): void {
+  try {
+    const base = `[midtrans] charge failed — channel: ${channel}`;
+
+    if (!(err instanceof Error)) {
+      console.error(base, err);
+      return;
+    }
+
+    // The midtrans-client library attaches the raw response fields onto the
+    // thrown Error object. Try to surface status_code + status_message first.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const e = err as any;
+    const statusCode: string | undefined = e.ApiResponse?.status_code ?? e.status_code;
+    const statusMsg: string | undefined = e.ApiResponse?.status_message ?? e.status_message ?? e.message;
+
+    if (statusCode || statusMsg) {
+      console.error(`${base} | status_code=${statusCode ?? "?"} | status_message=${statusMsg ?? "?"}`);
+    } else {
+      // Fall back to the raw error message (may contain embedded JSON from the
+      // midtrans-client library — still useful, just noisy).
+      console.error(`${base} | raw error: ${err.message}`);
+    }
+  } catch {
+    // The logger itself must never throw.
   }
 }
 
