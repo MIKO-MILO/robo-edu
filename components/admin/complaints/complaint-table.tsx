@@ -92,7 +92,7 @@ export function ComplaintTable({
       pageSize={20}
       loading={isLoading}
       skeletonRows={5}
-      emptyMessage="Tidak ada klaim ditemukan. Coba ubah kata kunci pencarian atau filter status."
+      emptyMessage="Tidak ada klaim ditemukan. Coba ubah kata kunci pencarian atau filter yang diterapkan."
       footer={footer}
       renderRow={(complaint, displayNo) => (
         <AdminTableRow

@@ -2,78 +2,34 @@
 
 import React, { useCallback, useEffect, useState, Suspense, useTransition } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import Link from "next/link";
-import {
-  RefreshCcw,
-  AlertCircle,
-  Calendar,
-  User,
-  ExternalLink,
-} from "@/components/ui/icons";
+import { AlertCircle } from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { Pagination } from "@/components/ui/pagination";
-import { StatusBadge } from "@/components/admin/status-badge";
+import { AdminPageHeader } from "@/components/admin/ui";
+import { AdminSelect, type AdminSelectOption } from "@/components/admin/form/select";
+import { RefundTable, type RefundRow, type RefundMeta } from "@/components/admin/refunds/refund-table";
 
-// ── Types ──────────────────────────────────────────────────────────────────────
+// ── Constants ──────────────────────────────────────────────────────────────────
 
-interface RefundRow {
-  id: string;
-  order_id: string | null;
-  order_number: string | null;
-  customer: {
-    id: string;
-    name: string | null;
-    email: string | null;
-  } | null;
-  amount: number;
-  method: "MIDTRANS_API" | "MANUAL";
-  status: "PENDING" | "SUCCESS" | "FAILED";
-  proof_url: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
-interface RefundMeta {
-  current_page: number;
-  per_page: number;
-  total_pages: number;
-  total_count: number;
-  has_next_page: boolean;
-  has_prev_page: boolean;
-}
-
-// ── Helpers ────────────────────────────────────────────────────────────────────
-
-function formatDate(iso: string) {
-  return new Intl.DateTimeFormat("id-ID", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(iso));
-}
-
-function formatRupiah(amount: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
-
-const METHOD_LABELS: Record<string, string> = {
-  MIDTRANS_API: "Otomatis",
-  MANUAL: "Manual",
+const DEFAULT_META: RefundMeta = {
+  current_page: 1,
+  per_page: 20,
+  total_pages: 1,
+  total_count: 0,
+  has_next_page: false,
+  has_prev_page: false,
 };
 
-const STATUS_FILTER_OPTIONS = [
-  { value: "ALL", label: "Semua Status" },
+const STATUS_OPTIONS: AdminSelectOption[] = [
+  { value: "ALL",     label: "Semua Status" },
   { value: "PENDING", label: "Pending" },
   { value: "SUCCESS", label: "Sukses" },
-  { value: "FAILED", label: "Gagal" },
+  { value: "FAILED",  label: "Gagal" },
 ];
 
-const SKELETON_ROWS = 6;
+const SOFT_SHADOW = {
+  boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)",
+} as const;
 
 // ── Inner content ──────────────────────────────────────────────────────────────
 
@@ -87,14 +43,7 @@ function AdminRefundsContent() {
   const currentPage = Math.max(1, Number(searchParams.get("page") ?? "1"));
 
   const [rows, setRows] = useState<RefundRow[]>([]);
-  const [meta, setMeta] = useState<RefundMeta>({
-    current_page: 1,
-    per_page: 20,
-    total_pages: 1,
-    total_count: 0,
-    has_next_page: false,
-    has_prev_page: false,
-  });
+  const [meta, setMeta] = useState<RefundMeta>(DEFAULT_META);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -123,8 +72,6 @@ function AdminRefundsContent() {
     void fetchRefunds();
   }, [fetchRefunds]);
 
-  // ── URL param helpers ────────────────────────────────────────────────────────
-
   function handleStatusChange(status: string) {
     const params = new URLSearchParams(searchParams.toString());
     if (status !== "ALL") {
@@ -147,220 +94,61 @@ function AdminRefundsContent() {
   }
 
   return (
-    <div className="space-y-6 pt-1 pb-20 md:pb-24 max-h-[calc(100vh-6rem)] md:max-h-[calc(100vh-7rem)] lg:max-h-[calc(100vh-8rem)] overflow-y-auto [ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-body text-2xl font-extrabold text-foreground tracking-tight flex items-center gap-2.5">
-            <RefreshCcw className="size-6 text-primary" />
-            Manajemen Refund
-          </h1>
-          <p className="font-body text-xs md:text-sm text-muted-foreground mt-0.5">
-            Daftar semua pengajuan refund lintas pesanan.
-          </p>
-        </div>
-
-        {/* Total count pill */}
-        {!isLoading && (
-          <span className="bg-card text-foreground font-body font-semibold text-sm px-3.5 py-1 rounded-full border-2 border-foreground self-start sm:self-auto">
-            {meta.total_count} refund
-          </span>
-        )}
-      </div>
+    <div className="space-y-6">
+      {/* Header */}
+      <AdminPageHeader
+        title="Daftar Refund"
+        subtitle="Riwayat semua pengajuan refund lintas order."
+        action={
+          !isLoading && meta.total_count > 0 ? (
+            <span className="font-body font-semibold text-sm text-muted-foreground px-1">
+              {meta.total_count} refund
+            </span>
+          ) : undefined
+        }
+      />
 
       {/* Filter toolbar */}
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-2 bg-card border-2 border-foreground rounded-xl p-1 overflow-x-auto">
-          {STATUS_FILTER_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              onClick={() => handleStatusChange(opt.value)}
-              className={[
-                "px-3 py-1.5 rounded-lg text-xs font-body font-bold transition-colors whitespace-nowrap",
-                statusFilter === opt.value
-                  ? "bg-primary text-primary-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60",
-              ].join(" ")}
-            >
-              {opt.label}
-            </button>
-          ))}
+      <div
+        className="flex flex-wrap items-center gap-3 p-4 rounded-3xl bg-card"
+        style={SOFT_SHADOW}
+      >
+        <div className="w-44">
+          <AdminSelect
+            value={statusFilter}
+            onValueChange={handleStatusChange}
+            selectSize="sm"
+            options={STATUS_OPTIONS}
+          />
         </div>
       </div>
 
       {/* Error */}
       {error && (
-        <div className="flex items-center gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+        <div className="flex items-center gap-3 rounded-2xl border border-danger/20 bg-danger-bg/60 px-4 py-3 text-sm text-danger">
           <AlertCircle className="size-4 shrink-0" />
-          <span>{error}</span>
-          <button
+          <span className="flex-1 font-body">{error}</span>
+          <Button
+            type="button"
+            variant="outline"
+            size="xs"
             onClick={() => void fetchRefunds()}
-            className="ml-auto underline underline-offset-2 hover:no-underline"
+            className="rounded-xl border-danger/30 text-danger shrink-0"
           >
-            Coba lagi
-          </button>
+            Coba Lagi
+          </Button>
         </div>
       )}
 
       {/* Table */}
       {!error && (
-        <div className="bg-card rounded-2xl overflow-hidden shadow-xs">
-          <div className="overflow-x-auto [ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <table className="w-full text-left border-collapse font-body text-sm">
-              <thead>
-                <tr className="border-b border-border/20 bg-muted/40 text-xs font-body font-bold uppercase tracking-wider text-muted-foreground">
-                  <th className="py-3.5 px-4">Nomor Order</th>
-                  <th className="py-3.5 px-4">Customer</th>
-                  <th className="py-3.5 px-4">Nominal</th>
-                  <th className="py-3.5 px-4">Metode</th>
-                  <th className="py-3.5 px-4">Status</th>
-                  <th className="py-3.5 px-4">Tanggal</th>
-                  <th className="py-3.5 px-4 text-center">Aksi</th>
-                </tr>
-              </thead>
-
-              <tbody className="divide-y divide-border">
-                {/* Loading skeleton */}
-                {isLoading &&
-                  Array.from({ length: SKELETON_ROWS }).map((_, i) => (
-                    <tr key={`sk-${i}`}>
-                      {Array.from({ length: 7 }).map((_, j) => (
-                        <td key={j} className="py-3.5 px-4">
-                          <Skeleton className="h-4 w-full max-w-[120px] rounded-lg" />
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-
-                {/* Empty state */}
-                {!isLoading && rows.length === 0 && (
-                  <tr>
-                    <td colSpan={7} className="py-12 text-center text-muted-foreground">
-                      <div className="flex flex-col items-center gap-2">
-                        <RefreshCcw className="size-8 text-muted-foreground" />
-                        <p className="font-body font-semibold text-sm text-foreground">
-                          Tidak ada refund ditemukan
-                        </p>
-                        <p className="text-xs">Coba ubah filter status.</p>
-                      </div>
-                    </td>
-                  </tr>
-                )}
-
-                {/* Data rows */}
-                {!isLoading &&
-                  rows.map((row) => (
-                    <tr
-                      key={row.id}
-                      className="hover:bg-muted/30 transition-colors"
-                    >
-                      {/* Order number */}
-                      <td className="py-3.5 px-4">
-                        {row.order_id && row.order_number ? (
-                          <Link href={`/admin/orders/${row.order_id}`}>
-                            <span className="font-mono text-xs font-semibold text-primary hover:underline">
-                              #{row.order_number}
-                            </span>
-                          </Link>
-                        ) : (
-                          <span className="font-body text-xs text-muted-foreground">—</span>
-                        )}
-                      </td>
-
-                      {/* Customer */}
-                      <td className="py-3.5 px-4">
-                        {row.customer ? (
-                          <div>
-                            <div className="font-semibold text-foreground flex items-center gap-1.5 text-xs">
-                              <User className="size-3.5 text-muted-foreground shrink-0" />
-                              <span className="truncate max-w-[140px]">
-                                {row.customer.name ?? "—"}
-                              </span>
-                            </div>
-                            <div className="text-xs text-muted-foreground mt-0.5 truncate max-w-[160px]">
-                              {row.customer.email ?? "—"}
-                            </div>
-                          </div>
-                        ) : (
-                          <span className="font-body text-xs text-muted-foreground">—</span>
-                        )}
-                      </td>
-
-                      {/* Amount */}
-                      <td className="py-3.5 px-4">
-                        <span className="font-body font-semibold text-sm text-foreground">
-                          {formatRupiah(row.amount)}
-                        </span>
-                      </td>
-
-                      {/* Method badge */}
-                      <td className="py-3.5 px-4">
-                        <span
-                          className={[
-                            "inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-body font-bold border",
-                            row.method === "MIDTRANS_API"
-                              ? "bg-accent-soft-blue/60 text-foreground border-accent-soft-blue"
-                              : "bg-accent-orange/40 text-foreground border-accent-orange",
-                          ].join(" ")}
-                        >
-                          {METHOD_LABELS[row.method] ?? row.method}
-                        </span>
-                      </td>
-
-                      {/* Status */}
-                      <td className="py-3.5 px-4">
-                        <StatusBadge status={row.status} size="sm" />
-                      </td>
-
-                      {/* Date */}
-                      <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                          <Calendar className="size-3.5 shrink-0" />
-                          {formatDate(row.created_at)}
-                        </div>
-                      </td>
-
-                      {/* Action — link to order detail */}
-                      <td className="py-3.5 px-4 text-center">
-                        {row.order_id ? (
-                          <Link href={`/admin/orders/${row.order_id}`}>
-                            <Button
-
-                              type="button"
-                              variant="outline"
-                              size="xs"
-                              className="gap-1 rounded-xl"
-                            >
-                              <ExternalLink className="size-3.5" />
-                              <span>Detail Order</span>
-                            </Button>
-                          </Link>
-                        ) : (
-                          <span className="text-xs text-muted-foreground">—</span>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Pagination footer */}
-          {meta.total_pages > 1 && (
-            <div className="flex items-center justify-between px-4 py-3 border-t border-border bg-muted/20">
-              <p className="text-xs text-muted-foreground">
-                Menampilkan {rows.length} dari {meta.total_count} refund
-              </p>
-              <Pagination
-                currentPage={currentPage}
-                totalPages={meta.total_pages}
-                onPageChange={handlePageChange}
-              />
-            </div>
-          )}
-        </div>
+        <RefundTable
+          rows={rows}
+          meta={meta}
+          isLoading={isLoading}
+          page={currentPage}
+          onPageChange={handlePageChange}
+        />
       )}
     </div>
   );
@@ -374,11 +162,8 @@ export default function AdminRefundsPage() {
       fallback={
         <div className="space-y-4">
           <Skeleton className="h-10 w-64 rounded-xl" />
-          <div className="space-y-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-14 w-full rounded-xl" />
-            ))}
-          </div>
+          <Skeleton className="h-14 w-full rounded-3xl" />
+          <Skeleton className="h-96 w-full rounded-3xl" />
         </div>
       }
     >

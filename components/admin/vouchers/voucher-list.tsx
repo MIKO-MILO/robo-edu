@@ -14,7 +14,6 @@ import { Pagination } from "@/components/ui/pagination";
 import { ConfirmDeleteDialog } from "@/components/admin/confirm-delete-dialog";
 import {
   Trash2Icon,
-  TicketIcon,
   Pencil,
   Bookmark,
   BookmarkCheck,
@@ -108,14 +107,8 @@ export function VoucherList({
         columns={[...COLUMNS]}
         rows={data}
         loading={isLoading}
-        emptyMessage={
-          <div className="flex flex-col items-center gap-3 py-16">
-            <TicketIcon className="size-10 text-muted-foreground/40" />
-            <p className="font-body text-sm text-muted-foreground">
-              Belum ada voucher atau tidak ada yang cocok dengan filter.
-            </p>
-          </div>
-        }
+        emptyMessage="Belum ada voucher atau tidak ada yang cocok dengan filter."
+        
         page={page}
         pageSize={meta?.per_page ?? 10}
         renderRow={(voucher, displayNo) => {

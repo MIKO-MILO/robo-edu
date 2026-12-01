@@ -59,14 +59,8 @@ export function ProductTypeTable({
         loading={isLoading}
         page={page}
         pageSize={meta?.per_page ?? 10}
-        emptyMessage={
-          <div className="flex flex-col items-center gap-3 py-16">
-            <TagIcon className="size-10 text-muted-foreground/40" />
-            <p className="font-body text-sm text-muted-foreground">
-              Belum ada tipe produk atau tidak ada yang cocok dengan pencarian.
-            </p>
-          </div>
-        }
+        emptyMessage="Belum ada tipe produk atau tidak ada yang cocok dengan pencarian."
+        
         renderRow={(productType, displayNo) => {
           const menuItems: ActionMenuItem[] = [
             ...(onEdit

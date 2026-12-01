@@ -101,7 +101,7 @@ export function ResellerTable({
       rows={data}
       loading={isLoading}
       skeletonRows={5}
-      emptyMessage="Tidak ada member ditemukan. Coba ubah kata kunci pencarian."
+      emptyMessage="Tidak ada member ditemukan. Coba ubah kata kunci pencarian atau filter yang diterapkan."
       page={page}
       pageSize={pageSize}
       renderRow={(member, displayNo) => {

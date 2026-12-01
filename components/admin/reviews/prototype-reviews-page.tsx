@@ -449,7 +449,7 @@ export function ReviewsPrototypePage() {
                     <div className="flex flex-col items-center gap-2 text-muted-foreground">
                       <div className="p-3 rounded-2xl bg-muted/50"><Inbox className="size-7 stroke-[1.5]" /></div>
                       <p className="font-semibold text-foreground text-sm">Tidak ada ulasan ditemukan</p>
-                      <p className="text-xs">Coba ubah kata kunci atau filter yang diterapkan.</p>
+                      <p className="text-xs">Coba ubah kata kunci pencarian atau filter yang diterapkan.</p>
                     </div>
                   </td>
                 </tr>

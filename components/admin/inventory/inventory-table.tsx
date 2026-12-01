@@ -67,14 +67,8 @@ export function InventoryTable({
       skeletonRows={6}
       page={page}
       pageSize={meta?.per_page ?? 15}
-      emptyMessage={
-        <div className="flex flex-col items-center gap-3 py-16">
-          <PackageIcon className="size-10 text-muted-foreground/40" />
-          <p className="font-body text-sm text-muted-foreground">
-            Tidak ada varian produk yang ditemukan. Coba ubah filter pencarian.
-          </p>
-        </div>
-      }
+      emptyMessage="Tidak ada varian produk yang ditemukan. Coba ubah kata kunci pencarian atau filter yang diterapkan."
+        
       renderRow={(row, displayNo) => {
         const menuItems: ActionMenuItem[] = [
           ...(onAdjust

@@ -4,7 +4,18 @@
 
 **Blocked by:** 01, 02
 
-**Status:** ready-for-agent
+**Status:** done (implemented 2026-11-30)
+
+## Implementation Notes
+
+- Komponen `RefundTable` dibuat di `components/admin/refunds/refund-table.tsx`. Types `RefundRow` dan `RefundMeta` dipindah ke sana dan di-re-export (tidak lagi di-define inline di page).
+- Status refund (`PENDING`/`SUCCESS`/`FAILED`) di-map ke enum key yang dikenali `AdminStatusDotBadge` (`PENDING`→kuning, `COMPLETED`→hijau, `FAILED`→merah) dengan `customLabel` untuk teks tampilan.
+- Metode (`MIDTRANS_API`/`MANUAL`) dirender sebagai `MethodPill` lokal — bukan `AdminStatusDotBadge` karena bukan domain status enum.
+- `AdminActionMenu` berisi: "Lihat Order" (selalu jika `order_id` ada) + "Upload Bukti Transfer" (kondisional: hanya jika `method === MANUAL` dan `proof_url === null`).
+- Filter toolbar: tab-buttons lama diganti `AdminSelect` agar konsisten dengan halaman lain.
+- `page.tsx` kini hanya berisi: fetch logic, state, URL handler, dan komposisi komponen — tidak ada markup tabel.
+- `border-2 border-foreground`, `font-heading`, `neo-shadow`, `StatusBadge neo` semuanya hilang.
+
 
 ## Halaman (`app/(admin)/admin/refunds/page.tsx`)
 
@@ -38,10 +49,10 @@ Halaman ini tidak memiliki komponen tabel terpisah — tabel dirender inline di 
 
 ## Acceptance Criteria
 
-- [ ] Komponen `RefundTable` baru di `components/admin/refunds/refund-table.tsx` menggunakan `AdminTableShell`
-- [ ] Kolom No. ditambahkan
-- [ ] Badge status dot-pill untuk status refund dan metode
-- [ ] `AdminActionMenu` dengan item Lihat Order dan Upload Bukti (kondisional)
-- [ ] Halaman `/admin/refunds` memanggil `RefundTable` baru — tabel tidak lagi inline di page
-- [ ] Tidak ada `font-heading`, `neo-shadow`, `border-2 border-border` di halaman dan komponen refund
-- [ ] TypeScript tidak ada error baru
+- [x] Komponen `RefundTable` baru di `components/admin/refunds/refund-table.tsx` menggunakan `AdminTableShell`
+- [x] Kolom No. ditambahkan
+- [x] Badge status dot-pill untuk status refund dan metode
+- [x] `AdminActionMenu` dengan item Lihat Order dan Upload Bukti (kondisional)
+- [x] Halaman `/admin/refunds` memanggil `RefundTable` baru — tabel tidak lagi inline di page
+- [x] Tidak ada `font-heading`, `neo-shadow`, `border-2 border-border` di halaman dan komponen refund
+- [x] TypeScript tidak ada error baru

@@ -153,7 +153,7 @@ export function CustomerTable({
           pageSize={pageSize}
           loading={isLoading}
           skeletonRows={5}
-          emptyMessage="Tidak ada pelanggan ditemukan. Coba ubah kata kunci pencarian atau filter tipe pelanggan."
+          emptyMessage="Tidak ada pelanggan ditemukan. Coba ubah kata kunci pencarian atau filter yang diterapkan."
           footer={footer}
           renderRow={(customer, displayNo) => (
             <AdminTableRow
@@ -336,7 +336,7 @@ export function CustomerTable({
                 Tidak ada pelanggan ditemukan
               </p>
               <p className="text-xs text-muted-foreground font-body">
-                Coba ubah kata kunci pencarian atau filter tipe pelanggan.
+                Coba ubah kata kunci pencarian atau filter yang diterapkan.
               </p>
             </div>
           </div>

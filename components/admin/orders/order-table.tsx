@@ -131,7 +131,7 @@ export function OrderTable({
         pageSize={pageSize}
         loading={isLoading}
         skeletonRows={5}
-        emptyMessage="Tidak ada pesanan ditemukan. Coba ubah kata kunci pencarian atau filter status."
+        emptyMessage="Tidak ada pesanan ditemukan. Coba ubah kata kunci pencarian atau filter yang diterapkan."
         footer={footer}
         renderRow={(order, displayNo) => (
           <AdminTableRow

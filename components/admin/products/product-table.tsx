@@ -13,7 +13,6 @@ import {
 import { Pagination } from "@/components/ui/pagination";
 import {
   Trash2Icon,
-  PackageIcon,
   Pencil,
   CheckCircle2,
   Ban,
@@ -64,14 +63,8 @@ export function ProductTable({
         loading={isLoading}
         page={page}
         pageSize={meta?.per_page ?? 10}
-        emptyMessage={
-          <div className="flex flex-col items-center gap-3 py-16">
-            <PackageIcon className="size-10 text-muted-foreground/40" />
-            <p className="font-body text-sm text-muted-foreground">
-              Belum ada produk atau tidak ada yang cocok dengan filter.
-            </p>
-          </div>
-        }
+        emptyMessage="Belum ada produk atau tidak ada yang cocok dengan filter."
+        
         renderRow={(product, displayNo) => {
           // Build toggle-active menu item based on current status
           const isActive = product.status === "ACTIVE";
