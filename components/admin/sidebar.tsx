@@ -52,24 +52,29 @@ export interface NavItem {
 }
 
 const adminNavItems: NavItem[] = [
+  // ── Operasional harian ──────────────────────────────────────────────
   { title: "Dashboard",         href: "/admin/dashboard",        icon: <LayoutDashboard className="size-[18px]" />, roles: ["SUPERADMIN","ADMIN","ADMIN_SALES","ADMIN_LAPORAN"] },
-  { title: "Produk",            href: "/admin/products",         icon: <Package className="size-[18px]" />,        roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
-  { title: "Kategori",          href: "/admin/categories",       icon: <Layers className="size-[18px]" />,         roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
-  { title: "Tipe Produk",       href: "/admin/product-types",    icon: <Tag className="size-[18px]" />,            roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
-  { title: "Inventori",         href: "/admin/inventory",        icon: <Warehouse className="size-[18px]" />,      roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
   { title: "Pesanan",           href: "/admin/orders",           icon: <ShoppingCart className="size-[18px]" />,   roles: ["SUPERADMIN","ADMIN","ADMIN_SALES","ADMIN_LAPORAN"] },
-  { title: "Pelanggan",         href: "/admin/customers",        icon: <Users className="size-[18px]" />,          roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
-  { title: "Membership",        href: "/admin/membership",       icon: <Award className="size-[18px]" />,          roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
-  { title: "Voucher",           href: "/admin/vouchers",         icon: <Ticket className="size-[18px]" />,         roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
-  { title: "Ulasan",            href: "/admin/reviews",          icon: <Star className="size-[18px]" />,           roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
   { title: "Komplain",          href: "/admin/complaints",       icon: <MessageSquareWarning className="size-[18px]" />, roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
   { title: "Refund",            href: "/admin/refunds",          icon: <RefreshCcw className="size-[18px]" />,     roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
+  { title: "Pelanggan",         href: "/admin/customers",        icon: <Users className="size-[18px]" />,          roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
+  { title: "Membership",        href: "/admin/membership",       icon: <Award className="size-[18px]" />,          roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
+  // ── Katalog & Stok ──────────────────────────────────────────────────
+  { title: "Produk",            href: "/admin/products",         icon: <Package className="size-[18px]" />,        roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
+  { title: "Inventori",         href: "/admin/inventory",        icon: <Warehouse className="size-[18px]" />,      roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
+  { title: "Kategori",          href: "/admin/categories",       icon: <Layers className="size-[18px]" />,         roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
+  { title: "Tipe Produk",       href: "/admin/product-types",    icon: <Tag className="size-[18px]" />,            roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
+  // ── Marketing ───────────────────────────────────────────────────────
+  { title: "Ulasan",            href: "/admin/reviews",          icon: <Star className="size-[18px]" />,           roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
+  { title: "Voucher",           href: "/admin/vouchers",         icon: <Ticket className="size-[18px]" />,         roles: ["SUPERADMIN","ADMIN","ADMIN_SALES"] },
+  // ── Analitik & Konten ───────────────────────────────────────────────
   { title: "Laporan",           href: "/admin/reports",          icon: <FileBarChart className="size-[18px]" />,   roles: ["SUPERADMIN","ADMIN","ADMIN_LAPORAN"] },
+  { title: "Landing Page",      href: "/admin/landing-page",     icon: <LayoutTemplate className="size-[18px]" />, roles: ["SUPERADMIN","ADMIN"] },
+  // ── Konfigurasi ─────────────────────────────────────────────────────
   { title: "Pengaturan",        href: "/admin/settings",         icon: <Settings className="size-[18px]" />,       roles: ["SUPERADMIN","ADMIN"] },
-  { title: "Kontak",            href: "/admin/contact",          icon: <Phone className="size-[18px]" />,          roles: ["SUPERADMIN","ADMIN"] },
   { title: "Pembayaran",        href: "/admin/payment-settings", icon: <CreditCard className="size-[18px]" />,     roles: ["SUPERADMIN","ADMIN"] },
   { title: "Pengiriman",        href: "/admin/shipping-settings",icon: <Truck className="size-[18px]" />,          roles: ["SUPERADMIN","ADMIN"] },
-  { title: "Landing Page",      href: "/admin/landing-page",     icon: <LayoutTemplate className="size-[18px]" />, roles: ["SUPERADMIN","ADMIN"] },
+  { title: "Kontak",            href: "/admin/contact",          icon: <Phone className="size-[18px]" />,          roles: ["SUPERADMIN","ADMIN"] },
 ];
 
 // ─── Props ────────────────────────────────────────────────────────────────────
