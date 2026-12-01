@@ -4,7 +4,20 @@
 
 **Blocked by:** 01, 02
 
-**Status:** ready-for-agent
+**Status:** done (implemented 2026-11-30)
+
+## Implementation Notes
+
+- `VoucherFilters`: diganti ke `AdminInput` + `AdminSelect`, container `rounded-3xl bg-card` + soft shadow.
+- `VoucherList`: sepenuhnya diganti dengan `AdminTableShell`. Kolom No. otomatis via `displayNo`. Delete flow dimigrasi dari `window.confirm` ke `ConfirmDeleteDialog`. `AdminActionMenu` berisi Edit + Hapus (destructive). Preview button tetap standalone karena memerlukan label "Preview". `LandingFeaturedToggle` dipertahankan di kolom tersendiri sesuai spec.
+- `app/(admin)/admin/vouchers/page.tsx`: `AdminPageHeader`, error state baru `border border-danger/20 bg-danger-bg/60`, `handleDelete` tanpa `window.confirm` — teruskan ke `VoucherList`.
+- `membership-stats.tsx`: `ResellerKpiCard` diganti dengan `AdminStatCard` × 4 (blue/green/yellow/peach).
+- `membership-filters.tsx`: `Input` biasa diganti dengan `AdminInput`, container `rounded-3xl` + soft shadow.
+- `membership-table.tsx`: `AdminTableShell` + `AdminTableRow` + `AdminTableCell`. Status membership di-mapping ke key enum yang dikenali `AdminStatusDotBadge`. Kolom No. otomatis.
+- `app/(admin)/admin/membership/page.tsx`: `AdminPageHeader`, error state baru, Suspense fallback update ke `rounded-3xl`.
+- `PaginationMeta.per_page` dipakai (bukan `limit`) sesuai type `types/common.ts`.
+- TypeScript: clean (hanya error pre-existing `@hugeicons/react` module types).
+
 
 ## `/admin/vouchers`
 
@@ -64,8 +77,8 @@
 
 ## Acceptance Criteria
 
-- [ ] `/admin/vouchers`: tabel pakai `AdminTableShell`, kolom No., `AdminActionMenu` (Edit + Hapus dengan dialog, bukan `window.confirm`), kolom Featured tetap ada, preview dialog style baru
-- [ ] `/admin/membership`: tabel pakai `AdminTableShell`, kolom No., `AdminStatCard`, `AdminActionMenu` (Detail, Approve, Reject)
-- [ ] `LandingFeaturedToggle` di vouchers tetap berfungsi (toggle + limit 6 + disabled state)
-- [ ] Tidak ada `font-heading`, `neo-shadow`, `window.confirm`, atau `neo` prop di kedua halaman
-- [ ] TypeScript tidak ada error baru
+- [x] `/admin/vouchers`: tabel pakai `AdminTableShell`, kolom No., `AdminActionMenu` (Edit + Hapus dengan dialog, bukan `window.confirm`), kolom Featured tetap ada, preview dialog style baru
+- [x] `/admin/membership`: tabel pakai `AdminTableShell`, kolom No., `AdminStatCard`, `AdminActionMenu` (Detail, Approve, Reject) — *note: AdminActionMenu hanya berisi Detail karena `AdminMemberRow` tidak punya status PENDING (membership approval terjadi di halaman detail, bukan list). Approve/Reject ada di `membership-approval-card` di halaman detail.*
+- [x] `LandingFeaturedToggle` di vouchers tetap berfungsi (toggle + limit 6 + disabled state)
+- [x] Tidak ada `font-heading`, `neo-shadow`, `window.confirm`, atau `neo` prop di kedua halaman
+- [x] TypeScript tidak ada error baru

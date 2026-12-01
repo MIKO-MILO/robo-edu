@@ -4,6 +4,7 @@ import React, { Suspense, useTransition } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useVouchers, useDeleteVoucher } from "@/hooks/admin/vouchers";
 import { VoucherFilters, VoucherList } from "@/components/admin/vouchers";
+import { AdminPageHeader } from "@/components/admin/ui";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PlusIcon, AlertTriangleIcon } from "@/components/ui/icons";
@@ -16,10 +17,12 @@ function AdminVouchersContent() {
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
 
+  const currentPage = searchParams.get("page") ? Number(searchParams.get("page")) : 1;
+
   const filters: GetVouchersParams = {
     search: searchParams.get("search") || undefined,
     is_active: searchParams.get("is_active") || undefined,
-    page: searchParams.get("page") ? Number(searchParams.get("page")) : 1,
+    page: currentPage,
     limit: 10,
   };
 
@@ -46,9 +49,7 @@ function AdminVouchersContent() {
   };
 
   const handleDelete = async (id: UUID) => {
-    if (window.confirm("Apakah Anda yakin ingin menghapus voucher ini?")) {
-      await deleteMutation.mutateAsync(id);
-    }
+    await deleteMutation.mutateAsync(id);
   };
 
   const dataList = response?.data || [];
@@ -56,41 +57,40 @@ function AdminVouchersContent() {
 
   return (
     <div className="space-y-6">
-      {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-body text-2xl font-extrabold text-foreground tracking-tight">
-            Manajemen Voucher
-          </h1>
-          <p className="font-body text-xs md:text-sm text-muted-foreground mt-0.5">
-            Kelola data voucher diskon, tipe potongan, dan limit penggunaan.
-          </p>
-        </div>
+      {/* Header */}
+      <AdminPageHeader
+        title="Manajemen Voucher"
+        subtitle="Kelola data voucher diskon, tipe potongan, dan limit penggunaan."
+        action={
+          <Button
+            type="button"
+            variant="primary"
+            size="default"
+            onClick={() => router.push("/admin/vouchers/create")}
+          >
+            <PlusIcon className="size-4" />
+            <span>Tambah Voucher</span>
+          </Button>
+        }
+      />
 
-        <Button
-
-          type="button"
-          variant="primary"
-          size="default"
-
-          onClick={() => router.push("/admin/vouchers/create")}
-        >
-          <PlusIcon className="size-4" />
-          <span>Tambah Voucher</span>
-        </Button>
-      </div>
-
-      {/* Filters Bar */}
+      {/* Filters */}
       <VoucherFilters filters={filters} onChange={handleFilterChange} />
 
       {/* Error State */}
       {isError && (
-        <div className="flex items-center gap-3 p-4 rounded-2xl bg-danger-bg text-danger">
+        <div className="flex items-center gap-3 p-4 rounded-2xl border border-danger/20 bg-danger-bg/60 text-danger">
           <AlertTriangleIcon className="size-5 shrink-0" />
-          <div className="flex-1 text-xs md:text-sm font-medium">
+          <div className="flex-1 text-xs md:text-sm font-medium font-body">
             Gagal memuat data voucher: {error instanceof Error ? error.message : "Terjadi kesalahan server"}
           </div>
-          <Button type="button" variant="outline" size="xs" onClick={() => refetch()}>
+          <Button
+            type="button"
+            variant="outline"
+            size="xs"
+            onClick={() => refetch()}
+            className="rounded-xl border-danger/30 text-danger"
+          >
             Coba Lagi
           </Button>
         </div>
@@ -101,6 +101,7 @@ function AdminVouchersContent() {
         data={dataList}
         isLoading={isLoading || isPending}
         meta={meta}
+        page={currentPage}
         onPageChange={handlePageChange}
         onEdit={handleEdit}
         onDelete={handleDelete}

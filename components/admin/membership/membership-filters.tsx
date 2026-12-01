@@ -1,15 +1,8 @@
 ﻿"use client";
 
 import * as React from "react";
-import { SearchIcon, Filter } from "@/components/ui/icons";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { SearchIcon } from "@/components/ui/icons";
+import { AdminInput } from "@/components/admin/form/input";
 import { cn } from "@/lib/utils";
 import { RESELLER_STATUS_TABS } from "./membership-list-types";
 
@@ -19,13 +12,13 @@ export interface ResellerFiltersProps {
   onSearchChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onStatusFilterChange: (status: string) => void;
   className?: string;
-  /** Set true to hide the status filter tabs/select (e.g. when API doesn't support status filtering) */
   hideStatusFilter?: boolean;
 }
 
-/**
- * Molecule — toolbar pencarian + tab filter status.
- */
+const SOFT_SHADOW = {
+  boxShadow: "0 1px 8px rgba(61,41,0,0.07), 0 4px 20px rgba(61,41,0,0.04)",
+} as const;
+
 export function ResellerFilters({
   searchQuery,
   statusFilter,
@@ -37,59 +30,36 @@ export function ResellerFilters({
   return (
     <div
       className={cn(
-        "flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-card p-3 rounded-2xl border border-border",
+        "flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-card p-4 rounded-3xl",
         className,
       )}
+      style={SOFT_SHADOW}
     >
-      {/* Search Input */}
-      <div className="flex flex-1 items-center gap-2 max-w-xl">
-        <div className="relative flex-1">
-          <SearchIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
-          <Input
-            type="search"
-            placeholder="Cari nama, email, atau no. telepon..."
-            defaultValue={searchQuery}
-            onChange={onSearchChange}
-            className="pl-10 h-10 rounded-xl"
-          />
-        </div>
-
-        {/* Status Filter Mobile (Select) — visible hanya di mobile */}
-        {!hideStatusFilter && (
-          <div className="w-40 shrink-0 lg:hidden">
-            <Select
-              value={statusFilter}
-              onValueChange={(val) => onStatusFilterChange(val ?? "ALL")}
-            >
-              <SelectTrigger className="h-10 rounded-xl text-xs font-semibold">
-                <Filter className="size-3.5 mr-1.5 text-muted-foreground" />
-                <SelectValue placeholder="Status" />
-              </SelectTrigger>
-              <SelectContent className="rounded-xl">
-                {RESELLER_STATUS_TABS.map((tab) => (
-                  <SelectItem key={tab.key} value={tab.key}>
-                    {tab.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        )}
+      {/* Search */}
+      <div className="flex-1 max-w-xl">
+        <AdminInput
+          type="search"
+          placeholder="Cari nama, email, atau no. telepon..."
+          defaultValue={searchQuery}
+          onChange={onSearchChange}
+          inputSize="sm"
+          leftIcon={<SearchIcon />}
+        />
       </div>
 
-      {/* Status Tabs — visible di lg+ */}
+      {/* Status Tabs — desktop */}
       {!hideStatusFilter && (
-        <div className="hidden lg:flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 flex-wrap">
           {RESELLER_STATUS_TABS.map((tab) => (
             <button
               key={tab.key}
               type="button"
               onClick={() => onStatusFilterChange(tab.key)}
               className={cn(
-                "px-3 py-1.5 rounded-xl text-xs font-body font-bold transition-all whitespace-nowrap cursor-pointer",
+                "px-3 py-1.5 rounded-xl text-xs font-body font-semibold transition-all whitespace-nowrap cursor-pointer",
                 statusFilter === tab.key
-                  ? "bg-primary text-primary-100 border border-foreground shadow-xs"
-                  : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground",
+                  ? "bg-primary text-primary-100"
+                  : "bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground",
               )}
             >
               {tab.label}
