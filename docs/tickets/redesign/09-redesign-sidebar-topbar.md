@@ -4,7 +4,15 @@
 
 **Blocked by:** 01, 02
 
-**Status:** ready-for-agent
+**Status:** done (implemented 2026-11-30)
+
+## Implementation Notes
+
+- **Sidebar** — 3 targeted changes: (1) active nav item `border border-border` → `shadow-sm`; (2) collapse toggle `border-border` → `border-border/30`; (3) user footer trigger `border border-border` → `border border-border/20`. Removed unused `StatusBadge` import.
+- **TopBar** — 4 changes: (1) container `bg-card/90 backdrop-blur-md border-b border-border` → `bg-background border-b border-border/20`; (2) mobile menu button `rounded-2xl border border-border bg-background` → `rounded-xl border border-border/30 bg-card`; (3) notification button `bg-muted/60` → `bg-muted/40`; (4) role badge `StatusBadge status="ACTIVE" neo` → simple `<span>` pill `bg-muted text-muted-foreground`, removed `StatusBadge` import.
+- **SearchBar** — already clean; no `font-heading` present. No changes needed.
+- CSS variables `--sidebar: #F3EFE4` sudah ditangani Ticket 01. Sidebar background krem sudah konsisten.
+
 
 ## Sidebar (`components/admin/sidebar.tsx`)
 
@@ -62,10 +70,10 @@
 
 ## Acceptance Criteria
 
-- [ ] Sidebar: nav item aktif tanpa `border border-border` lama, font-body throughout
-- [ ] Sidebar background krem konsisten (dari CSS vars tiket 01)
-- [ ] TopBar: solid background krem, tanpa glassmorphism
-- [ ] TopBar role badge menggunakan style baru (tanpa `neo`)
-- [ ] Tidak ada `font-heading` di sidebar, topbar, dan search bar
-- [ ] Semua link navigasi dan dropdown tetap berfungsi
-- [ ] TypeScript tidak ada error baru
+- [x] Sidebar: nav item aktif tanpa `border border-border` lama, font-body throughout
+- [x] Sidebar background krem konsisten (dari CSS vars tiket 01)
+- [x] TopBar: solid background krem, tanpa glassmorphism
+- [x] TopBar role badge menggunakan style baru (tanpa `neo`)
+- [x] Tidak ada `font-heading` di sidebar, topbar, dan search bar
+- [x] Semua link navigasi dan dropdown tetap berfungsi
+- [x] TypeScript tidak ada error baru
