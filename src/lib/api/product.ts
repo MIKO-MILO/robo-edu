@@ -1,3 +1,4 @@
+import { headers as nextHeaders } from "next/headers";
 import type { Product, ProductResponse } from "@/types/product";
 
 export type ProductQuery = {
@@ -55,9 +56,24 @@ export async function getProducts(
     : "";
   // Strip trailing slash so the path concat never produces double slashes.
   const baseUrl = rawBase.replace(/\/+$/, "");
+
+  // Forward the session cookie on server-side fetches so the API route can
+  // gate member-only fields (price.member_min / price.member_max) correctly.
+  let cookieHeader: string | undefined;
+  if (isServer) {
+    try {
+      const incomingHeaders = await nextHeaders();
+      cookieHeader = incomingHeaders.get("cookie") ?? undefined;
+    } catch {
+      // nextHeaders() throws outside a request context (e.g. during build).
+      // Silently ignore — member prices will just be null.
+    }
+  }
+
   const response = await fetch(`${baseUrl}/api/product${query ? `?${query}` : ""}`, {
     method: "GET",
     cache: "no-store",
+    headers: cookieHeader ? { cookie: cookieHeader } : undefined,
   });
 
   if (!response.ok) {
