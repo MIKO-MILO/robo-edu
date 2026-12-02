@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { eq, max, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { db } from "@/src/db";
 import { products, productImages } from "@/src/db/schema";
@@ -70,7 +70,17 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     .where(eq(productImages.productId, productId));
 
   const existingCount = Number(countResult?.count ?? 0);
-  const isPrimary = existingCount === 0;
+  // Every new upload becomes the primary image — it replaces whatever was
+  // shown before. The admin can demote it via "Jadikan Utama" on another image.
+  const isPrimary = true;
+
+  // Unset primary on all existing images before inserting the new one.
+  if (existingCount > 0) {
+    await db
+      .update(productImages)
+      .set({ isPrimary: false, updatedAt: new Date() })
+      .where(eq(productImages.productId, productId));
+  }
 
   // Cari sort_order tertinggi
   const [maxOrder] = await db
