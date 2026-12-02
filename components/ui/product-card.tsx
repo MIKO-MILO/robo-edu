@@ -14,6 +14,13 @@ export interface ProductCardProps {
   slug?: string;
   name: string;
   price: string;
+  /**
+   * Formatted member price string (e.g. "Rp40.000" or "Rp40.000 – Rp45.000").
+   * When provided, rendered below the regular price with a "Harga Member" badge.
+   * Non-members never receive this prop (the catalog page only passes it when
+   * the API returns a non-null `price.member_min`).
+   */
+  memberPrice?: string;
   rating?: number;
   reviewCount?: string;
   imageUrl: string;
@@ -29,6 +36,7 @@ export function ProductCard({
   slug,
   name,
   price,
+  memberPrice,
   rating = 5.0,
   imageUrl,
   bgColorClass = "bg-accent-blue/40",
@@ -119,17 +127,35 @@ export function ProductCard({
 
         {/* Price + Cart */}
         <div className="flex items-center justify-between">
-          <span
-            className={cn(
-              "font-heading font-bold text-base",
-              outOfStock ? "text-muted-foreground" : "text-foreground",
+          <div className="flex flex-col gap-0.5">
+            <span
+              className={cn(
+                "font-heading font-bold text-base",
+                outOfStock ? "text-muted-foreground" : "text-foreground",
+              )}
+            >
+              {price}
+            </span>
+
+            {memberPrice && (
+              <div className="flex items-center gap-1.5">
+                <span className="font-heading font-bold text-sm text-primary-600">
+                  {memberPrice}
+                </span>
+                <span
+                  className={cn(
+                    "inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-bold leading-none whitespace-nowrap",
+                    "bg-accent-yellow text-secondary border border-secondary/20",
+                  )}
+                >
+                  Harga Member
+                </span>
+              </div>
             )}
-          >
-            {price}
-          </span>
+          </div>
 
           {/* Cart */}
-          <div onClick={(e) => e.stopPropagation()} className="mr-1">
+          <div onClick={(e) => e.stopPropagation()} className="mr-1 self-start">
             <Button
               type="button"
               variant="default"

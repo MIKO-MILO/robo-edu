@@ -19,6 +19,19 @@ function formatPrice(price: number): string {
   }).format(price);
 }
 
+/**
+ * Format member price range.
+ * Returns "Rp40.000" when min === max, or "Rp40.000 – Rp45.000" otherwise.
+ */
+function formatMemberPrice(
+  memberMin: number | null,
+  memberMax: number | null,
+): string | undefined {
+  if (!memberMin) return undefined;
+  if (!memberMax || memberMin === memberMax) return formatPrice(memberMin);
+  return `${formatPrice(memberMin)} – ${formatPrice(memberMax)}`;
+}
+
 /** Format review count ke string tampilan. */
 function formatReviewCount(count: number | null): string {
   if (!count) return "Belum ada ulasan";
@@ -105,6 +118,10 @@ export default async function ProductsPage(props: ProductsPageProps) {
                       name={product.name}
                       price={formatPrice(product.price.min || 0)}
                       priceRaw={product.price.min || 0}
+                      memberPrice={formatMemberPrice(
+                        product.price.member_min,
+                        product.price.member_max,
+                      )}
                       rating={product.rating_avg ?? 0}
                       reviewCount={formatReviewCount(product.review_count)}
                       imageUrl={product.image ?? "/images/placeholder-product.jpg"}

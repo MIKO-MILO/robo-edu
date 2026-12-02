@@ -20,8 +20,11 @@ export type Product = {
   image: string | null;
 
   price: {
-    min: number;
-    max: number;
+    min: number | null;
+    max: number | null;
+    /** Non-null only when the authenticated user is an active MEMBER. */
+    member_min: number | null;
+    member_max: number | null;
   };
 
   stock: number;
