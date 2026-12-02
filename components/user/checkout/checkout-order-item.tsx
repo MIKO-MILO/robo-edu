@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Package } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import type { CartItemDetail } from "@/types/cart";
 import type { MembershipStatus } from "@/types/enums";
@@ -34,8 +33,8 @@ export function CheckoutOrderItem({
   const isMember = membershipStatus === "MEMBER";
   const thumbnailBg = "bg-accent-pink/40";
 
-  // Track whether the image failed to load so we can fall back to the icon.
-  const [imgError, setImgError] = useState(false);
+  const PLACEHOLDER = "/images/placeholder-product.jpg";
+  const [imgSrc, setImgSrc] = useState(item.image_url || PLACEHOLDER);
 
   return (
     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-3.5 rounded-xl bg-card hover:bg-muted/20 transition-all shadow-xs">
@@ -48,19 +47,14 @@ export function CheckoutOrderItem({
             thumbnailBg
           )}
         >
-          {item.image_url && !imgError ? (
-            <Image
-              src={item.image_url}
-              alt={item.product_name}
-              width={80}
-              height={80}
-              className="w-full h-full object-contain"
-              onError={() => setImgError(true)}
-              unoptimized
-            />
-          ) : (
-            <Package className="w-10 h-10 text-foreground/40" />
-          )}
+          <Image
+            src={imgSrc}
+            alt={item.product_name}
+            width={80}
+            height={80}
+            className="w-full h-full object-contain"
+            onError={() => setImgSrc(PLACEHOLDER)}
+          />
         </div>
 
         {/* Product Info */}
