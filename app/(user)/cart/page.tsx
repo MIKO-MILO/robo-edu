@@ -313,6 +313,11 @@ export default function CartPage() {
                             >
                               {formatPrice(item.price)}
                             </span>
+                            {item.is_member_price && !isOOS && (
+                              <span className="px-2 py-0.5 text-[10px] font-black rounded bg-accent-yellow text-foreground inline-block shadow-xs flex-shrink-0">
+                                Harga Member
+                              </span>
+                            )}
                           </p>
 
                           {/* Remove Action */}

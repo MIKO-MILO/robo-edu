@@ -4,10 +4,10 @@
 
 **Blocked by:** None (dapat dimulai langsung)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Item di cart yang `is_member_price === true` menampilkan badge/label "Harga Member" di samping harga
-- [ ] Item yang menggunakan harga normal tidak menampilkan badge tersebut
-- [ ] Badge muncul secara konsisten di semua tampilan item (tabel desktop maupun tampilan mobile jika berbeda)
-- [ ] Subtotal per item dan total cart tidak berubah — harga sudah benar dari API, hanya perlu label visual
-- [ ] Tampilan konsisten dengan design system yang sudah ada
+- [x] Item di cart yang `is_member_price === true` menampilkan badge/label "Harga Member" di samping harga
+- [x] Item yang menggunakan harga normal tidak menampilkan badge tersebut
+- [x] Badge muncul secara konsisten di semua tampilan item (tabel desktop maupun tampilan mobile jika berbeda)
+- [x] Subtotal per item dan total cart tidak berubah — harga sudah benar dari API, hanya perlu label visual
+- [x] Tampilan konsisten dengan design system yang sudah ada

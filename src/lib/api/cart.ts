@@ -10,6 +10,7 @@ export interface CartItemDto {
   stock: number;
   imageUrl: string;
   subtotal: number;
+  is_member_price: boolean;
 }
 
 export interface CartResponseData {
