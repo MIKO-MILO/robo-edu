@@ -42,6 +42,12 @@ export interface CheckoutValidationInput {
   payment: CheckoutPaymentState | null;
   /** Number of cart items currently displayed on the page */
   itemCount: number;
+  /** When true, senderName and senderPhone are required. */
+  isDropship?: boolean;
+  /** Nama pengirim untuk pesanan dropship. Required when isDropship === true. */
+  senderName?: string;
+  /** Nomor telepon pengirim untuk pesanan dropship. Required when isDropship === true. */
+  senderPhone?: string;
 }
 
 // ── Validation ───────────────────────────────────────────────────────────────
@@ -84,6 +90,15 @@ export function validateCheckoutState(
     errors.push("Nomor HP OVO wajib diisi untuk pembayaran OVO.");
   }
 
+  if (state.isDropship === true) {
+    if (!(state.senderName ?? "").trim()) {
+      errors.push("Nama pengirim wajib diisi untuk pesanan dropship.");
+    }
+    if (!(state.senderPhone ?? "").trim()) {
+      errors.push("Nomor telepon pengirim wajib diisi untuk pesanan dropship.");
+    }
+  }
+
   if (state.itemCount <= 0) {
     errors.push("Tidak ada item yang di-checkout. Kembali ke keranjang.");
   }
@@ -101,6 +116,12 @@ export interface BuildCheckoutBodyInput {
   notes?: string;
   /** Cart item IDs selected for this order; undefined = all items */
   itemIds?: string[];
+  /** When true, senderName and senderPhone are included in the payload. */
+  isDropship?: boolean;
+  /** Nama pengirim untuk pesanan dropship. Required when isDropship === true. */
+  senderName?: string;
+  /** Nomor telepon pengirim untuk pesanan dropship. Required when isDropship === true. */
+  senderPhone?: string;
 }
 
 /**
@@ -118,6 +139,9 @@ export function buildCheckoutRequestBody(
     shipping: input.shipping,
     payment: input.payment,
     itemCount: 1, // item presence is the caller's responsibility
+    isDropship: input.isDropship,
+    senderName: input.senderName,
+    senderPhone: input.senderPhone,
   });
   if (validation.length > 0) {
     throw new Error(
@@ -137,6 +161,15 @@ export function buildCheckoutRequestBody(
   if (input.payment.channel === "ovo") {
     const phone = (input.payment.ovoPhone ?? "").trim();
     if (phone) body.ovoPhone = phone;
+  }
+
+  // Dropship fields — only included when isDropship is explicitly true
+  if (input.isDropship === true) {
+    body.isDropship = true;
+    const senderName = (input.senderName ?? "").trim();
+    if (senderName) body.senderName = senderName;
+    const senderPhone = (input.senderPhone ?? "").trim();
+    if (senderPhone) body.senderPhone = senderPhone;
   }
 
   // Optional fields — included only when non-empty

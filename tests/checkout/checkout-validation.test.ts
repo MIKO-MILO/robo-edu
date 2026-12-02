@@ -286,6 +286,160 @@ describe("buildCheckoutRequestBody()", () => {
   });
 });
 
+// ── Dropship — validateCheckoutState ─────────────────────────────────────────
+
+describe("validateCheckoutState() — dropship", () => {
+  it("returns no errors when isDropship is not set (default non-dropship)", () => {
+    expect(validateCheckoutState(fullValidState())).toEqual([]);
+  });
+
+  it("returns no errors when isDropship is false (explicit non-dropship)", () => {
+    expect(
+      validateCheckoutState({ ...fullValidState(), isDropship: false }),
+    ).toEqual([]);
+  });
+
+  it("returns no errors when isDropship is true with both sender fields filled", () => {
+    expect(
+      validateCheckoutState({
+        ...fullValidState(),
+        isDropship: true,
+        senderName: "Andi",
+        senderPhone: "08123456789",
+      }),
+    ).toEqual([]);
+  });
+
+  it("returns a senderName error when isDropship is true but senderName is missing", () => {
+    const errors = validateCheckoutState({
+      ...fullValidState(),
+      isDropship: true,
+      senderPhone: "08123456789",
+    });
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("Nama pengirim");
+  });
+
+  it("returns a senderName error when senderName is blank whitespace", () => {
+    const errors = validateCheckoutState({
+      ...fullValidState(),
+      isDropship: true,
+      senderName: "   ",
+      senderPhone: "08123456789",
+    });
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("Nama pengirim");
+  });
+
+  it("returns a senderPhone error when isDropship is true but senderPhone is missing", () => {
+    const errors = validateCheckoutState({
+      ...fullValidState(),
+      isDropship: true,
+      senderName: "Andi",
+    });
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("telepon pengirim");
+  });
+
+  it("returns a senderPhone error when senderPhone is blank whitespace", () => {
+    const errors = validateCheckoutState({
+      ...fullValidState(),
+      isDropship: true,
+      senderName: "Andi",
+      senderPhone: "  ",
+    });
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("telepon pengirim");
+  });
+
+  it("returns both sender errors when both fields are missing", () => {
+    const errors = validateCheckoutState({
+      ...fullValidState(),
+      isDropship: true,
+    });
+    expect(errors).toHaveLength(2);
+    expect(errors[0]).toContain("Nama pengirim");
+    expect(errors[1]).toContain("telepon pengirim");
+  });
+
+  it("does not add dropship errors when isDropship is false even if sender fields are absent", () => {
+    const errors = validateCheckoutState({
+      ...fullValidState(),
+      isDropship: false,
+      senderName: undefined,
+      senderPhone: undefined,
+    });
+    expect(errors).toEqual([]);
+  });
+});
+
+// ── Dropship — buildCheckoutRequestBody ──────────────────────────────────────
+
+describe("buildCheckoutRequestBody() — dropship", () => {
+  it("omits isDropship, senderName, senderPhone when isDropship is not set", () => {
+    const body = buildCheckoutRequestBody({
+      addressId: "addr-1",
+      shipping: validShipping,
+      payment: validPayment,
+    });
+    expect(body).not.toHaveProperty("isDropship");
+    expect(body).not.toHaveProperty("senderName");
+    expect(body).not.toHaveProperty("senderPhone");
+  });
+
+  it("omits dropship fields when isDropship is false", () => {
+    const body = buildCheckoutRequestBody({
+      addressId: "addr-1",
+      shipping: validShipping,
+      payment: validPayment,
+      isDropship: false,
+    });
+    expect(body).not.toHaveProperty("isDropship");
+    expect(body).not.toHaveProperty("senderName");
+    expect(body).not.toHaveProperty("senderPhone");
+  });
+
+  it("includes isDropship, senderName, senderPhone (trimmed) when isDropship is true", () => {
+    const body = buildCheckoutRequestBody({
+      addressId: "addr-1",
+      shipping: validShipping,
+      payment: validPayment,
+      isDropship: true,
+      senderName: "  Andi  ",
+      senderPhone: " 08123456789 ",
+    });
+    expect(body.isDropship).toBe(true);
+    expect(body.senderName).toBe("Andi");
+    expect(body.senderPhone).toBe("08123456789");
+  });
+
+  it("THROWS when isDropship is true but senderName is blank", () => {
+    expect(() =>
+      buildCheckoutRequestBody({
+        addressId: "addr-1",
+        shipping: validShipping,
+        payment: validPayment,
+        isDropship: true,
+        senderName: "  ",
+        senderPhone: "08123456789",
+      }),
+    ).toThrow(/Nama pengirim/);
+  });
+
+  it("THROWS when isDropship is true but senderPhone is blank", () => {
+    expect(() =>
+      buildCheckoutRequestBody({
+        addressId: "addr-1",
+        shipping: validShipping,
+        payment: validPayment,
+        isDropship: true,
+        senderName: "Andi",
+        senderPhone: "",
+      }),
+    ).toThrow(/telepon pengirim/);
+  });
+});
+
 // ── newIdempotencyKey ─────────────────────────────────────────────────────────
 
 describe("newIdempotencyKey()", () => {
