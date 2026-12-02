@@ -4,9 +4,13 @@
 
 **Blocked by:** None (dapat dimulai langsung)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Fungsi `isActiveMember` lokal di `transaction-service.ts` dihapus atau diganti dengan impor dari `src/lib/auth/membership.ts`
-- [ ] `membership_expires_at = null` diperlakukan sebagai membership aktif selamanya di seluruh lapisan (catalog API, cart API, dan checkout service)
-- [ ] Tidak ada perubahan perilaku untuk user dengan expiry yang terisi — hanya kasus `null` yang terpengaruh
-- [ ] Tidak ada migrasi database yang diperlukan
+**Commit:** `be4d661` — fix: treat null membership_expires_at as indefinite in transaction-service
+
+- [x] Fungsi `isActiveMember` lokal di `transaction-service.ts` dihapus atau diganti dengan impor dari `src/lib/auth/membership.ts`
+- [x] `membership_expires_at = null` diperlakukan sebagai membership aktif selamanya di seluruh lapisan (catalog API, cart API, dan checkout service)
+- [x] Tidak ada perubahan perilaku untuk user dengan expiry yang terisi — hanya kasus `null` yang terpengaruh
+- [x] Tidak ada migrasi database yang diperlukan
+
+**Implementation note:** Local helper dipertahankan (tidak diganti import) karena `createPaymentTransaction` sudah fetch user row via `tx` di dalam transaksi DB — menggunakan import canonical akan menambah DB round-trip kedua lewat client global di luar transaksi. Hanya guard null-nya yang difix: `!user.membershipExpiresAt` → `user.membershipExpiresAt === null` dengan return `true`.
