@@ -4,13 +4,13 @@
 
 **Blocked by:** `frontend/45` — checkout dropship validation & payload
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Toggle "Kirim sebagai Dropship" muncul di checkout hanya untuk user dengan `membershipStatus === 'MEMBER'`
-- [ ] Saat toggle diaktifkan, form input nama pengirim dan nomor telepon pengirim ditampilkan (keduanya wajib diisi)
-- [ ] Saat toggle diaktifkan, judul/label seksi alamat pengiriman berubah menjadi "Alamat Pembeli Akhir"
-- [ ] Saat toggle dinonaktifkan, form pengirim hilang dan label alamat kembali normal
-- [ ] Tombol submit tetap disabled selama toggle aktif tapi nama pengirim atau telepon pengirim belum diisi
-- [ ] Saat submit, field `isDropship`, `senderName`, `senderPhone` dikirim ke `POST /api/checkout/midtrans` melalui `buildCheckoutRequestBody`
-- [ ] Order yang berhasil dibuat memiliki `is_dropship = true` dan data pengirim tersimpan — dapat diverifikasi dari response atau dari detail order
-- [ ] Non-member tidak melihat toggle maupun form pengirim dalam kondisi apapun
+- [x] Toggle "Kirim sebagai Dropship" muncul di checkout hanya untuk user dengan `membershipStatus === 'MEMBER'`
+- [x] Saat toggle diaktifkan, form input nama pengirim dan nomor telepon pengirim ditampilkan (keduanya wajib diisi)
+- [x] Saat toggle diaktifkan, judul/label seksi alamat pengiriman berubah menjadi "Alamat Pembeli Akhir"
+- [x] Saat toggle dinonaktifkan, form pengirim hilang dan label alamat kembali normal
+- [x] Tombol submit tetap disabled selama toggle aktif tapi nama pengirim atau telepon pengirim belum diisi
+- [x] Saat submit, field `isDropship`, `senderName`, `senderPhone` dikirim ke `POST /api/checkout/midtrans` melalui `buildCheckoutRequestBody`
+- [x] Order yang berhasil dibuat memiliki `is_dropship = true` dan data pengirim tersimpan — dapat diverifikasi dari response atau dari detail order
+- [x] Non-member tidak melihat toggle maupun form pengirim dalam kondisi apapun

@@ -4,11 +4,11 @@
 
 **Blocked by:** `backend/31` — fix isActiveMember null-expiry (agar member dengan null expiry tidak silently gagal saat checkout dropship)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `BuildCheckoutBodyInput` diperluas dengan field opsional: `isDropship?: boolean`, `senderName?: string`, `senderPhone?: string`
-- [ ] `buildCheckoutRequestBody` menyertakan `isDropship`, `senderName`, `senderPhone` ke body output ketika `isDropship === true`
-- [ ] `CheckoutValidationInput` diperluas dengan field opsional yang sesuai
-- [ ] `validateCheckoutState` mengembalikan error ketika `isDropship === true` tapi `senderName` atau `senderPhone` kosong
-- [ ] Ketika `isDropship` tidak diset atau `false`, perilaku validasi dan builder tidak berubah (backward-compatible)
-- [ ] Semua fungsi tetap pure (tidak ada side effect, tidak ada network call) sehingga tetap bisa diuji di environment node-only
+- [x] `BuildCheckoutBodyInput` diperluas dengan field opsional: `isDropship?: boolean`, `senderName?: string`, `senderPhone?: string`
+- [x] `buildCheckoutRequestBody` menyertakan `isDropship`, `senderName`, `senderPhone` ke body output ketika `isDropship === true`
+- [x] `CheckoutValidationInput` diperluas dengan field opsional yang sesuai
+- [x] `validateCheckoutState` mengembalikan error ketika `isDropship === true` tapi `senderName` atau `senderPhone` kosong
+- [x] Ketika `isDropship` tidak diset atau `false`, perilaku validasi dan builder tidak berubah (backward-compatible)
+- [x] Semua fungsi tetap pure (tidak ada side effect, tidak ada network call) sehingga tetap bisa diuji di environment node-only

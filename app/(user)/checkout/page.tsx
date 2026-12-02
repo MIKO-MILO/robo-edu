@@ -3,8 +3,9 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, MapPin, Package, Truck, FileText, Info, Loader2, AlertCircle } from "@/components/ui/icons";
+import { ArrowLeft, MapPin, Package, Truck, FileText, Info, Loader2, AlertCircle, User, Phone } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
+import { AdminToggleSwitch as ToggleSwitch } from "@/components/ui/toggle-switch";
 
 import { CheckoutSectionHeader } from "@/components/user/checkout/checkout-section-header";
 import { CheckoutAddressCard, CheckoutAddressEmpty } from "@/components/user/checkout/checkout-address-card";
@@ -129,6 +130,13 @@ export default function CheckoutPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [selectedPayment, setSelectedPayment] = useState<SelectedPayment | null>(null);
+
+  // ── Dropship state (ticket frontend/46) ────────────────────────────────
+  // Toggle dan form pengirim hanya relevan untuk MEMBER aktif; non-member
+  // tidak pernah melihat UI ini (isMember guard di render).
+  const [isDropship, setIsDropship] = useState(false);
+  const [senderName, setSenderName] = useState("");
+  const [senderPhone, setSenderPhone] = useState("");
 
   // ── Idempotency key — generated once per page load, rotated on failure ──
   const idempotencyKey = useRef(newIdempotencyKey());
@@ -261,10 +269,16 @@ export default function CheckoutPage() {
     })),
   };
 
+  const isMember = membershipStatus === "MEMBER";
+  // Aktif hanya jika user adalah MEMBER dan toggle dinyalakan — double guard
+  // supaya non-member tidak pernah bisa mengirim field dropship ke backend.
+  const dropshipActive = isMember && isDropship;
+
   // ── Pre-submit validation (ticket payment/15) ─────────────────────────
   // Recomputed on every render — covers address, kurir, metode bayar (+ OVO
-  // phone), and item count. The submit button stays disabled while any
-  // error is present, and handleSubmitOrder refuses to send a request.
+  // phone), item count, and dropship sender fields (ticket frontend/46).
+  // The submit button stays disabled while any error is present, and
+  // handleSubmitOrder refuses to send a request.
   const validationErrors = validateCheckoutState({
     address: selectedAddress
       ? { id: selectedAddress.id, recipient_name: selectedAddress.recipient_name }
@@ -284,6 +298,9 @@ export default function CheckoutPage() {
         }
       : null,
     itemCount: cartItems.length,
+    isDropship: dropshipActive,
+    senderName: dropshipActive ? senderName : undefined,
+    senderPhone: dropshipActive ? senderPhone : undefined,
   });
   const canSubmit = validationErrors.length === 0 && !isSubmitting && !pageLoading;
 
@@ -476,6 +493,11 @@ export default function CheckoutPage() {
         voucherCode: finalVoucherCode,
         notes,
         itemIds,
+        // Dropship (ticket frontend/46) — hanya dikirim saat toggle aktif.
+        // validasi ticket frontend/45 menjamin kedua field terisi di sini.
+        isDropship: dropshipActive,
+        senderName: dropshipActive ? senderName : undefined,
+        senderPhone: dropshipActive ? senderPhone : undefined,
       });
 
       const res = await fetch("/api/checkout/midtrans", {
@@ -581,11 +603,15 @@ export default function CheckoutPage() {
           {/* ── LEFT COLUMN ─────────────────────────────────────────── */}
           <div className="lg:col-span-7 space-y-6">
 
-            {/* Section 1 — Alamat */}
+            {/* Section 1 — Alamat (dropship: label berubah, ticket frontend/46) */}
             <section className="bg-card rounded-2xl p-6 shadow-sm">
               <CheckoutSectionHeader
-                title="Alamat Pengiriman"
-                subtitle="Pastikan rincian alamat dan kontak penerima sudah tepat"
+                title={dropshipActive ? "Alamat Pembeli Akhir" : "Alamat Pengiriman"}
+                subtitle={
+                  dropshipActive
+                    ? "Alamat tujuan akhir — dibaca oleh pembeli dari Anda, bukan RoboEdu"
+                    : "Pastikan rincian alamat dan kontak penerima sudah tepat"
+                }
                 rightElement={
                   <Button
                     onClick={() => setIsAddressModalOpen(true)}
@@ -611,6 +637,62 @@ export default function CheckoutPage() {
                 <CheckoutAddressEmpty
                   onAddNew={openAddAddressForm}
                 />
+              )}
+
+              {/* Dropship — hanya MEMBER aktif yang melihat toggle & form */}
+              {isMember && (
+                <div className="mt-4 space-y-4">
+                  <div className="rounded-xl border border-border bg-muted/40 px-4 py-3">
+                    <ToggleSwitch
+                      id="dropship-toggle"
+                      checked={isDropship}
+                      onChange={setIsDropship}
+                      label="Kirim sebagai Dropship"
+                      helperText="Nama dan nomor telepon Anda akan tercetak pada resi paket, bukan nama RoboEdu."
+                    />
+                  </div>
+
+                  {dropshipActive && (
+                    <div className="rounded-xl border border-primary/30 bg-accent-soft-blue/20 px-4 py-4 space-y-3">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-foreground">
+                        Data Pengirim (tercetak di resi)
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="relative">
+                          <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                          <input
+                            id="dropship-sender-name"
+                            type="text"
+                            value={senderName}
+                            onChange={(e) => setSenderName(e.target.value)}
+                            placeholder="Nama pengirim, mis. Toko Robotik Andi"
+                            maxLength={150}
+                            autoComplete="name"
+                            className="w-full h-10 rounded-lg border border-border bg-background pl-9 pr-3 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                          />
+                        </div>
+                        <div className="relative">
+                          <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                          <input
+                            id="dropship-sender-phone"
+                            type="tel"
+                            value={senderPhone}
+                            onChange={(e) => setSenderPhone(e.target.value)}
+                            placeholder="Nomor telepon pengirim, mis. 08123456789"
+                            maxLength={30}
+                            autoComplete="tel"
+                            className="w-full h-10 rounded-lg border border-border bg-background pl-9 pr-3 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                          />
+                        </div>
+                      </div>
+                      {(senderName.trim() === "" || senderPhone.trim() === "") && (
+                        <p className="text-xs text-destructive">
+                          Nama dan nomor telepon pengirim wajib diisi untuk pesanan dropship.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
               )}
             </section>
 
