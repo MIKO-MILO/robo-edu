@@ -15,8 +15,15 @@ function formatPrice(val: number) {
 }
 
 export default function CartPage() {
-  const { items: cartItems, updateQuantity, removeItem, addToCart } = useCart();
+  const { items: cartItems, updateQuantity, removeItem, addToCart, refreshCart } = useCart();
   const router = useRouter();
+
+  // Refresh cart on mount so images and prices are always up-to-date,
+  // even if CartContext was last populated before a product image was changed.
+  useEffect(() => {
+    void refreshCart();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // ── Recommendations state ──────────────────────────────────────────────────
   const [recommendations, setRecommendations] = useState<Product[]>([]);
