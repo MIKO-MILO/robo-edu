@@ -83,6 +83,8 @@ services:
       # (bukan 127.0.0.1 yang hanya valid di lokal/XAMPP)
       DATABASE_URL: "mysql://roboedu:${DB_PASSWORD}@mysql:3306/roboedu"
       REDIS_URL: "redis://redis:6379"
+      MINIO_ENDPOINT: "minio"
+      MINIO_PORT: "9000"
       INTERNAL_APP_URL: "http://app:3000"
     depends_on:
       mysql:

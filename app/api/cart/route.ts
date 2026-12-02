@@ -94,8 +94,8 @@ export async function GET(request: NextRequest) {
         stock: productVariants.stock,
         imageUrl: sql<string | null>`MAX(
           CASE
-            WHEN ${productImages.isPrimary} = true THEN ${productImages.imageUrl}
-            ELSE ${productImages.imageUrl}
+            WHEN ${productImages.isPrimary} = 1 THEN ${productImages.imageUrl}
+            ELSE NULL
           END
         )`,
         createdAt: cartItems.createdAt,
@@ -103,7 +103,13 @@ export async function GET(request: NextRequest) {
       .from(cartItems)
       .innerJoin(products, eq(cartItems.productId, products.id))
       .innerJoin(productVariants, eq(cartItems.variantId, productVariants.id))
-      .leftJoin(productImages, eq(cartItems.productId, productImages.productId))
+      .leftJoin(
+        productImages,
+        and(
+          eq(productImages.productId, cartItems.productId),
+          eq(productImages.isPrimary, true),
+        ),
+      )
       .where(eq(cartItems.cartId, userCart.id))
       .groupBy(
         cartItems.id,

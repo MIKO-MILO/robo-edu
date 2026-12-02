@@ -4,11 +4,31 @@ import { randomUUID } from "node:crypto";
 import { db } from "@/src/db";
 import { products, productImages } from "@/src/db/schema";
 import { requireAdmin } from "@/src/lib/auth/require-admin";
-import { saveProductImage } from "@/src/lib/storage/product-images";
+import {
+  saveProductImage,
+  removeProductImage,
+} from "@/src/lib/storage/product-images";
 
 export const runtime = "nodejs";
 
+const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+
 type RouteParams = { params: Promise<{ id: string }> };
+
+function errorResponse(
+  status: number,
+  code: string,
+  message: string,
+) {
+  return NextResponse.json(
+    {
+      success: false,
+      message,
+      error: { code, message },
+    },
+    { status },
+  );
+}
 
 /**
  * POST /api/admin/products/:id/images
@@ -54,56 +74,82 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     );
   }
 
-  // Validasi tipe file
+  // Validasi tipe & ukuran file
   const allowed = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif"];
   if (!allowed.includes(file.type)) {
-    return NextResponse.json(
-      { success: false, message: "Tipe file tidak didukung. Gunakan JPG, PNG, WebP, atau GIF." },
-      { status: 422 },
+    return errorResponse(
+      422,
+      "UNSUPPORTED_MEDIA_TYPE",
+      "Tipe file tidak didukung. Gunakan JPG, PNG, WebP, atau GIF.",
     );
   }
 
-  // Cek apakah ini gambar pertama (akan jadi primary otomatis)
-  const [countResult] = await db
-    .select({ count: sql<number>`COUNT(*)` })
-    .from(productImages)
-    .where(eq(productImages.productId, productId));
-
-  const existingCount = Number(countResult?.count ?? 0);
-  // Every new upload becomes the primary image — it replaces whatever was
-  // shown before. The admin can demote it via "Jadikan Utama" on another image.
-  const isPrimary = true;
-
-  // Unset primary on all existing images before inserting the new one.
-  if (existingCount > 0) {
-    await db
-      .update(productImages)
-      .set({ isPrimary: false, updatedAt: new Date() })
-      .where(eq(productImages.productId, productId));
+  if (file.size === 0 || file.size > MAX_IMAGE_SIZE_BYTES) {
+    return errorResponse(
+      422,
+      "INVALID_FILE_SIZE",
+      "Ukuran gambar harus antara 1 byte hingga 5 MB.",
+    );
   }
 
-  // Cari sort_order tertinggi
-  const [maxOrder] = await db
-    .select({ maxOrder: sql<number>`COALESCE(MAX(${productImages.sortOrder}), -1)` })
-    .from(productImages)
-    .where(eq(productImages.productId, productId));
+  // 1. Upload ke MinIO terlebih dahulu sebelum mengubah DB agar data tetap konsisten
+  let uploadedUrl: string;
+  try {
+    const uploaded = await saveProductImage(productId, file);
+    uploadedUrl = uploaded.url;
+  } catch (err) {
+    console.error("[POST /api/admin/products/:id/images] MinIO upload failed:", err);
+    return errorResponse(
+      502,
+      "STORAGE_UPLOAD_FAILED",
+      "Gagal mengunggah gambar ke storage. Pastikan layanan penyimpanan aktif.",
+    );
+  }
 
-  const nextSortOrder = Number(maxOrder?.maxOrder ?? -1) + 1;
-
-  // Upload ke MinIO
-  const { url } = await saveProductImage(productId, file);
-
-  // Simpan ke DB
+  // 2. Simpan metadata ke DB secara atomik; hapus object MinIO jika transaksi DB gagal
   const imageId = randomUUID();
-  await db.insert(productImages).values({
-    id: imageId,
-    productId,
-    variantId: null,
-    imageUrl: url,
-    altText: null,
-    sortOrder: nextSortOrder,
-    isPrimary,
-  });
+  try {
+    await db.transaction(async (tx) => {
+      const [countResult] = await tx
+        .select({ count: sql<number>`COUNT(*)` })
+        .from(productImages)
+        .where(eq(productImages.productId, productId));
+
+      const existingCount = Number(countResult?.count ?? 0);
+
+      if (existingCount > 0) {
+        await tx
+          .update(productImages)
+          .set({ isPrimary: false, updatedAt: new Date() })
+          .where(eq(productImages.productId, productId));
+      }
+
+      const [maxOrder] = await tx
+        .select({ maxOrder: sql<number>`COALESCE(MAX(${productImages.sortOrder}), -1)` })
+        .from(productImages)
+        .where(eq(productImages.productId, productId));
+
+      const nextSortOrder = Number(maxOrder?.maxOrder ?? -1) + 1;
+
+      await tx.insert(productImages).values({
+        id: imageId,
+        productId,
+        variantId: null,
+        imageUrl: uploadedUrl,
+        altText: null,
+        sortOrder: nextSortOrder,
+        isPrimary: true,
+      });
+    });
+  } catch (err) {
+    console.error("[POST /api/admin/products/:id/images] DB transaction failed:", err);
+    await removeProductImage(uploadedUrl);
+    return errorResponse(
+      500,
+      "INTERNAL_SERVER_ERROR",
+      "Gagal menyimpan data gambar ke database.",
+    );
+  }
 
   const [created] = await db
     .select()

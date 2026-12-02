@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 
 import React, { use, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import {
   useProduct,
   useUpdateProduct,
@@ -186,18 +187,29 @@ export default function EditProductPage({
 
   // Image Handlers
   const handleUploadImage = async (file: File) => {
-    const response = await uploadImageMutation.mutateAsync({
-      productId,
-      file,
-    });
+    try {
+      const response = await uploadImageMutation.mutateAsync({
+        productId,
+        file,
+      });
 
-    if (response.success && response.data) {
-      setImagesList((prev) => [...prev, response.data]);
+      if (response.success && response.data) {
+        setImagesList((prev) => [
+          ...prev.map((img) => ({ ...img, is_primary: false })),
+          response.data,
+        ]);
+        toast.success("Gambar produk berhasil diunggah.");
+      }
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Gagal mengunggah gambar produk.",
+      );
     }
   };
 
   const handleDeleteImage = async (imageId: UUID) => {
-    if (window.confirm("Hapus gambar ini?")) {
+    if (!window.confirm("Hapus gambar ini?")) return;
+    try {
       const response = await deleteImageMutation.mutateAsync({
         imageId,
         productId,
@@ -205,7 +217,12 @@ export default function EditProductPage({
 
       if (response.success) {
         setImagesList((prev) => prev.filter((img) => img.id !== imageId));
+        toast.success("Gambar produk berhasil dihapus.");
       }
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Gagal menghapus gambar produk.",
+      );
     }
   };
 
@@ -213,35 +230,55 @@ export default function EditProductPage({
     imageId: UUID,
     body: { sort_order?: number; is_primary?: boolean }
   ) => {
-    const response = await reorderImageMutation.mutateAsync({
-      imageId,
-      productId,
-      body,
-    });
+    try {
+      const response = await reorderImageMutation.mutateAsync({
+        imageId,
+        productId,
+        body,
+      });
 
-    if (response.success && response.data) {
-      setImagesList((prev) =>
-        prev.map((img) => {
-          if (img.id === imageId) {
-            return response.data;
-          }
-          if (body.is_primary) {
-            return { ...img, is_primary: false };
-          }
-          return img;
-        })
+      if (response.success && response.data) {
+        setImagesList((prev) =>
+          prev.map((img) => {
+            if (img.id === imageId) {
+              return response.data;
+            }
+            if (body.is_primary) {
+              return { ...img, is_primary: false };
+            }
+            return img;
+          })
+        );
+      }
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Gagal memperbarui urutan gambar.",
       );
     }
   };
 
   const handleUploadVideo = async (file: File, title?: string) => {
-    const response = await uploadVideoMutation.mutateAsync({ productId, file, title });
-    if (response) setVideosList((prev) => [...prev, response]);
+    try {
+      const response = await uploadVideoMutation.mutateAsync({ productId, file, title });
+      if (response) setVideosList((prev) => [...prev, response]);
+      toast.success("Video produk berhasil diunggah.");
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Gagal mengunggah video produk.",
+      );
+    }
   };
 
   const handleDeleteVideo = async (videoId: UUID) => {
-    await deleteVideoMutation.mutateAsync({ videoId, productId });
-    setVideosList((prev) => prev.filter((v) => v.id !== videoId));
+    try {
+      await deleteVideoMutation.mutateAsync({ videoId, productId });
+      setVideosList((prev) => prev.filter((v) => v.id !== videoId));
+      toast.success("Video produk berhasil dihapus.");
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Gagal menghapus video produk.",
+      );
+    }
   };
 
   return (

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useRef } from "react";
 import type { ProductImage, UUID } from "@/types";
@@ -46,9 +46,12 @@ export function ProductImageManager({
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file && onUploadImage) {
-      await onUploadImage(file);
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
+      try {
+        await onUploadImage(file);
+      } finally {
+        if (fileInputRef.current) {
+          fileInputRef.current.value = "";
+        }
       }
     }
   };
