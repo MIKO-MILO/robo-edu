@@ -122,7 +122,8 @@ function isActiveMember(user: {
   membershipExpiresAt: Date | null;
 }): boolean {
   if (user.membershipStatus !== "MEMBER") return false;
-  if (!user.membershipExpiresAt) return false;
+  // null expiry = indefinite membership (e.g. manually granted by admin)
+  if (user.membershipExpiresAt === null) return true;
   return new Date(user.membershipExpiresAt) > new Date();
 }
 
