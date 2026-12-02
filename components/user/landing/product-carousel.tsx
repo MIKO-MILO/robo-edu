@@ -18,12 +18,12 @@ interface ProductGridProps {
 }
 
 const DEFAULT_PRODUCTS: CarouselProductItem[] = [
-  { id: 1, name: "IoT Smart Walking Dog",      category: "Kids Toys", price: "Rp 450.000", image: "images/product.webp" },
-  { id: 2, name: "Smart Servo Mechanical Cat", category: "Kids Toys", price: "Rp 520.000", image: "images/product2.webp" },
-  { id: 3, name: "IoT Obstacle Avoiding Dino", category: "Kids Toys", price: "Rp 610.000", image: "images/product.webp" },
-  { id: 4, name: "Bluetooth Racing Mech Bug",  category: "Kids Toys", price: "Rp 380.000", image: "images/product2.webp" },
-  { id: 5, name: "Smart IoT Climbing Monkey",  category: "Kids Toys", price: "Rp 690.000", image: "images/product.webp" },
-  { id: 6, name: "IoT Smart Walking Dog Extra",category: "Kids Toys", price: "Rp 450.000", image: "images/product2.webp" },
+  { id: 1, name: "IoT Smart Walking Dog",      category: "Kids Toys", price: "Rp 450.000", image: "/images/product.webp" },
+  { id: 2, name: "Smart Servo Mechanical Cat", category: "Kids Toys", price: "Rp 520.000", image: "/images/product2.webp" },
+  { id: 3, name: "IoT Obstacle Avoiding Dino", category: "Kids Toys", price: "Rp 610.000", image: "/images/product.webp" },
+  { id: 4, name: "Bluetooth Racing Mech Bug",  category: "Kids Toys", price: "Rp 380.000", image: "/images/product2.webp" },
+  { id: 5, name: "Smart IoT Climbing Monkey",  category: "Kids Toys", price: "Rp 690.000", image: "/images/product.webp" },
+  { id: 6, name: "IoT Smart Walking Dog Extra",category: "Kids Toys", price: "Rp 450.000", image: "/images/product2.webp" },
 ];
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -42,7 +42,7 @@ export default function ProductGrid({ products = DEFAULT_PRODUCTS }: ProductGrid
           id={String(product.id)}
           name={product.name}
           price={product.price}
-          imageUrl={`/${product.image}`}
+          imageUrl={product.image}
           bgColorClass={PASTEL_VARIANTS[index % PASTEL_VARIANTS.length]}
         />
       ))}
