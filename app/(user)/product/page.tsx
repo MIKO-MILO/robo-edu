@@ -4,7 +4,7 @@ import { WishlistAwareProductCard } from "@/components/user/wishlist/wishlist-aw
 import { Pagination } from "@/components/ui/pagination";
 import { PASTEL_VARIANTS } from "@/components/ui/filter-button";
 import CarouselLogo from "@/components/user/carousel-logo";
-import { getProducts } from "@/src/lib/api/product";
+import { getProducts } from "@/src/lib/api/product.server";
 import { db } from "@/src/db";
 import { categories } from "@/src/db/schema";
 import { eq, asc } from "drizzle-orm";

@@ -17,7 +17,7 @@ import {
   vouchers,
 } from "@/src/db/schema";
 import { asc, desc, eq } from "drizzle-orm";
-import { getProducts } from "@/src/lib/api/product";
+import { getProducts } from "@/src/lib/api/product.server";
 import {
   DEFAULT_LANDING_CONFIG,
   LANDING_CONFIG_ID,
