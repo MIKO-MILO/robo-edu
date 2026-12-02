@@ -271,7 +271,18 @@ export function OrderCard({
             )}
           </div>
 
-          <OrderStatusBadge status={order.status} />
+          <div className="flex items-center gap-2">
+            {order.is_dropship === true && (
+              <span
+                title="Pengirim pada resi atas nama Anda, bukan RoboEdu"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-body font-bold border-2 shrink-0 select-none shadow-[1px_1px_0px_0px_#3D2900] bg-accent-purple text-foreground border-foreground"
+              >
+                <span className="w-2 h-2 rounded-full bg-purple-600" />
+                Dropship
+              </span>
+            )}
+            <OrderStatusBadge status={order.status} />
+          </div>
         </div>
 
         {/* Product Snapshot Row */}

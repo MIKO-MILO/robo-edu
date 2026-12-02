@@ -14,6 +14,7 @@ export interface AdminOrderRow {
   first_item_name: string;
   first_item_image: string | null;
   created_at: string;
+  is_dropship?: boolean;
 }
 
 export interface AdminOrdersMeta {

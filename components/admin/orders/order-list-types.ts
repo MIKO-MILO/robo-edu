@@ -21,6 +21,8 @@ export interface AdminOrderRow {
   created_at: string;
   /** Kode voucher yang dipakai (snapshot) — null jika tidak ada */
   voucher_code?: string | null;
+  /** Order dropship — pengirim pada resi adalah member (badge "Dropship") */
+  is_dropship?: boolean;
 }
 
 /**

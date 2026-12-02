@@ -34,6 +34,10 @@ export interface Order {
   tax_amount: Money;
   total: Money;
   voucher_code_snapshot: string | null;
+  /** Dropship — pengirim pada resi adalah member, bukan RoboEdu (PRD §6.10) */
+  is_dropship?: boolean;
+  sender_name?: string | null;
+  sender_phone?: string | null;
   status: OrderStatus;
   // Snapshot alamat pengiriman pada saat order dibuat:
   recipient_name: string;
@@ -167,7 +171,7 @@ export interface OrderDetail extends Order {
  */
 export interface OrderListItem extends Pick<
   Order,
-  "id" | "order_number" | "status" | "total" | "created_at"
+  "id" | "order_number" | "status" | "total" | "created_at" | "is_dropship"
 > {
   /** Preview produk pertama — untuk thumbnail & nama di kartu order */
   first_item: {

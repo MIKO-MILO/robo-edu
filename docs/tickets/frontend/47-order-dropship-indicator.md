@@ -4,10 +4,10 @@
 
 **Blocked by:** `frontend/46` — checkout dropship UI (diperlukan agar ada order dropship sungguhan yang bisa diverifikasi)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Di `/profile/orders` (riwayat order customer), order yang `is_dropship = true` menampilkan badge "Dropship" pada kartu atau baris order
-- [ ] Di `/admin/orders` (daftar pesanan admin), order dropship ditandai dengan badge atau kolom indikator "Dropship"
-- [ ] Di halaman detail order admin (`/admin/orders/[id]`), ketika order adalah dropship, seksi pengirim ditampilkan dengan nama pengirim dan nomor telepon pengirim (dari `sender_name` dan `sender_phone`)
-- [ ] Order non-dropship tidak menampilkan badge maupun seksi pengirim
-- [ ] Tampilan konsisten dengan design system yang sudah ada
+- [x] Di `/profile/orders` (riwayat order customer), order yang `is_dropship = true` menampilkan badge "Dropship" pada kartu atau baris order
+- [x] Di `/admin/orders` (daftar pesanan admin), order dropship ditandai dengan badge atau kolom indikator "Dropship"
+- [x] Di halaman detail order admin (`/admin/orders/[id]`), ketika order adalah dropship, seksi pengirim ditampilkan dengan nama pengirim dan nomor telepon pengirim (dari `sender_name` dan `sender_phone`)
+- [x] Order non-dropship tidak menampilkan badge maupun seksi pengirim
+- [x] Tampilan konsisten dengan design system yang sudah ada

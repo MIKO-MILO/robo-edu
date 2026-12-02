@@ -149,6 +149,12 @@ export function OrderTable({
               <div className="font-body font-bold text-foreground group-hover:text-primary transition-colors">
                 {order.order_number}
               </div>
+              {order.is_dropship === true && (
+                <span className="mt-1 inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-body font-bold select-none bg-purple-100 text-purple-700">
+                  <span className="size-1.5 rounded-full bg-purple-600" />
+                  Dropship
+                </span>
+              )}
               <div className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
                 <Calendar className="size-3" />
                 {formatDate(order.created_at)}

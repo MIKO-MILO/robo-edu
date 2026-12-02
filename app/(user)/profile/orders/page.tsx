@@ -24,6 +24,7 @@ export interface ApiOrder {
   shipping_cost: number;
   discount_amount: number;
   voucher_code_snapshot: string | null;
+  is_dropship?: boolean;
   recipient_name: string;
   recipient_phone: string;
   shipping_address: string;
@@ -469,6 +470,7 @@ function OrdersContent() {
                       image_url: null,
                     },
                     recipient_name: order.recipient_name,
+                    is_dropship: order.is_dropship,
                     shipping_address: `${order.shipping_address}, ${order.shipping_city}, ${order.shipping_province}`,
                     paid_at: order.paid_at,
                     shipped_at: order.shipped_at,

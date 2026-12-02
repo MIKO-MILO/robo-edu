@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import React, { use, useEffect, useState } from "react";
-import { RefreshCw, AlertTriangle, Plus, Loader2, Truck } from "@/components/ui/icons";
+import { RefreshCw, AlertTriangle, Plus, Loader2, Truck, User, Phone, Send } from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,6 +38,9 @@ interface AdminOrderDetail {
   shipping_cost: number;
   total: number;
   voucher_code_snapshot: string | null;
+  is_dropship: boolean;
+  sender_name: string | null;
+  sender_phone: string | null;
   recipient_name: string;
   recipient_phone: string;
   shipping_address: string;
@@ -343,6 +346,20 @@ export default function AdminOrderDetailPage({ params }: AdminOrderDetailPagePro
         </div>
       )}
 
+      {/* Dropship banner — label paket harus ditulis atas nama member */}
+      {order.is_dropship && (
+        <div className="rounded-2xl border border-border/20 bg-purple-100/60 px-4 py-3 text-sm font-body text-foreground">
+          <span className="inline-flex items-center gap-1.5 font-bold text-purple-700">
+            <Send className="size-3.5" />
+            Pesanan Dropship
+          </span>
+          <span className="ml-2">
+            Resi dan label paket wajib dibuat atas nama pengirim di bawah, bukan RoboEdu. Jangan
+            masukkan dokumen berharga (invoice/surat jalan) ke dalam paket.
+          </span>
+        </div>
+      )}
+
       {/* Main 2-col grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
@@ -453,6 +470,35 @@ export default function AdminOrderDetailPage({ params }: AdminOrderDetailPagePro
         {/* ── Right sidebar (1/3) ── */}
         <div className="space-y-6">
           <OrderCustomerCard customer={customer} />
+
+          {/* Pengirim Dropship — hanya muncul untuk order dropship */}
+          {order.is_dropship && (
+            <OrderInfoCard
+              icon={<Send className="size-4" />}
+              title="Pengirim Dropship"
+              accentColor="bg-purple-500"
+            >
+              <div className="space-y-2.5">
+                <p className="text-[11px] font-body text-muted-foreground leading-relaxed">
+                  Data pengirim untuk resi/label paket (atas nama member, bukan RoboEdu).
+                </p>
+                <div>
+                  <p className="font-body font-bold text-sm text-foreground">
+                    {order.sender_name ?? "-"}
+                  </p>
+                  <div className="flex items-center gap-1.5 text-xs font-body text-muted-foreground mt-1">
+                    <Phone className="size-3.5 shrink-0" />
+                    <span>{order.sender_phone ?? "-"}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 text-[11px] font-body text-purple-700 bg-purple-100/60 rounded-xl px-2.5 py-1.5">
+                  <User className="size-3.5 shrink-0" />
+                  <span>Label paket ditulis atas nama pengirim di atas.</span>
+                </div>
+              </div>
+            </OrderInfoCard>
+          )}
+
           <OrderShippingCard shipping={shipping} />
           <OrderPaymentCard payment={payment} />
 
