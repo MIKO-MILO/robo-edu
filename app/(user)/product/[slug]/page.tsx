@@ -64,6 +64,15 @@ interface ProductVideo {
   sort_order: number;
 }
 
+interface ProductVariant {
+  id: string;
+  name: string;
+  price: number;
+  member_price: number | null;
+  stock: number;
+  image: string;
+}
+
 interface ProductDetail {
   id: string;
   slug: string;
@@ -72,6 +81,7 @@ interface ProductDetail {
   longDescription: string[];
   highlights: string[];
   components: ProductComponent[];
+  variants: ProductVariant[];
   price: string;
   basePrice: number;
   defaultVariantId: string | null;
@@ -543,12 +553,24 @@ import { RelatedProductsSection } from "@/components/user/products/related-produ
 export { RelatedProductsSection };
 
 // ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+function formatIDR(value: number) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+// ---------------------------------------------------------------------------
 // Main Page Component
 // ---------------------------------------------------------------------------
 export default function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const [product, setProduct] = useState<ProductDetail | null>(null);
   const [isLoadingProduct, setIsLoadingProduct] = useState(true);
+  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(null);
 
   const [quantity, setQuantity] = useState(1);
   const [isAdding, setIsAdding] = useState(false);
@@ -574,12 +596,20 @@ export default function ProductDetailPage() {
           Array.isArray(raw.images) && raw.images.length > 0
             ? raw.images
             : [raw.mainImage];
-        setProduct({
+        const normalizedProduct = {
           ...raw,
+          variants: Array.isArray(raw.variants) ? raw.variants : [],
           images: safeImages,
           mainImage: raw.mainImage ?? safeImages[0],
           videos: Array.isArray(raw.videos) ? raw.videos : [],
-        });
+        };
+        setProduct(normalizedProduct);
+        // Initialize selected variant to the default (first) variant
+        const defaultVariant =
+          normalizedProduct.variants.find(
+            (v) => v.id === raw.defaultVariantId
+          ) ?? normalizedProduct.variants[0] ?? null;
+        setSelectedVariant(defaultVariant);
       })
       .catch(() => active && setProduct(null))
       .finally(() => active && setIsLoadingProduct(false));
@@ -619,11 +649,11 @@ export default function ProductDetailPage() {
   };
 
   const handleAddToCart = async () => {
-    if (!product?.defaultVariantId) return;
+    if (!selectedVariant) return;
     setIsAdding(true);
     const ok = await addToCart({
       productId,
-      variantId: product.defaultVariantId,
+      variantId: selectedVariant.id,
       quantity,
     });
     setIsAdding(false);
@@ -683,10 +713,57 @@ export default function ProductDetailPage() {
             </div>
 
             <div className="mt-28">
-              <div className="flex items-baseline gap-3">
+              {/* Variant Selector — only show when there are multiple variants */}
+              {product.variants.length > 1 && (
+                <div className="mb-5">
+                  <p className="font-body text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">
+                    Pilih Varian
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {product.variants.map((variant) => {
+                      const isSelected = selectedVariant?.id === variant.id;
+                      const outOfStock = variant.stock === 0;
+                      return (
+                        <button
+                          key={variant.id}
+                          type="button"
+                          disabled={outOfStock}
+                          onClick={() => setSelectedVariant(variant)}
+                          className={cn(
+                            "px-3 py-1.5 rounded-lg border-2 font-body text-sm font-semibold transition-all cursor-pointer",
+                            isSelected
+                              ? "border-primary bg-primary text-white"
+                              : outOfStock
+                                ? "border-border-strong/30 text-muted-foreground line-through cursor-not-allowed opacity-50"
+                                : "border-foreground/30 text-foreground hover:border-primary hover:text-primary"
+                          )}
+                        >
+                          {variant.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Price Area */}
+              <div className="flex flex-col gap-1.5">
                 <span className="font-heading font-bold text-3xl md:text-4xl text-foreground leading-tight">
-                  {product.price}
+                  {selectedVariant
+                    ? formatIDR(selectedVariant.price)
+                    : product.price}
                 </span>
+                {/* Member Price — only shown when API returns non-null member_price */}
+                {selectedVariant?.member_price != null && (
+                  <div className="flex items-center gap-2 mt-0.5">
+                    <span className="px-2 py-0.5 text-[10px] font-black rounded bg-accent-yellow text-foreground inline-block shadow-xs">
+                      Harga Member
+                    </span>
+                    <span className="font-heading font-bold text-xl text-primary">
+                      {formatIDR(selectedVariant.member_price)}
+                    </span>
+                  </div>
+                )}
                 {product.resellerNote && (
                   <span className="text-sm font-body text-muted-foreground">
                     {product.resellerNote}
@@ -719,7 +796,7 @@ export default function ProductDetailPage() {
                   size="lg"
 
                   className="flex-1 rounded-full text-xs uppercase tracking-wider bg-background border border-foreground text-foreground hover:bg-muted"
-                  disabled={isAdding || !product.inStock || !product.defaultVariantId}
+                  disabled={isAdding || !product.inStock || !selectedVariant}
                   onClick={handleAddToCart}
                 >
                   {isAdding

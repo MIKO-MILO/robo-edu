@@ -4,10 +4,10 @@
 
 **Blocked by:** None (dapat dimulai langsung)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Harga member ditampilkan di area harga halaman detail produk ketika variant yang dipilih memiliki `member_price` dari API
-- [ ] Label/badge "Harga Member" muncul berdampingan dengan harga member
-- [ ] Saat user berpindah variant, harga member (atau ketidakhadirannya) diperbarui sesuai variant baru
-- [ ] Non-member dan guest tidak melihat harga member maupun badge tersebut
-- [ ] Tampilan konsisten dengan design system yang sudah ada
+- [x] Harga member ditampilkan di area harga halaman detail produk ketika variant yang dipilih memiliki `member_price` dari API
+- [x] Label/badge "Harga Member" muncul berdampingan dengan harga member
+- [x] Saat user berpindah variant, harga member (atau ketidakhadirannya) diperbarui sesuai variant baru
+- [x] Non-member dan guest tidak melihat harga member maupun badge tersebut
+- [x] Tampilan konsisten dengan design system yang sudah ada
