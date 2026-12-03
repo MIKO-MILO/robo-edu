@@ -292,7 +292,9 @@ export function getCustomerStats(customers: AdminCustomerRow[]): CustomerStats {
   return {
     total_customers: customers.length,
     active_customers: customers.filter((c) => c.is_active).length,
-    approved_resellers: customers.filter((c) => c.membership_status === "MEMBER").length,
+    approved_resellers: customers.filter(
+      (c) => c.membership_status === "MEMBER",
+    ).length,
     pending_resellers: 0, // No longer applicable — membership is direct purchase
   };
 }
@@ -333,6 +335,8 @@ export const MOCK_CUSTOMER_DETAILS: Record<string, AdminCustomerDetailData> = {
         district: "Beji",
         village: "Pondok Cina",
         postal_code: "16424",
+        destination_id: null,
+        destination_label: null,
         is_primary: true,
         created_at: "2023-05-10T08:15:00Z",
         updated_at: "2023-05-10T08:15:00Z",
@@ -349,6 +353,8 @@ export const MOCK_CUSTOMER_DETAILS: Record<string, AdminCustomerDetailData> = {
         district: "Beji",
         village: "Kukusan",
         postal_code: "16425",
+        destination_id: null,
+        destination_label: null,
         is_primary: false,
         created_at: "2023-07-14T13:10:00Z",
         updated_at: "2023-07-14T13:10:00Z",
@@ -410,7 +416,8 @@ export const MOCK_CUSTOMER_DETAILS: Record<string, AdminCustomerDetailData> = {
         order_id: "ord-001",
         order_number: "ORD-112-9876543-1234567",
         title: "Konektor pin servo longgar pada board",
-        description: "Saat unboxing salah satu pin header pada channel 3 sedikit bengkok.",
+        description:
+          "Saat unboxing salah satu pin header pada channel 3 sedikit bengkok.",
         status: "RESOLVED",
         created_at: "2023-10-26T14:00:00Z",
       },
@@ -420,7 +427,8 @@ export const MOCK_CUSTOMER_DETAILS: Record<string, AdminCustomerDetailData> = {
         id: "rev-001",
         product_name: "Advanced Servo Motor Controller Board V2",
         rating: 5,
-        comment: "Kualitas board sangat presisi dan bekerja sempurna dengan Arduino Uno. Sangat direkomendasikan!",
+        comment:
+          "Kualitas board sangat presisi dan bekerja sempurna dengan Arduino Uno. Sangat direkomendasikan!",
         status: "PUBLISHED",
         created_at: "2023-10-30T16:20:00Z",
       },
@@ -440,7 +448,9 @@ export const MOCK_CUSTOMER_DETAILS: Record<string, AdminCustomerDetailData> = {
  * Helper untuk mengambil data mock customer by ID.
  * Bila ID tidak ada di dictionary khusus, buat fallback detail dinamis dari MOCK_ADMIN_CUSTOMERS.
  */
-export function getMockCustomerDetail(id: string): AdminCustomerDetailData | null {
+export function getMockCustomerDetail(
+  id: string,
+): AdminCustomerDetailData | null {
   if (MOCK_CUSTOMER_DETAILS[id]) {
     return MOCK_CUSTOMER_DETAILS[id];
   }
@@ -458,7 +468,8 @@ export function getMockCustomerDetail(id: string): AdminCustomerDetailData | nul
     tax_country: null,
     role: basic.role,
     membership_status: basic.membership_status,
-    membership_expires_at: basic.membership_status === "MEMBER" ? "2024-12-01T10:00:00Z" : null,
+    membership_expires_at:
+      basic.membership_status === "MEMBER" ? "2024-12-01T10:00:00Z" : null,
     is_active: basic.is_active,
     last_login_at: basic.created_at,
     created_at: basic.created_at,
@@ -467,7 +478,10 @@ export function getMockCustomerDetail(id: string): AdminCustomerDetailData | nul
       total_orders: basic.total_orders,
       completed_orders: basic.total_orders,
       cancelled_orders: 0,
-      average_order_value: basic.total_orders > 0 ? Math.round(basic.total_spent / basic.total_orders) : 0,
+      average_order_value:
+        basic.total_orders > 0
+          ? Math.round(basic.total_spent / basic.total_orders)
+          : 0,
       last_order_at: basic.last_order_at,
     },
     addresses: [
@@ -483,6 +497,8 @@ export function getMockCustomerDetail(id: string): AdminCustomerDetailData | nul
         district: "Kebayoran Baru",
         village: "Melawai",
         postal_code: "12160",
+        destination_id: null,
+        destination_label: null,
         is_primary: true,
         created_at: basic.created_at,
         updated_at: basic.created_at,

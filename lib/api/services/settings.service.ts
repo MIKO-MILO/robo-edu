@@ -13,6 +13,8 @@ export interface AdminSettings {
   store_address?: string;
   store_social_links?: string; // JSON: Array<{ platform: string; url: string }>
   shipping_default_provider_id?: string;
+  shipping_origin_id?: string;
+  shipping_origin_label?: string;
   membership_plus_price?: string;
   membership_plus_duration_months?: string;
   shipping_min_weight?: string;
@@ -36,6 +38,8 @@ export interface AdminSettingsPatchBody {
   store_address?: string;
   store_social_links?: string; // JSON: Array<{ platform: string; url: string }>
   shipping_default_provider_id?: string;
+  shipping_origin_id?: number;
+  shipping_origin_label?: string;
   membership_plus_price?: number;
   membership_plus_duration_months?: number;
   shipping_min_weight?: number;

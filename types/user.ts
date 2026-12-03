@@ -46,6 +46,10 @@ export interface UserAddress {
   district: string;
   village: string | null;
   postal_code: string | null;
+  /** RajaOngkir (Komerce) subdistrict id — dipakai untuk hitung ongkir. */
+  destination_id: number | null;
+  /** Label wilayah RajaOngkir (untuk tampilan admin). */
+  destination_label: string | null;
   is_primary: boolean;
   created_at: ISODateString;
   updated_at: ISODateString;

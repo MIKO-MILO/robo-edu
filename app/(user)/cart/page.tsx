@@ -15,7 +15,7 @@ function formatPrice(val: number) {
 }
 
 export default function CartPage() {
-  const { items: cartItems, updateQuantity, removeItem, addToCart, refreshCart } = useCart();
+  const { items: cartItems, updateQuantity, removeItem, refreshCart } = useCart();
   const router = useRouter();
 
   // Refresh cart on mount so images and prices are always up-to-date,
@@ -27,15 +27,12 @@ export default function CartPage() {
 
   // ── Recommendations state ──────────────────────────────────────────────────
   const [recommendations, setRecommendations] = useState<Product[]>([]);
-  const [recsLoading, setRecsLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
-    setRecsLoading(true);
     getProductRecommendations(8, "newest").then((res) => {
       if (cancelled) return;
       setRecommendations(res.data);
-      setRecsLoading(false);
     });
     return () => {
       cancelled = true;
@@ -125,7 +122,7 @@ export default function CartPage() {
 
   // ── Page Interactivity States ──────────────────────────────────────────────
   const [checkoutError, setCheckoutError] = useState("");
-  const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [isCheckingOut] = useState(false);
 
   // ── Cart Logic Handlers ────────────────────────────────────────────────────
   const handleQuantityChange = (id: string, delta: number) => {
@@ -224,7 +221,7 @@ export default function CartPage() {
               {/* Desktop/Tablet Headers */}
               <div className="hidden md:flex items-center bg-[#FAF6ED] rounded-2xl px-4 sm:px-5 py-4 text-xs font-bold text-muted-foreground tracking-wider uppercase font-body mb-4 gap-4 lg:gap-6">
                 {/* Select-all checkbox */}
-                <div className="flex-shrink-0 w-5 flex items-center justify-center">
+                <div className="shrink-0 w-5 flex items-center justify-center">
                   <input
                     type="checkbox"
                     checked={isAllSelected}
@@ -238,8 +235,8 @@ export default function CartPage() {
                   />
                 </div>
                 <div className="flex-1 min-w-0">Product</div>
-                <div className="w-32 lg:w-36 text-center flex-shrink-0">Quantity</div>
-                <div className="w-36 lg:w-44 text-right flex-shrink-0">Subtotal</div>
+                <div className="w-32 lg:w-36 text-center shrink-0">Quantity</div>
+                <div className="w-36 lg:w-44 text-right shrink-0">Subtotal</div>
               </div>
 
               {/* Cart Items List */}
@@ -260,13 +257,13 @@ export default function CartPage() {
                       }`}
                     >
                       {/* ── Checkbox (mobile: top-left of card; desktop: leftmost column) ── */}
-                      <div className="flex items-center md:flex-shrink-0 md:w-5 md:justify-center self-start md:self-center mt-1 md:mt-0">
+                      <div className="flex items-center md:shrink-0 md:w-5 md:justify-center self-start md:self-center mt-1 md:mt-0">
                         <input
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => !isOOS && toggleItem(item.id)}
                           disabled={isOOS}
-                          className="w-4 h-4 accent-primary cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 rounded flex-shrink-0"
+                          className="w-4 h-4 accent-primary cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 rounded shrink-0"
                           aria-label={`Pilih ${item.name}`}
                         />
                       </div>
@@ -275,7 +272,7 @@ export default function CartPage() {
                       <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                         {/* Product Image */}
                         <div
-                          className={`w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-2xl flex items-center justify-center p-2 border-2 border-white shadow-sm flex-shrink-0 transition-transform duration-300 ${
+                          className={`w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-2xl flex items-center justify-center p-2 border-2 border-white shadow-sm shrink-0 transition-transform duration-300 ${
                             isOOS
                               ? "bg-muted grayscale"
                               : "bg-accent-orange/20 hover:scale-105"
@@ -312,16 +309,16 @@ export default function CartPage() {
                           </div>
                           <p className="font-body text-xs sm:text-sm text-muted-foreground mb-2 flex flex-wrap items-center gap-1.5 sm:gap-2">
                             <span>Varian: {item.variantName || "Standard"}</span>
-                            <span className="inline-block w-1.5 h-1.5 rounded-full bg-border-strong flex-shrink-0" />
+                            <span className="inline-block w-1.5 h-1.5 rounded-full bg-border-strong shrink-0" />
                             <span
-                              className={`font-semibold flex-shrink-0 ${
+                              className={`font-semibold shrink-0 ${
                                 isOOS ? "text-muted-foreground" : "text-primary-900"
                               }`}
                             >
                               {formatPrice(item.price)}
                             </span>
                             {item.is_member_price && !isOOS && (
-                              <span className="px-2 py-0.5 text-[10px] font-black rounded bg-accent-yellow text-foreground inline-block shadow-xs flex-shrink-0">
+                              <span className="px-2 py-0.5 text-[10px] font-black rounded bg-accent-yellow text-foreground inline-block shadow-xs shrink-0">
                                 Harga Member
                               </span>
                             )}
@@ -352,7 +349,7 @@ export default function CartPage() {
                       </div>
 
                       {/* ── Quantity Selector ──────────────────────────────────── */}
-                      <div className="flex justify-between md:justify-center items-center py-2 md:py-0 border-t border-border/40 md:border-none w-full md:w-32 lg:w-36 md:flex-shrink-0">
+                      <div className="flex justify-between md:justify-center items-center py-2 md:py-0 border-t border-border/40 md:border-none w-full md:w-32 lg:w-36 md:shrink-0">
                         <span className="md:hidden font-body text-xs sm:text-sm text-muted-foreground font-semibold">
                           Jumlah
                         </span>
@@ -408,7 +405,7 @@ export default function CartPage() {
                       </div>
 
                       {/* ── Subtotal ───────────────────────────────────────────── */}
-                      <div className="flex justify-between md:justify-end items-center py-2 md:py-0 border-t border-border/40 md:border-none w-full md:w-36 lg:w-44 md:flex-shrink-0">
+                      <div className="flex justify-between md:justify-end items-center py-2 md:py-0 border-t border-border/40 md:border-none w-full md:w-36 lg:w-44 md:shrink-0">
                         <span className="md:hidden font-body text-xs sm:text-sm text-muted-foreground font-semibold">
                           Subtotal
                         </span>
@@ -599,7 +596,7 @@ export default function CartPage() {
           {/* Guarantee Information below Card */}
           <div className="mt-4 bg-[#FAF6ED] rounded-3xl p-4 sm:p-5 border border-border flex items-start gap-3">
             <svg
-              className="w-5 h-5 text-primary flex-shrink-0 mt-0.5"
+              className="w-5 h-5 text-primary shrink-0 mt-0.5"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.5"

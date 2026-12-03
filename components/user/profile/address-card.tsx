@@ -14,6 +14,8 @@ export interface AddressData {
   district: string;
   village: string;
   postalCode: string;
+  destinationId: number | null;
+  destinationLabel: string | null;
   isPrimary: boolean;
 }
 

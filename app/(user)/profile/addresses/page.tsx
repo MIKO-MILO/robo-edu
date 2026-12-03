@@ -17,6 +17,8 @@ type ApiAddress = {
   district: string;
   village: string;
   postalCode: string;
+  destinationId: number | null;
+  destinationLabel: string | null;
   isPrimary: boolean;
 };
 
@@ -32,6 +34,8 @@ function toAddressData(a: ApiAddress): AddressData {
     district: a.district,
     village: a.village,
     postalCode: a.postalCode,
+    destinationId: a.destinationId ?? null,
+    destinationLabel: a.destinationLabel ?? null,
     isPrimary: a.isPrimary,
   };
 }

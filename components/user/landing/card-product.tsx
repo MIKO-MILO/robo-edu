@@ -94,6 +94,10 @@ export interface ProductShowcaseProps {
 export default function ProductShowcase({
   products,
 }: ProductShowcaseProps) {
+  // Tidak ada produk asli → sembunyikan seluruh section, bukan menampilkan kartu
+  // placeholder yang tidak bisa ditambahkan ke keranjang.
+  if (!products || products.length === 0) return null;
+
   return (
     <section className="relative bg-background pt-4 pb-12 sm:pt-6 lg:pt-8 px-4 sm:px-10 overflow-x-clip">
       <div className="max-w-6xl mx-auto relative">

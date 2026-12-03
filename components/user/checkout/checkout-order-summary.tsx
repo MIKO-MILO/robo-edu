@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ArrowRight, ShieldCheck, Package, Mail } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
@@ -127,6 +127,16 @@ export function CheckoutOrderSummary({
           ) : (
             <span className="font-bold text-muted-foreground">—</span>
           )}
+        </div>
+
+        {/* Tax (PPN 8%) */}
+        <div className="flex justify-between items-center">
+          <span className="text-muted-foreground font-medium">
+            PPN (8%)
+          </span>
+          <span className="font-bold text-foreground">
+            {summary ? formatIDR(summary.tax_amount) : "—"}
+          </span>
         </div>
 
         {/* Total */}

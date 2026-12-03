@@ -1,7 +1,6 @@
 import "dotenv/config";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { sql } from "drizzle-orm";
 import { shippingProviders } from "../schema/shipping-provider";
 
 /**
@@ -17,26 +16,31 @@ export const SHIPPING_PROVIDERS_SEED = [
   {
     id: "provider-jne-001",
     name: "JNE",
+    code: "jne",
     isActive: true,
   },
   {
     id: "provider-jnt-001",
     name: "J&T Express",
+    code: "jnt",
     isActive: true,
   },
   {
     id: "provider-sicepat-001",
     name: "SiCepat",
+    code: "sicepat",
     isActive: true,
   },
   {
     id: "provider-anteraja-001",
     name: "AnterAja",
+    code: "anteraja",
     isActive: true,
   },
   {
     id: "provider-pos-001",
     name: "Pos Indonesia",
+    code: "pos",
     isActive: true,
   },
 ] as const;
@@ -53,7 +57,13 @@ export async function seedShippingProviders(
       await db
         .insert(shippingProviders)
         .values(provider)
-        .onDuplicateKeyUpdate({ set: { name: provider.name, isActive: provider.isActive } });
+        .onDuplicateKeyUpdate({
+          set: {
+            name: provider.name,
+            code: provider.code,
+            isActive: provider.isActive,
+          },
+        });
       inserted++;
     } catch {
       skipped++;
@@ -70,7 +80,10 @@ export async function seedShippingProviders(
 
 // ── Standalone runner ─────────────────────────────────────────────────────────
 // Only runs when this file is executed directly (not when imported by index.ts)
-if (process.argv[1]?.endsWith("shipping-providers.ts") || process.argv[1]?.endsWith("shipping-providers.js")) {
+if (
+  process.argv[1]?.endsWith("shipping-providers.ts") ||
+  process.argv[1]?.endsWith("shipping-providers.js")
+) {
   async function main() {
     const connection = await mysql.createConnection(process.env.DATABASE_URL!);
     const db = drizzle(connection);

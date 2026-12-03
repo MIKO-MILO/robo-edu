@@ -52,6 +52,10 @@ const SETTING_SPECS: Record<string, SettingSpec> = {
   store_address: { kind: "string" },
   store_social_links: { kind: "string", jsonArray: true },
   shipping_default_provider_id: { kind: "string", fkProvider: true },
+  /** RajaOngkir (Komerce) origin subdistrict id — warehouse the store ships from. */
+  shipping_origin_id: { kind: "number" },
+  /** Human-readable origin label (e.g. "Coblong, Bandung"). */
+  shipping_origin_label: { kind: "string" },
   membership_plus_price: { kind: "number" },
   membership_plus_duration_months: { kind: "number", positiveInt: true },
   shipping_min_weight: { kind: "number" },

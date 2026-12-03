@@ -1,14 +1,24 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, MapPin, Package, Truck, FileText, Info, Loader2, AlertCircle, User, Phone } from "@/components/ui/icons";
+import {
+  ArrowLeft,
+  Info,
+  Loader2,
+  AlertCircle,
+  User,
+  Phone,
+} from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { AdminToggleSwitch as ToggleSwitch } from "@/components/ui/toggle-switch";
 
 import { CheckoutSectionHeader } from "@/components/user/checkout/checkout-section-header";
-import { CheckoutAddressCard, CheckoutAddressEmpty } from "@/components/user/checkout/checkout-address-card";
+import {
+  CheckoutAddressCard,
+  CheckoutAddressEmpty,
+} from "@/components/user/checkout/checkout-address-card";
 import { CheckoutOrderItem } from "@/components/user/checkout/checkout-order-item";
 import {
   CheckoutShippingOption,
@@ -17,7 +27,10 @@ import {
 import { CheckoutVoucherWidget } from "@/components/user/checkout/checkout-voucher-widget";
 import { CheckoutOrderSummary } from "@/components/user/checkout/checkout-order-summary";
 import { CheckoutAddressModal } from "@/components/user/checkout/checkout-address-modal";
-import { AddressForm, type AddressFormData } from "@/components/user/profile/address-form";
+import {
+  AddressForm,
+  type AddressFormData,
+} from "@/components/user/profile/address-form";
 import { getSavedAddressNotes, saveAddressNotes } from "@/lib/address-notes";
 import type { SelectedPayment } from "@/components/user/checkout/checkout-payment-method-selector";
 
@@ -61,6 +74,8 @@ interface ApiAddress {
   district: string;
   village: string;
   postalCode: string;
+  destinationId: number | null;
+  destinationLabel: string | null;
   isPrimary: boolean;
   createdAt: string;
   updatedAt: string;
@@ -81,6 +96,8 @@ function mapAddress(a: ApiAddress): UserAddress {
     district: a.district,
     village: a.village,
     postal_code: a.postalCode,
+    destination_id: a.destinationId ?? null,
+    destination_label: a.destinationLabel ?? null,
     is_primary: a.isPrimary,
     created_at: a.createdAt,
     updated_at: a.updatedAt,
@@ -114,22 +131,30 @@ export default function CheckoutPage() {
 
   // ── Data state ────────────────────────────────────────────────────────
   const [addresses, setAddresses] = useState<UserAddress[]>([]);
-  const [selectedAddress, setSelectedAddress] = useState<UserAddress | null>(null);
+  const [selectedAddress, setSelectedAddress] = useState<UserAddress | null>(
+    null,
+  );
   const [cartItems, setCartItems] = useState<CartItemDetail[]>([]);
   const [shippingOptions, setShippingOptions] = useState<ShippingOption[]>([]);
-  const [membershipStatus, setMembershipStatus] = useState<MembershipStatus>("NOT_MEMBER");
+  const [shippingNotice, setShippingNotice] = useState<string | null>(null);
+  const [membershipStatus, setMembershipStatus] =
+    useState<MembershipStatus>("NOT_MEMBER");
 
   // ── UI state ──────────────────────────────────────────────────────────
-  const [selectedShipping, setSelectedShipping] = useState<ShippingOption | null>(null);
+  const [selectedShipping, setSelectedShipping] =
+    useState<ShippingOption | null>(null);
   const [notes, setNotes] = useState("");
-  const [appliedVoucher, setAppliedVoucher] = useState<ValidateVoucherResponseData | null>(null);
+  const [appliedVoucher, setAppliedVoucher] =
+    useState<ValidateVoucherResponseData | null>(null);
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
   const [isAddressFormOpen, setIsAddressFormOpen] = useState(false);
   const [editingAddressId, setEditingAddressId] = useState<string | null>(null);
-  const [editingAddressData, setEditingAddressData] = useState<AddressFormData | null>(null);
+  const [editingAddressData, setEditingAddressData] =
+    useState<AddressFormData | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [selectedPayment, setSelectedPayment] = useState<SelectedPayment | null>(null);
+  const [selectedPayment, setSelectedPayment] =
+    useState<SelectedPayment | null>(null);
 
   // ── Dropship state (ticket frontend/46) ────────────────────────────────
   // Toggle dan form pengirim hanya relevan untuk MEMBER aktif; non-member
@@ -141,10 +166,63 @@ export default function CheckoutPage() {
   // ── Idempotency key — generated once per page load, rotated on failure ──
   const idempotencyKey = useRef(newIdempotencyKey());
 
+  // Cart item IDs yang ikut dihitung ongkir (dibaca dari sessionStorage saat
+  // load). Dipakai ulang ketika alamat berubah agar berat tetap konsisten.
+  const checkoutItemIdsRef = useRef<string[] | null>(null);
+
+  // ── Hitung ongkir asli (RajaOngkir) untuk alamat terpilih ─────────────
+  // Server menghitung ulang berdasarkan wilayah tujuan + berat item keranjang.
+  // Bila origin/RajaOngkir belum dikonfigurasi atau gagal, opsi tarif
+  // perkiraan dari /api/shipping-providers tetap dipakai dan user diberi tahu.
+  const loadShippingCost = useCallback(
+    async (address: UserAddress | null, itemIds: string[] | null) => {
+      if (!address || !address.destination_id) {
+        setShippingNotice(
+          address
+            ? "Alamat ini belum punya ID wilayah (pilih via pencarian wilayah). Ongkir memakai tarif perkiraan."
+            : null,
+        );
+        return;
+      }
+      try {
+        const res = await fetch("/api/shipping/cost", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            addressId: address.id,
+            itemIds: itemIds ?? undefined,
+          }),
+        });
+        const json: {
+          success: boolean;
+          message?: string;
+          data?: ShippingOption[];
+        } = await res.json();
+
+        if (!res.ok || !json.success) {
+          setShippingNotice(
+            json.message ?? "Gagal menghitung ongkir. Memakai tarif perkiraan.",
+          );
+          return;
+        }
+
+        const options = json.data ?? [];
+        if (options.length === 0) {
+          setShippingNotice("Tidak ada kurir yang melayani rute ini.");
+          return;
+        }
+        setShippingOptions(options);
+        setSelectedShipping(options.find((o) => o.available !== false) ?? null);
+        setShippingNotice(null);
+      } catch {
+        setShippingNotice("Gagal menghitung ongkir. Memakai tarif perkiraan.");
+      }
+    },
+    [],
+  );
+
   // ── Initial data fetch ────────────────────────────────────────────────
   const fetchPageData = useCallback(async () => {
-    setPageLoading(true);
-    setPageError(null);
     try {
       // Read the selection made on the cart page (written by cart/page.tsx
       // before navigating here). Falls back to null when absent, which means
@@ -184,19 +262,28 @@ export default function CheckoutPage() {
         try {
           const membershipJson = await membershipRes.json();
           if (membershipJson?.data?.membership_status) {
-            setMembershipStatus(membershipJson.data.membership_status as MembershipStatus);
+            setMembershipStatus(
+              membershipJson.data.membership_status as MembershipStatus,
+            );
           }
         } catch {
           // JSON parse gagal — biarkan status tetap NOT_MEMBER
         }
       }
 
-      if (!addrRes.ok) throw new Error(addrJson.message ?? "Gagal memuat alamat.");
-      if (!cartRes.ok) throw new Error(cartJson.message ?? "Gagal memuat keranjang.");
-      if (!shippingRes.ok) throw new Error(shippingJson.message ?? "Gagal memuat opsi kurir.");
+      if (!addrRes.ok)
+        throw new Error(addrJson.message ?? "Gagal memuat alamat.");
+      if (!cartRes.ok)
+        throw new Error(cartJson.message ?? "Gagal memuat keranjang.");
+      if (!shippingRes.ok)
+        throw new Error(shippingJson.message ?? "Gagal memuat opsi kurir.");
 
-      const mappedAddresses: UserAddress[] = (addrJson.data as ApiAddress[]).map(mapAddress);
-      const allItems: CartItemDetail[] = (cartJson.data.items as ApiCartItem[]).map(mapCartItem);
+      const mappedAddresses: UserAddress[] = (
+        addrJson.data as ApiAddress[]
+      ).map(mapAddress);
+      const allItems: CartItemDetail[] = (
+        cartJson.data.items as ApiCartItem[]
+      ).map(mapCartItem);
 
       // Apply selection filter: when selectedCartIds is set, show only those
       // items. If the filtered result is empty (IDs no longer in cart), the
@@ -213,38 +300,65 @@ export default function CheckoutPage() {
         return;
       }
 
+      const primaryAddress =
+        mappedAddresses.find((a) => a.is_primary) ?? mappedAddresses[0] ?? null;
+      checkoutItemIdsRef.current = selectedCartIds;
+
       setAddresses(mappedAddresses);
-      setSelectedAddress(
-        mappedAddresses.find((a) => a.is_primary) ?? mappedAddresses[0] ?? null,
-      );
+      setSelectedAddress(primaryAddress);
       setCartItems(mappedItems);
+      // Opsi tarif perkiraan dipakai dulu sebagai fallback, lalu dicoba
+      // dihitung ulang dengan ongkir asli RajaOngkir untuk alamat terpilih.
       setShippingOptions(options);
-      setSelectedShipping(options[0] ?? null);
+      setSelectedShipping(options.find((o) => o.available !== false) ?? null);
+      void loadShippingCost(primaryAddress, selectedCartIds);
     } catch (err) {
-      setPageError(err instanceof Error ? err.message : "Gagal memuat halaman checkout.");
+      setPageError(
+        err instanceof Error ? err.message : "Gagal memuat halaman checkout.",
+      );
     } finally {
       setPageLoading(false);
     }
-  }, [router]);
+  }, [router, loadShippingCost]);
 
+  // Muat data awal checkout. fetchPageData menjalankan beberapa fetch async dan
+  // baru memanggil setState di dalam callback-nya (setelah await) — bukan
+  // sinkron di body effect. Karena itu pemanggilannya dilewatkan Promise
+  // callback agar lint `react-hooks/set-state-in-effect` tidak salah membaca
+  // pemicu fetch sebagai setState sinkron di dalam effect.
   useEffect(() => {
-    void fetchPageData();
+    void Promise.resolve().then(fetchPageData);
   }, [fetchPageData]);
 
-  // Sync catatan pengiriman dari alamat yang dipilih
-  useEffect(() => {
-    if (!selectedAddress) {
-      setNotes("");
-      return;
-    }
-    const saved = getSavedAddressNotes({
-      recipientName: selectedAddress.recipient_name,
-      phone: selectedAddress.phone,
-      address: selectedAddress.address,
-      postalCode: selectedAddress.postal_code,
-    });
-    setNotes(saved);
-  }, [selectedAddress]);
+  // Retry dari layar error. setState dipanggil di event handler (bukan di dalam
+  // effect) supaya tidak memicu lint `react-hooks/set-state-in-effect`.
+  function retryLoad() {
+    setPageError(null);
+    setPageLoading(true);
+    void fetchPageData();
+  }
+
+  // Sinkronkan catatan pengiriman saat alamat terpilih berubah.
+  // Memakai pola React "adjust state during render" (bandingkan id alamat dengan
+  // render sebelumnya) agar tidak memanggil setState di dalam useEffect —
+  // menghindari lint `react-hooks/set-state-in-effect` tanpa di-disable.
+  const [prevSelectedAddressId, setPrevSelectedAddressId] = useState<
+    string | null
+  >(selectedAddress?.id ?? null);
+  const selectedAddressId = selectedAddress?.id ?? null;
+  if (selectedAddressId !== prevSelectedAddressId) {
+    setPrevSelectedAddressId(selectedAddressId);
+    setNotes(
+      selectedAddress
+        ? getSavedAddressNotes({
+            recipientName: selectedAddress.recipient_name,
+            phone: selectedAddress.phone,
+            address: selectedAddress.address,
+            postalCode: selectedAddress.postal_code,
+          })
+        : "",
+    );
+  }
 
   // ── Derived summary ───────────────────────────────────────────────────
   const subtotal = cartItems.reduce((sum, item) => sum + item.line_total, 0);
@@ -281,7 +395,10 @@ export default function CheckoutPage() {
   // handleSubmitOrder refuses to send a request.
   const validationErrors = validateCheckoutState({
     address: selectedAddress
-      ? { id: selectedAddress.id, recipient_name: selectedAddress.recipient_name }
+      ? {
+          id: selectedAddress.id,
+          recipient_name: selectedAddress.recipient_name,
+        }
       : null,
     shipping: selectedShipping
       ? {
@@ -302,7 +419,8 @@ export default function CheckoutPage() {
     senderName: dropshipActive ? senderName : undefined,
     senderPhone: dropshipActive ? senderPhone : undefined,
   });
-  const canSubmit = validationErrors.length === 0 && !isSubmitting && !pageLoading;
+  const canSubmit =
+    validationErrors.length === 0 && !isSubmitting && !pageLoading;
 
   // ── Voucher handler ───────────────────────────────────────────────────
   // Fungsi validasi dipakai baik saat user menekan "Terapkan" maupun saat
@@ -310,7 +428,11 @@ export default function CheckoutPage() {
   async function validateVoucherCode(
     code: string,
     currentSubtotal: number,
-  ): Promise<{ success: boolean; data?: ValidateVoucherResponseData; error?: string }> {
+  ): Promise<{
+    success: boolean;
+    data?: ValidateVoucherResponseData;
+    error?: string;
+  }> {
     try {
       const res = await fetch("/api/vouchers/validate", {
         method: "POST",
@@ -342,11 +464,10 @@ export default function CheckoutPage() {
   useEffect(() => {
     if (!appliedVoucher) return;
 
-    // Subtotal 0 berarti cart kosong — tidak ada yang perlu direvalidasi
-    if (subtotal === 0) {
-      setAppliedVoucher(null);
-      return;
-    }
+    // Subtotal 0 berarti cart kosong — tidak ada yang perlu direvalidasi.
+    // (Dalam kondisi ini halaman mengalihkan ke /cart, jadi state voucher tidak
+    // lagi relevan dan tidak perlu di-set di dalam effect.)
+    if (subtotal === 0) return;
 
     let cancelled = false;
     validateVoucherCode(appliedVoucher.code, subtotal).then((result) => {
@@ -365,7 +486,9 @@ export default function CheckoutPage() {
       }
     });
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subtotal]);
 
@@ -388,6 +511,8 @@ export default function CheckoutPage() {
       district: addr.district,
       village: addr.village ?? "",
       postalCode: addr.postal_code ?? "",
+      destinationId: addr.destination_id ?? null,
+      destinationLabel: addr.destination_label ?? null,
       isPrimary: addr.is_primary,
       notes: getSavedAddressNotes({
         recipientName: addr.recipient_name,
@@ -428,7 +553,9 @@ export default function CheckoutPage() {
     }
     if (!selectedAddress || !selectedShipping || !selectedPayment) {
       // Defence in depth — validateCheckoutState should have caught this
-      setSubmitError("Data checkout belum lengkap. Periksa kembali isian Anda.");
+      setSubmitError(
+        "Data checkout belum lengkap. Periksa kembali isian Anda.",
+      );
       return;
     }
 
@@ -524,7 +651,8 @@ export default function CheckoutPage() {
       // Redirect ke halaman pembayaran dedicated (Snap popup) — bukan ke hosted Midtrans page
       router.push(`/payment/${json.data.orderId}`);
     } catch (err) {
-      const errMsg = err instanceof Error ? err.message : "Terjadi kesalahan. Coba lagi.";
+      const errMsg =
+        err instanceof Error ? err.message : "Terjadi kesalahan. Coba lagi.";
       setSubmitError(errMsg);
       setIsSubmitting(false);
       // Rotate idempotency key agar retry diperlakukan sebagai request baru
@@ -534,7 +662,10 @@ export default function CheckoutPage() {
       // Backend sudah mengembalikan item keranjang ke DB (ticket payment/13),
       // jadi kita refresh supaya sidebar cart dan halaman keranjang menampilkan
       // item dengan benar — tanpa error "404 Item tidak ditemukan".
-      if (errMsg.includes("PAYMENT_CHARGE_FAILED") || errMsg.includes("payment gateway")) {
+      if (
+        errMsg.includes("PAYMENT_CHARGE_FAILED") ||
+        errMsg.includes("payment gateway")
+      ) {
         void refreshCart();
       }
     }
@@ -560,11 +691,13 @@ export default function CheckoutPage() {
           <AlertCircle className="w-12 h-12 text-red-400" />
           <p className="font-body text-sm text-muted-foreground">{pageError}</p>
           <div className="flex gap-3">
-            <Button variant="outline" size="sm" onClick={() => void fetchPageData()}>
+            <Button variant="outline" size="sm" onClick={retryLoad}>
               Coba Lagi
             </Button>
             <Link href="/cart">
-              <Button variant="primary" size="sm">Kembali ke Keranjang</Button>
+              <Button variant="primary" size="sm">
+                Kembali ke Keranjang
+              </Button>
             </Link>
           </div>
         </div>
@@ -599,14 +732,14 @@ export default function CheckoutPage() {
       {/* Main 2-Column Grid */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
           {/* ── LEFT COLUMN ─────────────────────────────────────────── */}
           <div className="lg:col-span-7 space-y-6">
-
             {/* Section 1 — Alamat (dropship: label berubah, ticket frontend/46) */}
             <section className="bg-card rounded-2xl p-6 shadow-sm">
               <CheckoutSectionHeader
-                title={dropshipActive ? "Alamat Pembeli Akhir" : "Alamat Pengiriman"}
+                title={
+                  dropshipActive ? "Alamat Pembeli Akhir" : "Alamat Pengiriman"
+                }
                 subtitle={
                   dropshipActive
                     ? "Alamat tujuan akhir — dibaca oleh pembeli dari Anda, bukan RoboEdu"
@@ -617,7 +750,6 @@ export default function CheckoutPage() {
                     onClick={() => setIsAddressModalOpen(true)}
                     variant="primary"
                     size="xs"
-
                     className="rounded-full shadow-xs"
                   >
                     + Ganti Alamat
@@ -634,9 +766,7 @@ export default function CheckoutPage() {
                   notes={notes}
                 />
               ) : (
-                <CheckoutAddressEmpty
-                  onAddNew={openAddAddressForm}
-                />
+                <CheckoutAddressEmpty onAddNew={openAddAddressForm} />
               )}
 
               {/* Dropship — hanya MEMBER aktif yang melihat toggle & form */}
@@ -685,9 +815,11 @@ export default function CheckoutPage() {
                           />
                         </div>
                       </div>
-                      {(senderName.trim() === "" || senderPhone.trim() === "") && (
+                      {(senderName.trim() === "" ||
+                        senderPhone.trim() === "") && (
                         <p className="text-xs text-destructive">
-                          Nama dan nomor telepon pengirim wajib diisi untuk pesanan dropship.
+                          Nama dan nomor telepon pengirim wajib diisi untuk
+                          pesanan dropship.
                         </p>
                       )}
                     </div>
@@ -715,7 +847,8 @@ export default function CheckoutPage() {
 
               <div className="mt-4 p-3 rounded-xl bg-accent-soft-blue/30 flex items-center gap-2.5 text-xs text-foreground font-medium">
                 <Info className="w-4 h-4 text-primary shrink-0" />
-                Semua pesanan dicek QC oleh teknisi RoboEdu dan dikemas aman dengan bubble wrap berlapis tebal.
+                Semua pesanan dicek QC oleh teknisi RoboEdu dan dikemas aman
+                dengan bubble wrap berlapis tebal.
               </div>
             </section>
 
@@ -726,12 +859,21 @@ export default function CheckoutPage() {
                 subtitle="Pengiriman resmi terintegrasi dengan tracking otomatis"
               />
 
+              {shippingNotice && (
+                <div className="mb-3 flex items-start gap-2 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-body">
+                  <Info className="w-4 h-4 shrink-0 mt-0.5" />
+                  {shippingNotice}
+                </div>
+              )}
+
               <div className="space-y-3">
                 {shippingOptions.map((option) => (
                   <CheckoutShippingOption
                     key={`${option.provider_id}-${option.service}`}
                     option={option}
-                    isSelected={selectedShipping?.service === option.service}
+                    isSelected={
+                      selectedShipping?.provider_id === option.provider_id
+                    }
                     onSelect={setSelectedShipping}
                   />
                 ))}
@@ -785,6 +927,7 @@ export default function CheckoutPage() {
         onSelect={(addr) => {
           setSelectedAddress(addr);
           setIsAddressModalOpen(false);
+          void loadShippingCost(addr, checkoutItemIdsRef.current);
         }}
         onAddNew={() => {
           setIsAddressModalOpen(false);

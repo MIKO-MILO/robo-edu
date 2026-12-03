@@ -1,56 +1,55 @@
 import { NextResponse } from "next/server";
-import { eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { db } from "@/src/db";
 import { shippingProviders } from "@/src/db/schema";
 
 export const runtime = "nodejs";
 
 /**
- * Shipping service definitions.
- * Cost is a flat rate in Rupiah. In production this would come from a
- * courier API (RajaOngkir, etc.) keyed on origin + destination postal code.
+ * Default service template applied to every active courier.
+ *
+ * Checkout menampilkan SATU pilihan per kurir aktif — persis seperti daftar
+ * kurir yang dikelola admin. Biaya di sini hanya preview statis; nilai final
+ * dihitung ulang server-side saat order dibuat, dan akan digantikan tarif asli
+ * begitu integrasi hitung ongkir RajaOngkir (Tahap 3) selesai.
  */
-const SERVICES = [
-  {
-    service: "REG",
-    service_label: "Reguler (EZ)",
-    badge: "Paling Populer",
-    badge_variant: "green" as const,
-    estimate: "2 – 3 Hari Kerja",
-    cost: 20_000,
-    note: "Langsung antar ke alamat",
-  },
-  {
-    service: "YES",
-    service_label: "Fast / Next Day Super",
-    badge: "Prioritas Lab",
-    badge_variant: "yellow" as const,
-    estimate: "1 – 2 Hari Kerja",
-    cost: 35_000,
-    note: "Garansi tepat waktu",
-  },
-];
+const DEFAULT_SERVICE = {
+  service_label: "Reguler",
+  estimate: "2 – 4 Hari Kerja",
+  cost: 20_000,
+  note: "Langsung antar ke alamat",
+};
 
 /**
  * GET /api/shipping-providers
- * Returns active shipping providers joined with their available service options.
- * If no providers are seeded yet, falls back to a built-in J&T entry so the
- * checkout page is never empty.
+ * Returns ONE shipping option per ACTIVE provider so checkout reflects exactly
+ * the courier list configured in admin. Falls back to a built-in J&T entry when
+ * the table is empty so checkout is never empty.
  */
 export async function GET() {
   try {
     const providers = await db
-      .select({ id: shippingProviders.id, name: shippingProviders.name })
+      .select({
+        id: shippingProviders.id,
+        name: shippingProviders.name,
+        code: shippingProviders.code,
+      })
       .from(shippingProviders)
-      .where(eq(shippingProviders.isActive, true));
+      .where(eq(shippingProviders.isActive, true))
+      .orderBy(asc(shippingProviders.name));
 
-    // Use the first active provider; fall back to a stub if the table is empty.
-    const provider = providers[0] ?? { id: "jnt-default", name: "J&T" };
+    const list =
+      providers.length > 0
+        ? providers
+        : [{ id: "jnt-default", name: "J&T", code: "jnt" }];
 
-    const options = SERVICES.map((svc) => ({
+    const options = list.map((provider) => ({
       provider_id: provider.id,
       provider_name: provider.name,
-      ...svc,
+      // `service` unik per option (kode kurir) — dipakai sebagai value radio di
+      // checkout. Backend mencatat layanan milik provider saat order dibuat.
+      service: provider.code ?? provider.name.toLowerCase().replace(/\s+/g, "-"),
+      ...DEFAULT_SERVICE,
     }));
 
     return NextResponse.json({ success: true, data: options });

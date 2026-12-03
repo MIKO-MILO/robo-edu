@@ -18,7 +18,10 @@ import {
   voucherUsages,
   vouchers,
 } from "@/src/db/schema";
-import { chargeCoreApi, type PaymentInstruction } from "@/src/lib/payments/midtrans";
+import {
+  chargeCoreApi,
+  type PaymentInstruction,
+} from "@/src/lib/payments/midtrans";
 import { getSetting } from "@/src/lib/services/settings-service";
 import { enqueuePaymentReconcile } from "@/src/lib/queue/order-queue";
 
@@ -154,7 +157,11 @@ export async function createPaymentTransaction(
   // ── 0. Idempotency check ──────────────────────────────────────────────────
   if (input.idempotencyKey) {
     const [existing] = await db
-      .select({ id: orders.id, orderNumber: orders.orderNumber, total: orders.total })
+      .select({
+        id: orders.id,
+        orderNumber: orders.orderNumber,
+        total: orders.total,
+      })
       .from(orders)
       .where(
         and(
@@ -185,8 +192,10 @@ export async function createPaymentTransaction(
           orderNumber: existing.orderNumber,
           total: Number(existing.total),
           paymentMethod: existingPayment.paymentType,
-          paymentChannel: existingPayment.paymentChannel ?? input.paymentChannel,
-          paymentInstruction: existingPayment.paymentInstruction as PaymentInstruction,
+          paymentChannel:
+            existingPayment.paymentChannel ?? input.paymentChannel,
+          paymentInstruction:
+            existingPayment.paymentInstruction as PaymentInstruction,
           expiryTime: existingPayment.expiryTime?.toISOString() ?? null,
           status: existingPayment.status,
         };
@@ -204,22 +213,6 @@ export async function createPaymentTransaction(
       throw new Error("Dropship orders require a sender phone (senderPhone).");
     }
   }
-
-  // Variables set inside the DB transaction, used outside for the Core API call
-  let txResult!: {
-    id: string;
-    number: string;
-    total: number;
-    items: PricedCartItem[];
-    discountAmount: number;
-    shippingCost: number;
-    expiresAt: Date;
-    paymentId: string;
-    /** Cart ID of the user — needed to restore items on charge failure. */
-    cartId: string | null;
-    /** Snapshot of the cart items deleted during checkout — needed for compensation. */
-    cartSnapshot: Array<{ id: string; cartId: string; productId: string; variantId: string; quantity: number }>;
-  };
 
   const result = await db.transaction(async (tx) => {
     // ── Validate address ────────────────────────────────────────────────────
@@ -253,10 +246,7 @@ export async function createPaymentTransaction(
       .select({ count: count() })
       .from(orders)
       .where(
-        and(
-          eq(orders.userId, input.userId),
-          eq(orders.status, "PENDING"),
-        ),
+        and(eq(orders.userId, input.userId), eq(orders.status, "PENDING")),
       );
     if ((pendingCount?.count ?? 0) >= 3) {
       throw new Error("PENDING_ORDER_LIMIT: user already has 3 pending orders");
@@ -351,7 +341,8 @@ export async function createPaymentTransaction(
               AND ${productVariants.stock} >= ${qty}`,
       );
       // The result is a ResultSetHeader; affectedRows === 0 means stock was insufficient
-      const affectedRows = (updateResult as { affectedRows?: number }).affectedRows ?? 0;
+      const affectedRows =
+        (updateResult as { affectedRows?: number }).affectedRows ?? 0;
       if (affectedRows === 0) {
         throw new Error(
           `STOCK_INSUFFICIENT: ${item.productName} does not have enough stock`,
@@ -396,7 +387,7 @@ export async function createPaymentTransaction(
 
     // ── 8. expires_at from settings ─────────────────────────────────────────
     const rawHours = await getSetting("order_expires_hours");
-    const expiryHours = rawHours ? (Number(rawHours) || 24) : 24;
+    const expiryHours = rawHours ? Number(rawHours) || 24 : 24;
     const expiresAt = new Date(now.getTime() + expiryHours * 60 * 60 * 1000);
 
     const id = crypto.randomUUID();
@@ -544,7 +535,6 @@ export async function createPaymentTransaction(
     };
   });
 
-  txResult = result;
   const { id, number, total, items, expiresAt, paymentId } = result;
   const midtransOrderId = result.midtransOrderId;
 
@@ -569,21 +559,43 @@ export async function createPaymentTransaction(
   const useAggregate =
     discountApplied > 0 || Math.abs(computedFromParts - Number(total)) > 1;
 
-  let itemDetails: Array<{ id: string; name: string; price: number; quantity: number }>;
+  let itemDetails: Array<{
+    id: string;
+    name: string;
+    price: number;
+    quantity: number;
+  }>;
   if (useAggregate) {
-    itemDetails = [{ id: "ORDER", name: "Pembayaran RoboEdu", price: total, quantity: 1 }];
+    itemDetails = [
+      { id: "ORDER", name: "Pembayaran RoboEdu", price: total, quantity: 1 },
+    ];
   } else {
     const taxLine = Number(total) - expectedBase;
     itemDetails = [...baseItems];
     if (shippingApplied > 0) {
-      itemDetails.push({ id: "SHIPPING", name: "Biaya pengiriman", price: shippingApplied, quantity: 1 });
+      itemDetails.push({
+        id: "SHIPPING",
+        name: "Biaya pengiriman",
+        price: shippingApplied,
+        quantity: 1,
+      });
     }
     if (taxLine > 0) {
-      itemDetails.push({ id: "TAX", name: "Pajak PPN", price: taxLine, quantity: 1 });
+      itemDetails.push({
+        id: "TAX",
+        name: "Pajak PPN",
+        price: taxLine,
+        quantity: 1,
+      });
     }
-    const sumCheck = itemDetails.reduce((s, it) => s + it.price * it.quantity, 0);
+    const sumCheck = itemDetails.reduce(
+      (s, it) => s + it.price * it.quantity,
+      0,
+    );
     if (sumCheck !== Number(total)) {
-      itemDetails = [{ id: "ORDER", name: "Pembayaran RoboEdu", price: total, quantity: 1 }];
+      itemDetails = [
+        { id: "ORDER", name: "Pembayaran RoboEdu", price: total, quantity: 1 },
+      ];
     }
   }
 
@@ -659,7 +671,7 @@ export async function createPaymentTransaction(
     // ── 16. Compensation: restore stock, cancel order, fail payment ────────
     await db.transaction(async (tx) => {
       // Restore stock for each item
-      for (const item of txResult.items) {
+      for (const item of result.items) {
         await tx
           .update(productVariants)
           .set({ stock: sql`${productVariants.stock} + ${item.quantity}` })
@@ -707,17 +719,17 @@ export async function createPaymentTransaction(
     // their cart. Runs in its own transaction + try/catch so a restore failure
     // can never roll back the stock/order/voucher compensation above.
     try {
-      if (txResult.cartId && txResult.cartSnapshot.length > 0) {
+      if (result.cartId && result.cartSnapshot.length > 0) {
         await db.transaction(async (tx) => {
           // Re-fetch the cart (the row could have been deleted meanwhile).
           const [currentCart] = await tx
             .select({ id: carts.id })
             .from(carts)
-            .where(eq(carts.id, txResult.cartId!))
+            .where(eq(carts.id, result.cartId!))
             .limit(1);
           if (!currentCart) return;
 
-          for (const snapshot of txResult.cartSnapshot) {
+          for (const snapshot of result.cartSnapshot) {
             // Conflict-safe: if the same variant is already back in the cart
             // (e.g. the user re-added it in another tab), merge quantities
             // instead of inserting a duplicate row.
@@ -738,8 +750,14 @@ export async function createPaymentTransaction(
                 .set({ quantity: existing.quantity + snapshot.quantity })
                 .where(eq(cartItems.id, existing.id));
             } else {
+              // Pertahankan cart_items.id ASLI saat mengembalikan item.
+              // Kalau dibuat ulang dengan UUID baru, pilihan item yang masih
+              // dipegang client (mis. `checkout_selected_ids` di sessionStorage
+              // yang dikirim sebagai `itemIds` saat retry) menunjuk ke ID yang
+              // sudah mati → retry berikutnya gagal "Cart is empty or contains
+              // unavailable products".
               await tx.insert(cartItems).values({
-                id: crypto.randomUUID(),
+                id: snapshot.id,
                 cartId: currentCart.id,
                 productId: snapshot.productId,
                 variantId: snapshot.variantId,
@@ -758,11 +776,14 @@ export async function createPaymentTransaction(
     // Re-throw as PAYMENT_CHARGE_FAILED so the route returns 422.
     // Embed any gateway status_code / status_message so checkout-handler can
     // surface a more specific message to the client (ticket payment/14).
-    const rawMsg = chargeError instanceof Error ? chargeError.message : "Charge failed";
+    const rawMsg =
+      chargeError instanceof Error ? chargeError.message : "Charge failed";
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const e = chargeError as any;
-    const gatewayCode: string | undefined = e?.ApiResponse?.status_code ?? e?.status_code;
-    const gatewayMsg: string | undefined = e?.ApiResponse?.status_message ?? e?.status_message;
+    const gatewayCode: string | undefined =
+      e?.ApiResponse?.status_code ?? e?.status_code;
+    const gatewayMsg: string | undefined =
+      e?.ApiResponse?.status_message ?? e?.status_message;
 
     const detailSuffix =
       gatewayCode || gatewayMsg

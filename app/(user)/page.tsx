@@ -33,6 +33,33 @@ import { mapVoucherToPromoItem } from "@/types/voucher";
 import type { VoucherPromoItem } from "@/types/voucher";
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Price / review helpers (sama persis dengan halaman /product)
+// ─────────────────────────────────────────────────────────────────────────────
+
+function formatPrice(price: number): string {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(price);
+}
+
+function formatMemberPrice(
+  memberMin: number | null,
+  memberMax: number | null,
+): string | undefined {
+  if (!memberMin) return undefined;
+  if (!memberMax || memberMin === memberMax) return formatPrice(memberMin);
+  return `${formatPrice(memberMin)} – ${formatPrice(memberMax)}`;
+}
+
+function formatReviewCount(count: number | null): string {
+  if (!count) return "Belum ada ulasan";
+  return `${count} ulasan`;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Fetch landing page config from DB (singleton row).
 // Falls back to defaults if the row doesn't exist yet.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -178,16 +205,18 @@ export default async function HomePage() {
   let landingProducts: ProductItem[] = [];
   try {
     const result = await getProducts({ limit: 6, sort: "newest" });
-    landingProducts = result.data.map((p, index) => ({
-      id: index + 1,
+    landingProducts = result.data.map((p) => ({
+      id: p.id,
+      slug: p.slug,
       name: p.name,
       category: p.productType?.name ?? "",
       image: p.image ?? "/images/product.webp",
-      price: new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0,
-      }).format(p.price.min ?? 0),
+      price: formatPrice(p.price.min ?? 0),
+      priceRaw: p.price.min ?? 0,
+      memberPrice: formatMemberPrice(p.price.member_min, p.price.member_max),
+      rating: p.rating_avg ?? 0,
+      reviewCount: formatReviewCount(p.review_count),
+      outOfStock: p.stock === 0,
     }));
   } catch {
     // Fallback ke data default jika fetch gagal

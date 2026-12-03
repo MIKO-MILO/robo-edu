@@ -37,7 +37,7 @@ function getDb() {
     _pool = mysql.createPool({ uri: process.env.DATABASE_URL!, connectionLimit: 2 });
     _db = drizzle(_pool);
   }
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+   
   return _db;
 }
 

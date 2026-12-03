@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { FormField } from "@/components/ui/form-field";
@@ -12,7 +12,14 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { Loader2, MapPin, CheckCircle2, AlertCircle, X } from "@/components/ui/icons";
+import {
+  Loader2,
+  MapPin,
+  Search,
+  CheckCircle2,
+  AlertCircle,
+  X,
+} from "@/components/ui/icons";
 import { getSavedAddressNotes, saveAddressNotes } from "@/lib/address-notes";
 
 export interface AddressFormData {
@@ -25,6 +32,10 @@ export interface AddressFormData {
   district: string;
   village: string;
   postalCode: string;
+  /** RajaOngkir destination id (tingkat subdistrict) — dipakai untuk hitung ongkir. */
+  destinationId: number | null;
+  /** Label wilayah RajaOngkir untuk ditampilkan kembali. */
+  destinationLabel: string | null;
   isPrimary: boolean;
   notes?: string;
 }
@@ -39,16 +50,20 @@ const EMPTY_FORM: AddressFormData = {
   district: "",
   village: "",
   postalCode: "",
+  destinationId: null,
+  destinationLabel: null,
   isPrimary: false,
   notes: "",
 };
 
-interface PostalSuggestion {
-  postalCode: string;
-  village: string;
-  district: string;
-  city: string;
-  province: string;
+interface DestinationSuggestion {
+  id: number;
+  label: string;
+  provinceName: string;
+  cityName: string;
+  districtName: string;
+  subdistrictName: string;
+  zipCode: string;
 }
 
 interface AddressFormProps {
@@ -70,7 +85,8 @@ const REGION_FIELDS: Array<{
   { key: "village", label: "Kelurahan / Desa", placeholder: "mis. Lebakgede" },
 ];
 
-const FORM_CONTROL_CLASS = "bg-card border-border-strong focus-visible:border-ring";
+const FORM_CONTROL_CLASS =
+  "bg-card border-border-strong focus-visible:border-ring";
 
 export function AddressForm({
   open,
@@ -83,15 +99,34 @@ export function AddressForm({
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Postal code lookup state
-  const [postalStatus, setPostalStatus] = useState<"idle" | "loading" | "found" | "error">("idle");
-  const [postalMessage, setPostalMessage] = useState("");
-  const [suggestions, setSuggestions] = useState<PostalSuggestion[]>([]);
-  const [showSuggestions, setShowSuggestions] = useState(false);
-  const lookupTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Region autocomplete (RajaOngkir) state
+  const [destQuery, setDestQuery] = useState("");
+  const [destStatus, setDestStatus] = useState<
+    "idle" | "loading" | "found" | "empty" | "error"
+  >("idle");
+  const [destMessage, setDestMessage] = useState("");
+  const [destResults, setDestResults] = useState<DestinationSuggestion[]>([]);
+  const [showDestResults, setShowDestResults] = useState(false);
+  const destTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Sync form when dialog opens
-  useEffect(() => {
+  // Postal-code autofill state
+  const [postalStatus, setPostalStatus] = useState<
+    "idle" | "loading" | "found" | "error"
+  >("idle");
+  const [postalMessage, setPostalMessage] = useState("");
+  const [postalSuggestions, setPostalSuggestions] = useState<
+    DestinationSuggestion[]
+  >([]);
+  const [showPostalSuggestions, setShowPostalSuggestions] = useState(false);
+  const postalTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Reset isi form saat dialog dibuka.
+  // Memakai pola React "adjust state during render" (bandingkan `open` dengan
+  // render sebelumnya) sehingga tidak perlu setState di dalam useEffect —
+  // menghindari lint `react-hooks/set-state-in-effect` tanpa di-disable.
+  const [prevOpen, setPrevOpen] = useState(open);
+  if (open !== prevOpen) {
+    setPrevOpen(open);
     if (open) {
       setForm(
         initialData
@@ -102,26 +137,113 @@ export function AddressForm({
           : { ...EMPTY_FORM, isPrimary: isFirstAddress },
       );
       setError(null);
+      setDestQuery(initialData?.destinationLabel ?? "");
+      setDestStatus(initialData?.destinationLabel ? "found" : "idle");
+      setDestMessage(
+        initialData?.destinationLabel
+          ? `Wilayah terpilih: ${initialData.destinationLabel}`
+          : "",
+      );
+      setDestResults([]);
+      setShowDestResults(false);
       setPostalStatus("idle");
       setPostalMessage("");
-      setSuggestions([]);
-      setShowSuggestions(false);
+      setPostalSuggestions([]);
+      setShowPostalSuggestions(false);
     }
-  }, [open, initialData, isFirstAddress]);
+  }
 
-  function set<K extends keyof AddressFormData>(key: K, value: AddressFormData[K]) {
+  function set<K extends keyof AddressFormData>(
+    key: K,
+    value: AddressFormData[K],
+  ) {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
 
-  // ── Postal code lookup ────────────────────────────────────────────────
+  // ── Region search (debounced) ─────────────────────────────────────────
+  function handleDestQueryChange(value: string) {
+    setDestQuery(value);
+    setShowDestResults(false);
+    setDestResults([]);
+
+    if (destTimeout.current) clearTimeout(destTimeout.current);
+
+    const query = value.trim();
+    if (query.length < 3) {
+      setDestStatus("idle");
+      setDestMessage("");
+      return;
+    }
+
+    setDestStatus("loading");
+    setDestMessage("");
+    destTimeout.current = setTimeout(() => void searchDestinations(query), 400);
+  }
+
+  async function searchDestinations(query: string) {
+    try {
+      const res = await fetch(
+        `/api/shipping/destinations?search=${encodeURIComponent(query)}&limit=10`,
+        { cache: "no-store" },
+      );
+      const json: {
+        success: boolean;
+        message?: string;
+        data?: DestinationSuggestion[];
+      } = await res.json();
+
+      if (!res.ok || !json.success) {
+        setDestStatus("error");
+        setDestMessage(json.message ?? "Gagal mencari wilayah.");
+        return;
+      }
+
+      const data = json.data ?? [];
+      if (data.length === 0) {
+        setDestStatus("empty");
+        setDestMessage(
+          "Wilayah tidak ditemukan. Coba kata kunci lain atau isi manual.",
+        );
+        return;
+      }
+
+      setDestResults(data);
+      setDestStatus("idle");
+      setDestMessage("");
+      setShowDestResults(true);
+    } catch {
+      setDestStatus("error");
+      setDestMessage("Gagal menghubungi layanan wilayah. Isi manual.");
+    }
+  }
+
+  function applyDestination(d: DestinationSuggestion) {
+    setForm((prev) => ({
+      ...prev,
+      destinationId: d.id,
+      destinationLabel: d.label,
+      province: d.provinceName,
+      city: d.cityName,
+      district: d.districtName,
+      village: d.subdistrictName,
+      postalCode: d.zipCode || prev.postalCode,
+    }));
+    setDestQuery(d.label);
+    setDestStatus("found");
+    setDestMessage(`Wilayah terpilih: ${d.label}`);
+    setDestResults([]);
+    setShowDestResults(false);
+  }
+
+  // ── Postal-code autofill (pakai RajaOngkir) ───────────────────────────
   function handlePostalCodeChange(value: string) {
-    // Only allow digits, max 5
+    // Hanya digit, maksimal 5 karakter
     const cleaned = value.replace(/\D/g, "").slice(0, 5);
     set("postalCode", cleaned);
-    setShowSuggestions(false);
-    setSuggestions([]);
+    setShowPostalSuggestions(false);
+    setPostalSuggestions([]);
 
-    if (lookupTimeout.current) clearTimeout(lookupTimeout.current);
+    if (postalTimeout.current) clearTimeout(postalTimeout.current);
 
     if (cleaned.length < 5) {
       setPostalStatus("idle");
@@ -132,48 +254,63 @@ export function AddressForm({
     // Debounce 400ms setelah digit ke-5
     setPostalStatus("loading");
     setPostalMessage("");
-    lookupTimeout.current = setTimeout(() => void lookupPostalCode(cleaned), 400);
+    postalTimeout.current = setTimeout(
+      () => void lookupPostalCode(cleaned),
+      400,
+    );
   }
 
   async function lookupPostalCode(code: string) {
     try {
-      const res = await fetch(`/api/postal-code/${code}`);
-      const json: { success: boolean; message?: string; data?: PostalSuggestion[] } = await res.json();
+      const res = await fetch(
+        `/api/shipping/destinations?search=${encodeURIComponent(code)}&limit=10`,
+        { cache: "no-store" },
+      );
+      const json: {
+        success: boolean;
+        message?: string;
+        data?: DestinationSuggestion[];
+      } = await res.json();
 
-      if (!json.success || !json.data?.length) {
+      if (!res.ok || !json.success) {
         setPostalStatus("error");
-        setPostalMessage(json.message ?? "Kode pos tidak ditemukan.");
+        setPostalMessage(
+          json.message ?? "Gagal mencari wilayah dari kode pos.",
+        );
         return;
       }
 
-      setSuggestions(json.data);
+      const all = json.data ?? [];
+      // Prioritaskan hasil dengan kode pos yang persis sama.
+      const exact = all.filter((d) => d.zipCode === code);
+      const candidates = exact.length > 0 ? exact : all;
 
-      if (json.data.length === 1) {
-        // Langsung isi jika hanya satu hasil
-        applyPostalSuggestion(json.data[0]);
-        setPostalStatus("found");
-        setPostalMessage(`${json.data[0].village}, ${json.data[0].district}, ${json.data[0].city}`);
-      } else {
-        // Tampilkan pilihan kelurahan
-        setPostalStatus("found");
-        setPostalMessage(`Ditemukan ${json.data.length} kelurahan — pilih salah satu`);
-        setShowSuggestions(true);
+      if (candidates.length === 0) {
+        setPostalStatus("error");
+        setPostalMessage("Kode pos tidak ditemukan. Isi alamat manual.");
+        return;
       }
+
+      if (candidates.length === 1) {
+        applyDestination(candidates[0]);
+        setPostalStatus("found");
+        setPostalMessage(
+          `${candidates[0].subdistrictName}, ${candidates[0].districtName}, ${candidates[0].cityName}`,
+        );
+        return;
+      }
+
+      // Lebih dari satu wilayah dengan kode pos sama — tampilkan pilihan.
+      setPostalSuggestions(candidates);
+      setPostalStatus("found");
+      setPostalMessage(
+        `Ditemukan ${candidates.length} wilayah — pilih salah satu`,
+      );
+      setShowPostalSuggestions(true);
     } catch {
       setPostalStatus("error");
-      setPostalMessage("Gagal mengambil data kode pos. Isi manual.");
+      setPostalMessage("Gagal menghubungi layanan wilayah. Isi manual.");
     }
-  }
-
-  function applyPostalSuggestion(s: PostalSuggestion) {
-    setForm((prev) => ({
-      ...prev,
-      province: s.province,
-      city: s.city,
-      district: s.district,
-      village: s.village,
-    }));
-    setShowSuggestions(false);
   }
 
   // ── Submit ────────────────────────────────────────────────────────────
@@ -182,8 +319,15 @@ export function AddressForm({
     setError(null);
 
     const required: (keyof AddressFormData)[] = [
-      "label", "recipientName", "phone", "address",
-      "province", "city", "district", "village", "postalCode",
+      "label",
+      "recipientName",
+      "phone",
+      "address",
+      "province",
+      "city",
+      "district",
+      "village",
+      "postalCode",
     ];
     for (const field of required) {
       if (!String(form[field]).trim()) {
@@ -205,12 +349,15 @@ export function AddressForm({
   }
 
   const isEditing = Boolean(initialData);
-
-  // Apakah field wilayah sudah terisi via autofill
-  const regionFilled = form.province && form.city && form.district && form.village;
+  const hasDestination = form.destinationId !== null;
 
   return (
-    <Dialog open={open} onOpenChange={(isOpen) => { if (!isOpen && !isSaving) onClose(); }}>
+    <Dialog
+      open={open}
+      onOpenChange={(isOpen) => {
+        if (!isOpen && !isSaving) onClose();
+      }}
+    >
       <DialogContent
         showCloseButton={false}
         className="w-[95vw] sm:max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-card p-6 sm:p-7 gap-5"
@@ -223,8 +370,9 @@ export function AddressForm({
             type="button"
             variant="ghost"
             size="icon-sm"
-
-            onClick={() => { if (!isSaving) onClose(); }}
+            onClick={() => {
+              if (!isSaving) onClose();
+            }}
             aria-label="Tutup"
             className="w-9 h-9 rounded-full bg-muted/60 hover:bg-muted text-foreground shrink-0"
           >
@@ -272,7 +420,7 @@ export function AddressForm({
                 value={form.address}
                 onChange={(e) => set("address", e.target.value)}
                 rows={2}
-                className={`${FORM_CONTROL_CLASS} min-h-[72px]`}
+                className={`${FORM_CONTROL_CLASS} min-h-18`}
               />
             </FormField>
 
@@ -282,93 +430,177 @@ export function AddressForm({
                 value={form.notes ?? ""}
                 onChange={(e) => set("notes", e.target.value)}
                 rows={2}
-                className={`${FORM_CONTROL_CLASS} min-h-[72px]`}
+                className={`${FORM_CONTROL_CLASS} min-h-18`}
               />
             </FormField>
           </div>
 
-          {/* ── Kode Pos — autofill trigger ── */}
-          <FormField label="Kode Pos" required>
-            <div className="flex items-center gap-2 max-w-[220px]">
-              <div className="relative flex-1">
+          {/* ── Cari Wilayah (autocomplete RajaOngkir) ── */}
+          <FormField
+            label="Cari Wilayah Pengiriman"
+            hint="Ketik nama kecamatan, kelurahan, kota, atau kode pos lalu pilih hasil yang sesuai."
+          >
+            <div className="relative">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                <Input
+                  placeholder="mis. Lebakgede, Coblong, Bandung"
+                  value={destQuery}
+                  onChange={(e) => handleDestQueryChange(e.target.value)}
+                  className={`${FORM_CONTROL_CLASS} pl-9 pr-9`}
+                />
+                {destStatus === "loading" && (
+                  <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 animate-spin text-muted-foreground" />
+                )}
+              </div>
+
+              {destMessage && (
+                <p
+                  className={`text-xs mt-1.5 flex items-center gap-1 ${
+                    destStatus === "found"
+                      ? "text-success"
+                      : destStatus === "error" || destStatus === "empty"
+                        ? "text-danger"
+                        : "text-muted-foreground"
+                  }`}
+                >
+                  {destStatus === "found" && (
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  )}
+                  {(destStatus === "error" || destStatus === "empty") && (
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                  )}
+                  {destMessage}
+                </p>
+              )}
+
+              {showDestResults && destResults.length > 0 && (
+                <div className="mt-2 border border-border rounded-xl overflow-hidden shadow-sm bg-card">
+                  <ul className="divide-y divide-border max-h-56 overflow-y-auto">
+                    {destResults.map((d) => (
+                      <li key={d.id}>
+                        <button
+                          type="button"
+                          onClick={() => applyDestination(d)}
+                          className="w-full text-left px-3 py-2.5 hover:bg-primary/5 transition-colors"
+                        >
+                          <span className="flex items-start gap-2">
+                            <MapPin className="w-3.5 h-3.5 text-primary mt-0.5 shrink-0" />
+                            <span>
+                              <span className="text-sm font-semibold text-foreground">
+                                {d.label}
+                              </span>
+                              <span className="text-xs text-muted-foreground block">
+                                {[
+                                  d.subdistrictName,
+                                  d.zipCode ? `Kode pos ${d.zipCode}` : "",
+                                ]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                              </span>
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </FormField>
+
+          {/* ── Wilayah (terisi otomatis, tapi bisa diedit manual) ── */}
+          <div className="flex flex-col gap-3">
+            {/* Banner saat wilayah sudah dipilih dari pencarian */}
+            {hasDestination && (
+              <div className="flex items-center gap-2 text-xs text-success bg-success-bg/30 border border-success/30 rounded-xl px-3 py-2">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                Wilayah otomatis terisi dari pencarian. Bisa diedit manual jika
+                perlu.
+              </div>
+            )}
+
+            {/* Kode Pos — pemicu auto-fill wilayah */}
+            <FormField
+              label="Kode Pos"
+              required
+              hint="Isi 5 digit untuk mengisi wilayah otomatis."
+            >
+              <div className="relative max-w-55">
                 <Input
                   placeholder="mis. 40132"
                   value={form.postalCode}
                   maxLength={5}
                   inputMode="numeric"
                   onChange={(e) => handlePostalCodeChange(e.target.value)}
-                  className={
+                  className={`pr-9 ${
                     postalStatus === "found"
                       ? "bg-card border-success focus-visible:ring-success/30"
                       : postalStatus === "error"
-                      ? "bg-card border-danger focus-visible:ring-danger/30"
-                      : FORM_CONTROL_CLASS
-                  }
+                        ? "bg-card border-danger focus-visible:ring-danger/30"
+                        : FORM_CONTROL_CLASS
+                  }`}
                 />
+                {postalStatus === "loading" && (
+                  <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 animate-spin text-muted-foreground shrink-0" />
+                )}
+                {postalStatus === "found" && (
+                  <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-success shrink-0" />
+                )}
+                {postalStatus === "error" && (
+                  <AlertCircle className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-danger shrink-0" />
+                )}
               </div>
-              {postalStatus === "loading" && (
-                <Loader2 className="w-4 h-4 animate-spin text-muted-foreground shrink-0" />
-              )}
-              {postalStatus === "found" && (
-                <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
-              )}
-              {postalStatus === "error" && (
-                <AlertCircle className="w-4 h-4 text-danger shrink-0" />
-              )}
-            </div>
 
-            {/* Status message */}
-            {postalMessage && (
-              <p className={`text-xs flex items-center gap-1 ${
-                postalStatus === "found" ? "text-success" : "text-danger"
-              }`}>
-                {postalMessage}
-              </p>
-            )}
-
-            {/* Dropdown pilih kelurahan jika lebih dari satu */}
-            {showSuggestions && suggestions.length > 1 && (
-              <div className="border border-border rounded-xl overflow-hidden shadow-sm">
-                <p className="text-xs font-semibold text-muted-foreground px-3 pt-2.5 pb-1.5 bg-muted/40">
-                  Pilih kelurahan:
+              {postalMessage && (
+                <p
+                  className={`text-xs flex items-center gap-1 ${
+                    postalStatus === "found" ? "text-success" : "text-danger"
+                  }`}
+                >
+                  {postalMessage}
                 </p>
-                <ul className="divide-y divide-border max-h-48 overflow-y-auto">
-                  {suggestions.map((s, i) => (
-                    <li key={i}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          applyPostalSuggestion(s);
-                          setPostalMessage(`${s.village}, ${s.district}, ${s.city}`);
-                        }}
-                        className="w-full text-left px-3 py-2.5 hover:bg-primary/5 transition-colors"
-                      >
-                        <span className="flex items-start gap-2">
-                          <MapPin className="w-3.5 h-3.5 text-primary mt-0.5 shrink-0" />
-                          <span>
-                            <span className="text-sm font-semibold text-foreground">{s.village}</span>
-                            <span className="text-xs text-muted-foreground block">
-                              {s.district} · {s.city} · {s.province}
+              )}
+
+              {/* Dropdown pilih wilayah jika lebih dari satu */}
+              {showPostalSuggestions && postalSuggestions.length > 1 && (
+                <div className="border border-border rounded-xl overflow-hidden shadow-sm bg-card">
+                  <p className="text-xs font-semibold text-muted-foreground px-3 pt-2.5 pb-1.5 bg-muted/40">
+                    Pilih wilayah:
+                  </p>
+                  <ul className="divide-y divide-border max-h-48 overflow-y-auto">
+                    {postalSuggestions.map((s) => (
+                      <li key={s.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            applyDestination(s);
+                            setPostalMessage(
+                              `${s.subdistrictName}, ${s.districtName}, ${s.cityName}`,
+                            );
+                            setShowPostalSuggestions(false);
+                          }}
+                          className="w-full text-left px-3 py-2.5 hover:bg-primary/5 transition-colors"
+                        >
+                          <span className="flex items-start gap-2">
+                            <MapPin className="w-3.5 h-3.5 text-primary mt-0.5 shrink-0" />
+                            <span>
+                              <span className="text-sm font-semibold text-foreground">
+                                {s.subdistrictName}
+                              </span>
+                              <span className="text-xs text-muted-foreground block">
+                                {s.districtName} · {s.cityName} ·{" "}
+                                {s.provinceName}
+                              </span>
                             </span>
                           </span>
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </FormField>
-
-          {/* ── Wilayah (autofilled, tapi bisa diedit manual) ── */}
-          <div className="flex flex-col gap-3">
-            {/* Banner autofill berhasil */}
-            {regionFilled && postalStatus === "found" && !showSuggestions && (
-              <div className="flex items-center gap-2 text-xs text-success bg-success-bg/30 border border-success/30 rounded-xl px-3 py-2">
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                Wilayah otomatis terisi dari kode pos. Bisa diedit manual jika perlu.
-              </div>
-            )}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </FormField>
 
             {/* Province, City, District & Village */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
@@ -400,15 +632,12 @@ export function AddressForm({
           </label>
 
           {/* Error */}
-          {error && (
-            <p className="text-sm text-danger font-medium">{error}</p>
-          )}
+          {error && <p className="text-sm text-danger font-medium">{error}</p>}
 
           <DialogFooter className="pt-4 mt-1 border-t border-border/15 flex items-center justify-end gap-3">
             <Button
               type="button"
               variant="ghost"
-
               onClick={onClose}
               disabled={isSaving}
               className="rounded-full px-5 text-muted-foreground hover:text-foreground font-semibold"
@@ -418,7 +647,6 @@ export function AddressForm({
             <Button
               type="submit"
               variant="primary"
-
               disabled={isSaving}
               className="rounded-full px-6 shadow-xs"
             >

@@ -146,6 +146,7 @@ export async function GET(
       subtotal: Number(order.subtotal),
       discount_amount: Number(order.discountAmount),
       shipping_cost: Number(order.shippingCost),
+      tax_amount: Number(order.taxAmount),
       total: Number(order.total),
       voucher_code_snapshot: order.voucherCodeSnapshot ?? null,
       is_dropship: order.isDropship === true,

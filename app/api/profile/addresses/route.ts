@@ -13,6 +13,19 @@ async function requireUserId() {
   return userId;
 }
 
+/** Normalize an optional RajaOngkir destination id (subdistrict level). */
+function parseDestinationId(value: unknown): number | null {
+  const n = Number(value);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+/** Normalize an optional RajaOngkir destination label. */
+function parseDestinationLabel(value: unknown): string | null {
+  return typeof value === "string" && value.trim()
+    ? value.trim().slice(0, 255)
+    : null;
+}
+
 /**
  * GET /api/profile/addresses
  * Returns all addresses belonging to the authenticated user.
@@ -20,7 +33,10 @@ async function requireUserId() {
 export async function GET() {
   const userId = await requireUserId();
   if (!userId) {
-    return NextResponse.json({ success: false, message: "Silakan login terlebih dahulu." }, { status: 401 });
+    return NextResponse.json(
+      { success: false, message: "Silakan login terlebih dahulu." },
+      { status: 401 },
+    );
   }
 
   try {
@@ -33,7 +49,10 @@ export async function GET() {
     return NextResponse.json({ success: true, data: addresses });
   } catch (error) {
     console.error("GET /api/profile/addresses error:", error);
-    return NextResponse.json({ success: false, message: "Gagal mengambil daftar alamat." }, { status: 500 });
+    return NextResponse.json(
+      { success: false, message: "Gagal mengambil daftar alamat." },
+      { status: 500 },
+    );
   }
 }
 
@@ -45,23 +64,59 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const userId = await requireUserId();
   if (!userId) {
-    return NextResponse.json({ success: false, message: "Silakan login terlebih dahulu." }, { status: 401 });
+    return NextResponse.json(
+      { success: false, message: "Silakan login terlebih dahulu." },
+      { status: 401 },
+    );
   }
 
   try {
     const body = await request.json();
-    const { label, recipientName, phone, address, province, city, district, village, postalCode, isPrimary } = body;
+    const {
+      label,
+      recipientName,
+      phone,
+      address,
+      province,
+      city,
+      district,
+      village,
+      postalCode,
+      destinationId,
+      destinationLabel,
+      isPrimary,
+    } = body;
 
     if (
-      !label?.trim() || !recipientName?.trim() || !phone?.trim() ||
-      !address?.trim() || !province?.trim() || !city?.trim() ||
-      !district?.trim() || !village?.trim() || !postalCode?.trim()
+      !label?.trim() ||
+      !recipientName?.trim() ||
+      !phone?.trim() ||
+      !address?.trim() ||
+      !province?.trim() ||
+      !city?.trim() ||
+      !district?.trim() ||
+      !village?.trim() ||
+      !postalCode?.trim()
     ) {
-      return NextResponse.json({ success: false, message: "Semua field alamat wajib diisi." }, { status: 400 });
+      return NextResponse.json(
+        { success: false, message: "Semua field alamat wajib diisi." },
+        { status: 400 },
+      );
     }
 
-    if (label.length > 50 || recipientName.length > 150 || phone.length > 30 || postalCode.length > 10) {
-      return NextResponse.json({ success: false, message: "Data alamat melebihi batas karakter yang diizinkan." }, { status: 400 });
+    if (
+      label.length > 50 ||
+      recipientName.length > 150 ||
+      phone.length > 30 ||
+      postalCode.length > 10
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Data alamat melebihi batas karakter yang diizinkan.",
+        },
+        { status: 400 },
+      );
     }
 
     const makePrimary = Boolean(isPrimary);
@@ -72,7 +127,12 @@ export async function POST(request: NextRequest) {
         await tx
           .update(userAddresses)
           .set({ isPrimary: false })
-          .where(and(eq(userAddresses.userId, userId), eq(userAddresses.isPrimary, true)));
+          .where(
+            and(
+              eq(userAddresses.userId, userId),
+              eq(userAddresses.isPrimary, true),
+            ),
+          );
       }
 
       // Check if this is the first address — make it primary automatically
@@ -96,13 +156,21 @@ export async function POST(request: NextRequest) {
         district: district.trim(),
         village: village.trim(),
         postalCode: postalCode.trim(),
+        destinationId: parseDestinationId(destinationId),
+        destinationLabel: parseDestinationLabel(destinationLabel),
         isPrimary: shouldBePrimary,
       });
     });
 
-    return NextResponse.json({ success: true, message: "Alamat berhasil ditambahkan." }, { status: 201 });
+    return NextResponse.json(
+      { success: true, message: "Alamat berhasil ditambahkan." },
+      { status: 201 },
+    );
   } catch (error) {
     console.error("POST /api/profile/addresses error:", error);
-    return NextResponse.json({ success: false, message: "Gagal menyimpan alamat." }, { status: 500 });
+    return NextResponse.json(
+      { success: false, message: "Gagal menyimpan alamat." },
+      { status: 500 },
+    );
   }
 }

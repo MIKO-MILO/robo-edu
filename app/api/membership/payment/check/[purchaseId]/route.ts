@@ -2,11 +2,34 @@ import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/src/db";
-import { membershipPurchases, payments } from "@/src/db/schema";
+import { membershipPurchases, payments, users } from "@/src/db/schema";
 import { getSessionUserId } from "@/src/lib/auth/session";
 import { getCoreApiClient } from "@/src/lib/payments/midtrans";
 
 export const runtime = "nodejs";
+
+/**
+ * Tambah `months` bulan ke `date` dengan aman (clamp ke hari terakhir bulan
+ * tujuan). Disalin dari webhook agar perpanjangan membership konsisten antara
+ * jalur webhook dan jalur polling manual.
+ */
+function addMonthsSafe(date: Date, months: number): Date {
+  const result = new Date(date);
+  const targetMonth = result.getMonth() + months;
+  const targetYear = result.getFullYear() + Math.floor(targetMonth / 12);
+  const normalizedMonth = ((targetMonth % 12) + 12) % 12;
+  const lastDayOfTarget = new Date(
+    targetYear,
+    normalizedMonth + 1,
+    0,
+  ).getDate();
+  result.setFullYear(
+    targetYear,
+    normalizedMonth,
+    Math.min(result.getDate(), lastDayOfTarget),
+  );
+  return result;
+}
 
 /**
  * POST /api/membership/payment/check/[purchaseId]
@@ -40,6 +63,8 @@ export async function POST(
     .select({
       id: membershipPurchases.id,
       status: membershipPurchases.status,
+      userId: membershipPurchases.userId,
+      durationMonthsSnapshot: membershipPurchases.durationMonthsSnapshot,
     })
     .from(membershipPurchases)
     .where(
@@ -71,7 +96,10 @@ export async function POST(
 
   if (!payment) {
     return NextResponse.json(
-      { success: false, message: "Tidak ada data pembayaran untuk pembelian ini." },
+      {
+        success: false,
+        message: "Tidak ada data pembayaran untuk pembelian ini.",
+      },
       { status: 404 },
     );
   }
@@ -89,9 +117,9 @@ export async function POST(
   try {
     const coreApi = getCoreApiClient();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const notification = await (coreApi as any).transaction.status(
+    const notification = (await (coreApi as any).transaction.status(
       payment.midtransOrderId,
-    ) as {
+    )) as {
       transaction_status: string;
       fraud_status?: string;
       transaction_id?: string;
@@ -145,12 +173,62 @@ export async function POST(
       })
       .where(eq(payments.id, payment.id));
 
-    // ── If PAID, update membership purchase ──────────────────────────────────
+    // ── If PAID, activate membership (mirror webhook logic) ─────────────────
+    // Jalur polling manual harus mengaktifkan membership juga, bukan hanya
+    // menandai purchase PAID — kalau tidak, webhook yang gagal terkirim
+    // (mis. dev tanpa tunnel) membuat pembayaran sukses tetapi status user
+    // tetap NOT_MEMBER.
     if (newStatus === "PAID") {
-      await db
-        .update(membershipPurchases)
-        .set({ status: "PAID", paidAt: now })
-        .where(eq(membershipPurchases.id, purchaseId));
+      await db.transaction(async (tx) => {
+        const durationMonths = purchase.durationMonthsSnapshot;
+        const startsAt = now;
+        const endsAt = addMonthsSafe(startsAt, durationMonths);
+
+        let finalExpiresAt = endsAt;
+
+        // Idempotent: hanya aktivasi user sekali (kalau purchase belum PAID).
+        if (purchase.status !== "PAID") {
+          const [currentUser] = await tx
+            .select({
+              membershipStatus: users.membershipStatus,
+              membershipExpiresAt: users.membershipExpiresAt,
+            })
+            .from(users)
+            .where(eq(users.id, purchase.userId))
+            .limit(1);
+
+          // Perpanjangan: kalau membership masih aktif, tambah dari tanggal
+          // berakhir yang ada, bukan dari sekarang.
+          if (
+            currentUser?.membershipStatus === "MEMBER" &&
+            currentUser.membershipExpiresAt &&
+            new Date(currentUser.membershipExpiresAt) > startsAt
+          ) {
+            finalExpiresAt = addMonthsSafe(
+              new Date(currentUser.membershipExpiresAt),
+              durationMonths,
+            );
+          }
+
+          await tx
+            .update(users)
+            .set({
+              membershipStatus: "MEMBER",
+              membershipExpiresAt: finalExpiresAt,
+            })
+            .where(eq(users.id, purchase.userId));
+        }
+
+        await tx
+          .update(membershipPurchases)
+          .set({
+            status: "PAID",
+            paidAt: startsAt,
+            startsAt,
+            endsAt: finalExpiresAt,
+          })
+          .where(eq(membershipPurchases.id, purchaseId));
+      });
     } else if (newStatus === "FAILED" || newStatus === "EXPIRED") {
       await db
         .update(membershipPurchases)
