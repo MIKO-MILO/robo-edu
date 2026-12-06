@@ -79,7 +79,7 @@ export function AddressCard({
       {/* Actions */}
       <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-border/60">
         {!address.isPrimary && (
-          <Button
+          <Button neo={false}
             variant="outline"
             size="sm"
             onClick={() => onSetPrimary(address)}
@@ -90,7 +90,7 @@ export function AddressCard({
             Jadikan Utama
           </Button>
         )}
-        <Button
+        <Button neo={false}
           variant="ghost"
           size="sm"
           onClick={() => onEdit(address)}
@@ -99,7 +99,7 @@ export function AddressCard({
           <Pencil className="w-3.5 h-3.5" />
           Edit
         </Button>
-        <Button
+        <Button neo={false}
           variant="ghost"
           size="sm"
           onClick={() => onDelete(address)}

@@ -39,7 +39,8 @@ export function OrderStatusTabs({
       role="tablist"
       aria-label="Filter status pesanan"
       className={cn(
-        "flex flex-wrap items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-none",
+        // -mx-1 dan px-1 dihapus agar tab bergeser pas ke kiri
+        "flex flex-wrap items-center gap-2 overflow-x-auto pb-1 pl-0 pr-4 scrollbar-none",
         className
       )}
     >
@@ -54,17 +55,17 @@ export function OrderStatusTabs({
             aria-selected={isActive}
             onClick={() => onTabChange(tab.key)}
             className={cn(
-              "flex items-center gap-2 px-5 py-2.5 rounded-full font-body font-bold text-sm whitespace-nowrap cursor-pointer transition-all duration-150 select-none active:scale-95 border-2 border-foreground",
+              "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-body font-bold text-xs whitespace-nowrap cursor-pointer transition-all duration-150 select-none active:scale-95",
               isActive
-                ? "bg-accent-soft-blue text-foreground neo-shadow scale-100"
-                : "bg-card text-muted-foreground hover:text-foreground hover:bg-muted/50 neo-shadow neo-shadow-hover"
+                ? "bg-accent-soft-blue text-foreground shadow-sm scale-100"
+                : "bg-card text-muted-foreground hover:text-foreground hover:bg-muted/50 shadow-sm"
             )}
           >
             <span>{tab.label}</span>
             {typeof count === "number" && (
               <span
                 className={cn(
-                  "px-2 py-0.5 rounded-full text-xs font-heading font-bold border border-foreground transition-colors",
+                  "px-2 py-0.5 rounded-full text-xs font-heading font-bold transition-colors",
                   isActive
                     ? "bg-card text-foreground"
                     : "bg-muted text-muted-foreground"

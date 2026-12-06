@@ -169,7 +169,7 @@ export function AvatarCropModal({
 
         {/* ── Actions ── */}
         <div className="flex gap-2 px-5 pb-5 pt-2">
-          <Button
+          <Button neo={false}
             type="button"
             variant="outline"
             className="flex-1"
@@ -179,7 +179,7 @@ export function AvatarCropModal({
             <X className="w-4 h-4" />
             Batal
           </Button>
-          <Button
+          <Button neo={false}
             type="button"
             variant="primary"
             className="flex-1"

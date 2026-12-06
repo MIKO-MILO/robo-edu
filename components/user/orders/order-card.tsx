@@ -114,7 +114,7 @@ export function OrderCard({
   return (
     <article
       aria-labelledby={`order-${order.id}-title`}
-      className="w-full bg-card border-2 border-foreground rounded-3xl overflow-hidden flex flex-col transition-all"
+      className="w-full bg-card shadow-sm rounded-3xl overflow-hidden flex flex-col transition-all"
     >
       {/* ── Order Header Bar ──────────────────────────────── */}
       <div className="bg-muted border-b-2 border-foreground p-4 sm:px-6 flex flex-wrap justify-between items-start sm:items-center gap-4 text-xs font-body">
@@ -192,7 +192,7 @@ export function OrderCard({
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <Button
+            <Button neo={false}
               variant="card"
               size="xs"
               onClick={() => onReview?.(order.order_number)}
@@ -219,7 +219,7 @@ export function OrderCard({
               Paketmu sudah tiba? Konfirmasi penerimaan agar pesanan selesai.
             </span>
           </div>
-          <Button
+          <Button neo={false}
             variant="primary"
             size="xs"
             disabled={confirmingId === order.id}
@@ -243,7 +243,7 @@ export function OrderCard({
               Selesaikan pembayaranmu agar pesanan dapat segera diproses penjual.
             </span>
           </div>
-          <Button
+          <Button neo={false}
             variant="primary"
             size="xs"
             onClick={() => onPayNow?.(order.order_number)}
@@ -282,7 +282,7 @@ export function OrderCard({
               src={firstItem?.image_url}
               alt={firstItem?.product_name_snapshot || "Produk RoboEdu"}
               size="full"
-              className="rounded-2xl border-2 border-foreground neo-shadow-icon"
+              className="rounded-2xl shadow-sm"
             />
           </div>
 
@@ -316,7 +316,7 @@ export function OrderCard({
               {/* PENDING ACTIONS */}
               {order.status === "PENDING" && (
                 <>
-                  <Button
+                  <Button neo={false}
                     variant="primary"
                     size="sm"
                     onClick={() => onPayNow?.(order.order_number)}
@@ -325,7 +325,7 @@ export function OrderCard({
                     <CreditCard className="w-4 h-4" />
                     Bayar Sekarang
                   </Button>
-                  <Button
+                  <Button neo={false}
                     variant="card"
                     size="sm"
                     onClick={() => onCancelOrder?.(order.order_number)}
@@ -335,7 +335,7 @@ export function OrderCard({
                     Batalkan
                   </Button>
                   <Link href={`/profile/orders/${order.id}`}>
-                    <Button variant="card" size="sm">
+                    <Button neo={false} variant="card" size="sm">
                       Lihat Detail
                     </Button>
                   </Link>
@@ -346,12 +346,12 @@ export function OrderCard({
               {(order.status === "PAID" || order.status === "PROCESSING") && (
                 <>
                   <Link href={`/profile/orders/${order.id}`}>
-                    <Button variant="primary" size="sm">
+                    <Button neo={false} variant="primary" size="sm">
                       Lihat Detail
                     </Button>
                   </Link>
                   <Link href="/contact">
-                    <Button variant="card" size="sm">
+                    <Button neo={false} variant="card" size="sm">
                       Hubungi Bantuan
                     </Button>
                   </Link>
@@ -361,7 +361,7 @@ export function OrderCard({
               {/* SHIPPED ACTIONS */}
               {order.status === "SHIPPED" && (
                 <>
-                  <Button
+                  <Button neo={false}
                     variant="primary"
                     size="sm"
                     onClick={() => onTrackPackage?.(order.order_number)}
@@ -371,7 +371,7 @@ export function OrderCard({
                     Lacak Paket
                   </Button>
                   <Link href={`/profile/orders/${order.id}`}>
-                    <Button variant="card" size="sm">
+                    <Button neo={false} variant="card" size="sm">
                       Lihat Detail
                     </Button>
                   </Link>
@@ -381,7 +381,7 @@ export function OrderCard({
               {/* DELIVERED / COMPLETED ACTIONS */}
               {(order.status === "DELIVERED" || order.status === "COMPLETED") && (
                 <>
-                  <Button
+                  <Button neo={false}
                     variant="primary"
                     size="sm"
                     onClick={() =>
@@ -394,7 +394,7 @@ export function OrderCard({
                   </Button>
 
                   {order.status === "DELIVERED" && (
-                    <Button
+                    <Button neo={false}
                       variant="primary"
                       size="sm"
                       disabled={confirmingId === order.id}
@@ -410,7 +410,7 @@ export function OrderCard({
                   )}
 
                   {order.status === "COMPLETED" && (
-                    <Button
+                    <Button neo={false}
                       variant="card"
                       size="sm"
                       onClick={() => onReview?.(order.order_number)}
@@ -421,7 +421,7 @@ export function OrderCard({
                     </Button>
                   )}
 
-                  <Button
+                  <Button neo={false}
                     variant="card"
                     size="sm"
                     onClick={() => onTrackPackage?.(order.order_number)}
@@ -432,7 +432,7 @@ export function OrderCard({
                   </Button>
 
                   <Link href={`/profile/orders/${order.id}`}>
-                    <Button variant="card" size="sm">
+                    <Button neo={false} variant="card" size="sm">
                       Detail
                     </Button>
                   </Link>
@@ -442,7 +442,7 @@ export function OrderCard({
               {/* CANCELLED / REFUNDED ACTIONS */}
               {(order.status === "CANCELLED" || order.status === "REFUNDED") && (
                 <>
-                  <Button
+                  <Button neo={false}
                     variant="primary"
                     size="sm"
                     onClick={() =>
@@ -454,7 +454,7 @@ export function OrderCard({
                     Beli Lagi
                   </Button>
                   <Link href={`/profile/orders/${order.id}`}>
-                    <Button variant="card" size="sm">
+                    <Button neo={false} variant="card" size="sm">
                       Lihat Detail
                     </Button>
                   </Link>

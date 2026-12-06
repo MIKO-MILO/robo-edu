@@ -157,10 +157,10 @@ export function OrderReviewModal({
   // ── Render ────────────────────────────────────────────────────────────
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-md border-2 border-foreground bg-card p-6 sm:p-7 rounded-3xl neo-shadow">
-        <DialogHeader className="border-b-2 border-foreground pb-4 text-left">
+      <DialogContent className="max-w-md border border-border-strong bg-card p-6 sm:p-7 rounded-3xl [&>button]:border-0 [&>button]:shadow-none">
+        <DialogHeader className="border-b border-border-strong pb-4 text-left">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-accent-yellow border-2 border-foreground neo-shadow-icon">
+            <div className="p-2 rounded-xl bg-accent-yellow border-2 border-foreground">
               <Star className="w-5 h-5 text-foreground fill-amber-400" />
             </div>
             <div>
@@ -185,7 +185,7 @@ export function OrderReviewModal({
         {/* ── Sukses ───────────────────────────────────────────── */}
         {!itemsLoading && isSuccess && (
           <div className="py-8 flex flex-col items-center text-center gap-3">
-            <div className="w-16 h-16 rounded-full bg-accent-green border-2 border-foreground flex items-center justify-center neo-shadow animate-bounce">
+            <div className="w-16 h-16 rounded-full bg-accent-green border-2 border-foreground flex items-center justify-center animate-bounce">
               <CheckCircle2 className="w-8 h-8 text-foreground" />
             </div>
             <h4 className="font-heading font-bold text-lg text-foreground">
@@ -208,7 +208,7 @@ export function OrderReviewModal({
                 key={item.order_item_id}
                 type="button"
                 onClick={() => setSelectedItem(item)}
-                className="w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl border-2 border-foreground hover:border-primary hover:bg-primary/5 transition-all text-left neo-shadow-icon cursor-pointer"
+                className="w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-primary-300 hover:border-primary hover:bg-primary/5 transition-all text-left cursor-pointer"
               >
                 <div>
                   <p className="font-heading font-bold text-sm text-foreground line-clamp-1">
@@ -250,7 +250,7 @@ export function OrderReviewModal({
         {!itemsLoading && !isSuccess && selectedItem && (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4 py-2">
             {/* Nama produk */}
-            <div className="bg-muted p-3.5 rounded-2xl border border-foreground">
+            <div className="bg-card p-3.5 rounded-2xl border border-primary">
               <p className="text-xs font-body text-muted-foreground">Produk yang diulas:</p>
               <p className="font-heading font-bold text-sm text-foreground line-clamp-1 mt-0.5">
                 {selectedItem.product_name}
@@ -300,7 +300,7 @@ export function OrderReviewModal({
                 onChange={(e) => setComment(e.target.value)}
                 disabled={isSubmitting}
                 placeholder="Bagaimana kualitas komponen, kemudahan perakitan, dan panduannya?"
-                className="w-full bg-muted/40 border-2 border-foreground rounded-2xl p-3 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary neo-shadow-icon transition-all resize-none disabled:opacity-60"
+                className="w-full bg-card border border-primary rounded-2xl p-3 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all resize-none disabled:opacity-60"
               />
             </div>
 
@@ -316,7 +316,8 @@ export function OrderReviewModal({
             <div className="flex justify-end gap-2.5 pt-2">
               <Button
                 type="button"
-                variant="card"
+                variant="outline-thin"
+                neo={false}
                 size="default"
                 onClick={onClose}
                 disabled={isSubmitting}
@@ -326,6 +327,7 @@ export function OrderReviewModal({
               <Button
                 type="submit"
                 variant="primary"
+                neo={false}
                 size="default"
                 disabled={isSubmitting}
                 className="gap-2 min-w-[120px]"

@@ -111,8 +111,8 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-card border-2 border-foreground rounded-2xl overflow-hidden">
-      <div className="flex items-center gap-2.5 px-5 py-4 border-b-2 border-foreground bg-muted/30">
+    <div className="bg-card rounded-2xl overflow-hidden">
+      <div className="flex items-center gap-2.5 px-5 py-4 border-b border-border bg-muted/30">
         {icon}
         <h2 className="font-heading font-bold text-sm text-foreground">{title}</h2>
       </div>
@@ -170,7 +170,7 @@ export default function ComplaintDetailPage() {
           {error ?? "Komplain tidak ditemukan."}
         </p>
         <Link href="/profile/complaints">
-          <Button variant="outline" size="sm">Kembali ke Daftar Komplain</Button>
+          <Button neo={false} variant="outline" size="sm">Kembali ke Daftar Komplain</Button>
         </Link>
       </div>
     );
@@ -183,8 +183,8 @@ export default function ComplaintDetailPage() {
       {/* Back + Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Link href="/profile/complaints">
-            <Button variant="outline" size="sm" className="gap-1.5">
+           <Link href="/profile/orders">
+            <Button neo={false} variant="card" size="sm" className="gap-1.5">
               <ArrowLeft className="w-4 h-4" />
               Kembali
             </Button>
@@ -277,7 +277,7 @@ export default function ComplaintDetailPage() {
                     href={att.file_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-xl overflow-hidden border-2 border-foreground hover:border-primary transition-colors"
+                    className="rounded-xl overflow-hidden hover:border-primary transition-colors"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -292,7 +292,7 @@ export default function ComplaintDetailPage() {
                     href={att.file_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-3 py-3 rounded-xl border-2 border-foreground hover:border-primary transition-colors bg-muted/30"
+                    className="flex items-center gap-2 px-3 py-3 rounded-xl hover:border-primary transition-colors bg-muted/30"
                   >
                     <Paperclip className="w-4 h-4 text-primary shrink-0" />
                     <span className="font-body text-xs text-foreground truncate">{att.file_name}</span>

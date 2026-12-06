@@ -114,7 +114,7 @@ function ReviewSection({ item, form, onChange, onSubmit }: ReviewSectionProps) {
 
   if (item.already_reviewed || form.isSubmitted) {
     return (
-      <div className="rounded-3xl border-2 border-foreground bg-card p-5 neo-shadow flex flex-col gap-3">
+      <div className="rounded-3xl bg-card p-5 shadow-sm flex flex-col gap-3">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="font-heading font-bold text-sm text-foreground line-clamp-2">
@@ -140,7 +140,7 @@ function ReviewSection({ item, form, onChange, onSubmit }: ReviewSectionProps) {
             value={form.isSubmitted ? form.comment : ""}
             readOnly
             placeholder="Sudah diulas sebelumnya"
-            className="w-full bg-muted/40 border-2 border-foreground rounded-2xl p-3 text-sm font-body text-foreground placeholder:text-muted-foreground resize-none"
+            className="w-full bg-muted/40 rounded-2xl p-3 text-sm font-body text-foreground placeholder:text-muted-foreground resize-none"
           />
         </div>
       </div>
@@ -148,7 +148,7 @@ function ReviewSection({ item, form, onChange, onSubmit }: ReviewSectionProps) {
   }
 
   return (
-    <div className="rounded-3xl border-2 border-foreground bg-card p-5 neo-shadow flex flex-col gap-4">
+    <div className="rounded-3xl bg-card p-5 shadow-sm flex flex-col gap-4">
       {/* Product name */}
       <div>
         <p className="font-heading font-bold text-sm text-foreground line-clamp-2">
@@ -189,7 +189,7 @@ function ReviewSection({ item, form, onChange, onSubmit }: ReviewSectionProps) {
           onChange={(e) => onChange({ comment: e.target.value })}
           disabled={form.isSubmitting}
           placeholder="Bagaimana kualitas komponen, kemudahan perakitan, dan panduannya?"
-          className="w-full bg-muted/40 border-2 border-foreground rounded-2xl p-3 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary neo-shadow-icon transition-all resize-none disabled:opacity-60"
+          className="w-full bg-muted/40 rounded-2xl p-3 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all resize-none disabled:opacity-60"
         />
       </div>
 
@@ -213,7 +213,7 @@ function ReviewSection({ item, form, onChange, onSubmit }: ReviewSectionProps) {
             {form.previews.map((src, i) => (
               <div
                 key={src}
-                className="relative w-16 h-16 rounded-xl overflow-hidden border-2 border-foreground neo-shadow-icon"
+                className="relative w-16 h-16 rounded-xl overflow-hidden"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={src} alt={`foto-${i + 1}`} className="w-full h-full object-cover" />
@@ -235,7 +235,7 @@ function ReviewSection({ item, form, onChange, onSubmit }: ReviewSectionProps) {
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={form.isSubmitting}
-                className="w-16 h-16 rounded-xl border-2 border-dashed border-foreground flex flex-col items-center justify-center gap-1 hover:bg-muted transition-colors disabled:opacity-60 cursor-pointer"
+                className="w-16 h-16 rounded-xl border-2 border-dashed border-border flex flex-col items-center justify-center gap-1 hover:bg-muted transition-colors disabled:opacity-60 cursor-pointer"
                 aria-label="Tambah foto"
               >
                 <ImagePlus className="w-5 h-5 text-muted-foreground" />
@@ -249,7 +249,7 @@ function ReviewSection({ item, form, onChange, onSubmit }: ReviewSectionProps) {
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={form.isSubmitting}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-dashed border-foreground hover:bg-muted transition-colors text-sm font-body text-muted-foreground disabled:opacity-60 cursor-pointer w-full justify-center"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-dashed border-border hover:bg-muted transition-colors text-sm font-body text-muted-foreground disabled:opacity-60 cursor-pointer w-full justify-center"
           >
             <ImagePlus className="w-4 h-4" />
             Tambahkan Foto
@@ -277,7 +277,7 @@ function ReviewSection({ item, form, onChange, onSubmit }: ReviewSectionProps) {
 
       {/* Submit button */}
       <div className="flex justify-end pt-1">
-        <Button
+        <Button neo={false}
           type="button"
           variant="primary"
           size="default"
@@ -463,7 +463,7 @@ export default function OrderReviewPage() {
         <AlertTriangle className="w-10 h-10 text-red-400" />
         <p className="font-body text-sm text-muted-foreground">{loadError}</p>
         <Link href={`/profile/orders/${id}`}>
-          <Button variant="outline" size="sm">Kembali ke Detail Pesanan</Button>
+          <Button neo={false} variant="outline" size="sm">Kembali ke Detail Pesanan</Button>
         </Link>
       </div>
     );
@@ -480,7 +480,7 @@ export default function OrderReviewPage() {
       {/* ── Header ──────────────────────────────────────────────── */}
       <div className="flex items-center gap-3">
         <Link href={`/profile/orders/${id}`}>
-          <Button variant="outline" size="sm" className="gap-1.5">
+          <Button neo={false} variant="outline" size="sm" className="gap-1.5">
             <ArrowLeft className="w-4 h-4" />
             Kembali
           </Button>
@@ -543,7 +543,7 @@ export default function OrderReviewPage() {
             Semua produk dalam pesanan ini sudah pernah diulas.
           </p>
           <Link href={`/profile/orders/${id}`}>
-            <Button variant="outline" size="sm" className="mt-2">
+            <Button neo={false} variant="outline" size="sm" className="mt-2">
               Kembali ke Detail Pesanan
             </Button>
           </Link>

@@ -51,9 +51,9 @@ export function OrderEmptyState({ activeTab, onResetFilter }: OrderEmptyStatePro
   const content = TAB_EMPTY_MESSAGES[activeTab] || TAB_EMPTY_MESSAGES.all;
 
   return (
-    <div className="bg-card border-2 border-foreground rounded-3xl p-8 sm:p-12 flex flex-col items-center justify-center text-center neo-shadow my-4 max-w-2xl mx-auto">
+    <div className="bg-card rounded-3xl p-8 sm:p-12 flex flex-col items-center justify-center text-center shadow-sm my-4 max-w-2xl mx-auto">
       {/* Icon Badge */}
-      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-accent-soft-blue border-2 border-foreground flex items-center justify-center text-4xl sm:text-5xl neo-shadow mb-6 animate-bounce">
+      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-accent-soft-blue flex items-center justify-center text-4xl sm:text-5xl mb-6 animate-bounce">
         {content.icon}
       </div>
 
@@ -69,6 +69,7 @@ export function OrderEmptyState({ activeTab, onResetFilter }: OrderEmptyStatePro
       <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
         {activeTab !== "all" && onResetFilter && (
           <Button
+            neo={false}
             variant="card"
             size="lg"
             onClick={onResetFilter}
@@ -81,6 +82,7 @@ export function OrderEmptyState({ activeTab, onResetFilter }: OrderEmptyStatePro
 
         <Link href="/product" className="w-full sm:w-auto">
           <Button
+            neo={false}
             variant="primary"
             size="lg"
             className="w-full sm:w-auto flex items-center gap-2"

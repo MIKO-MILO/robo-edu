@@ -86,7 +86,7 @@ function MyReviewsContent() {
   }, [fetchReviews, currentPage]);
 
   return (
-    <main className="w-full flex-1 min-w-0">
+    <main className="w-full flex-1 min-w-0 md:-mt-6">
       <div className="flex flex-col gap-6">
         {/* Header */}
         <header className="flex items-center gap-3">
@@ -111,7 +111,7 @@ function MyReviewsContent() {
           <div className="flex flex-col items-center gap-4 py-20 text-center">
             <AlertCircle className="w-10 h-10 text-red-400" />
             <p className="font-body text-sm text-muted-foreground">{loadError}</p>
-            <Button variant="outline" size="sm" onClick={() => void fetchReviews(currentPage)}>
+            <Button neo={false} variant="outline" size="sm" onClick={() => void fetchReviews(currentPage)}>
               Coba Lagi
             </Button>
           </div>
@@ -120,7 +120,7 @@ function MyReviewsContent() {
         {/* Empty */}
         {!isLoading && !loadError && rows.length === 0 && (
           <div className="flex flex-col items-center gap-4 py-20 text-center">
-            <div className="p-4 rounded-full bg-muted border-2 border-foreground">
+            <div className="p-4 rounded-full bg-muted">
               <InboxIcon className="w-8 h-8 text-muted-foreground" />
             </div>
             <div>
@@ -132,7 +132,7 @@ function MyReviewsContent() {
               </p>
             </div>
             <Link href="/profile/orders">
-              <Button variant="outline" size="sm">Lihat Pesanan</Button>
+              <Button neo={false} variant="outline" size="sm">Lihat Pesanan</Button>
             </Link>
           </div>
         )}
@@ -143,7 +143,7 @@ function MyReviewsContent() {
             {rows.map((review) => (
               <div
                 key={review.id}
-                className="bg-card border-2 border-foreground rounded-2xl px-5 py-4"
+                className="bg-card rounded-2xl px-5 py-4"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   {/* Product + comment */}
@@ -174,7 +174,7 @@ function MyReviewsContent() {
                             <img
                               src={url}
                               alt="foto ulasan"
-                              className="w-14 h-14 rounded-xl object-cover border-2 border-foreground hover:border-primary transition-colors"
+                              className="w-14 h-14 rounded-xl object-cover hover:border-primary transition-colors"
                             />
                           </a>
                         ))}

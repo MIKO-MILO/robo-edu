@@ -328,7 +328,7 @@ export function AddressForm({
 
             {/* Dropdown pilih kelurahan jika lebih dari satu */}
             {showSuggestions && suggestions.length > 1 && (
-              <div className="border border-border rounded-xl overflow-hidden shadow-sm">
+              <div className="rounded-xl overflow-hidden shadow-sm">
                 <p className="text-xs font-semibold text-muted-foreground px-3 pt-2.5 pb-1.5 bg-muted/40">
                   Pilih kelurahan:
                 </p>

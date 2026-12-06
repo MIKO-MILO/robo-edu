@@ -130,11 +130,11 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
 
   return (
     <>
-    <div className="bg-card border-2 border-foreground rounded-3xl overflow-hidden p-8">
+    <div className="bg-card rounded-3xl overflow-hidden p-8 mt-6">
       {/* ── Avatar Section ── */}
       <div className="flex flex-col md:flex-row md:items-center gap-6 mb-8">
         <div className="relative w-32 h-32 shrink-0">
-          <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-secondary neo-shadow relative">
+          <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-secondary shadow-sm relative">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -180,8 +180,8 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
           <h2 className="font-heading text-3xl font-bold text-foreground leading-tight">
             {form.name || "—"}
           </h2>
-          <StatusBadge label={badgeLabel(initialData.role, initialData.membershipStatus)} />
           <p className="font-body text-sm text-muted-foreground">{initialData.email}</p>
+          <StatusBadge label={badgeLabel(initialData.role, initialData.membershipStatus)} />
         </div>
       </div>
 
@@ -222,7 +222,7 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
             placeholder="Email"
             value={initialData.email}
             readOnly
-            className="bg-muted text-muted-foreground cursor-not-allowed"
+            className="bg-order-header text-muted-foreground cursor-not-allowed"
           />
 
           {/* Phone */}
@@ -242,7 +242,7 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
               {(["male", "female"] as const).map((g) => (
                 <label
                   key={g}
-                  className="flex flex-1 items-center gap-2 border border-primary-300 bg-primary-100/30 rounded-md px-4 py-2 cursor-pointer hover:bg-primary-100/50 transition-colors"
+                  className="flex flex-1 items-center gap-2 border border-primary-300 bg-card rounded-md px-4 py-2 cursor-pointer hover:bg-primary-100/50 transition-colors"
                 >
                   <input
                     type="radio"
@@ -274,7 +274,7 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
               name="taxIdentificationCountry"
               value={form.taxIdentificationCountry}
               onChange={handleChange}
-              className="w-full h-10 px-3 border border-primary-300 rounded-md bg-primary-100/30 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+              className="w-full h-10 px-3 border border-primary-300 rounded-md bg-card text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
             >
               <option value="">Pilih negara</option>
               <option value="Indonesia">Indonesia</option>
@@ -301,7 +301,7 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
               type="submit"
               variant="primary"
               size="default"
-              neo
+              neo={false}
               disabled={isSaving}
               className="px-8"
             >

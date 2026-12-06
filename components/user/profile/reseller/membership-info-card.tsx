@@ -96,7 +96,7 @@ export function MembershipInfoCard({
 
             {/* CTA */}
             <div className="flex flex-wrap gap-3">
-              <Button
+              <Button neo={false}
                 asChild
                 size="lg"
                 className="font-heading font-bold rounded-2xl bg-white text-primary hover:bg-white/90 shadow-none border-0"
@@ -106,7 +106,7 @@ export function MembershipInfoCard({
                   Perpanjang Membership
                 </Link>
               </Button>
-              <Button
+              <Button neo={false}
                 asChild
                 size="lg"
                 variant="ghost"
@@ -137,7 +137,7 @@ export function MembershipInfoCard({
 
       {/* ── Info grid: tanggal + sisa hari ──────────────────────── */}
       <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-2xl bg-white border border-[#C7C4BB] px-4 py-4 shadow-sm">
+        <div className="rounded-2xl bg-white px-4 py-4 shadow-sm">
           <p className="font-heading text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">
             Berlaku mulai
           </p>
@@ -146,7 +146,7 @@ export function MembershipInfoCard({
           </p>
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#C7C4BB] px-4 py-4 shadow-sm">
+        <div className="rounded-2xl bg-white px-4 py-4 shadow-sm">
           <div className="flex items-center gap-1.5 mb-1">
             <CalendarClock className="size-3 text-muted-foreground" />
             <p className="font-heading text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
@@ -181,7 +181,7 @@ export function MembershipInfoCard({
       </div>
 
       {/* ── Benefit aktif ────────────────────────────────────────── */}
-      <div className="rounded-2xl bg-white border border-[#C7C4BB] px-5 py-4 shadow-sm">
+      <div className="rounded-2xl bg-white px-5 py-4 shadow-sm">
         <p className="font-heading text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">
           Benefit aktif
         </p>

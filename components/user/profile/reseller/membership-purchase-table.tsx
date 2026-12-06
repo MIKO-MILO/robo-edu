@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, History } from "@/components/ui/icons";
@@ -11,7 +11,7 @@ import type { MembershipPurchase } from "@/types";
  * -----------------------
  * Tabel riwayat pembelian membership (7 kolom, PRD Bab 6.8).
  * Client-side pagination — 10 baris per halaman.
- * Card tanpa neo-shadow.
+ * Card tanpa shadow-sm.
  *
  * PRD Bab 6.8 | FR-023 | US-012
  */
@@ -65,7 +65,7 @@ export function MembershipPurchaseTable({
   const paginated = purchases.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
-    <div className="rounded-2xl bg-white border border-[#C7C4BB] overflow-hidden shadow-sm">
+    <div className="rounded-2xl bg-white overflow-hidden shadow-sm">
       {/* Header */}
       <div className="flex items-center gap-3 px-6 py-4 border-b border-[#C7C4BB] bg-muted/40">
         <div className="flex size-8 items-center justify-center rounded-lg bg-accent-yellow">
@@ -124,7 +124,7 @@ export function MembershipPurchaseTable({
                       {formatDate(p.created_at)}
                     </td>
                     <td className="px-4 py-3.5">
-                      <span className="font-mono text-xs text-foreground bg-muted px-2 py-0.5 rounded-md border border-[#C7C4BB]">
+                      <span className="font-mono text-xs text-foreground bg-muted px-2 py-0.5 rounded-md">
                         {p.purchase_number}
                       </span>
                     </td>
@@ -156,7 +156,7 @@ export function MembershipPurchaseTable({
                 Halaman {page} dari {totalPages}
               </span>
               <div className="flex items-center gap-2">
-                <Button
+                <Button neo={false}
                   variant="outline"
                   size="sm"
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
@@ -166,7 +166,7 @@ export function MembershipPurchaseTable({
                   <ChevronLeft className="size-3.5" />
                   Sebelumnya
                 </Button>
-                <Button
+                <Button neo={false}
                   variant="outline"
                   size="sm"
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}

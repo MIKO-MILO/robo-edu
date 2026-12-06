@@ -35,7 +35,7 @@ export default async function ProfileLayout({
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1">
+      <div className="flex-1 md:pt-14">
         {children}
       </div>
     </main>

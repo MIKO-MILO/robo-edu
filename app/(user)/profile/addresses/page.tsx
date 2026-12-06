@@ -153,7 +153,7 @@ export default function AddressesPage() {
 
   // ── Render ────────────────────────────────────────────────────────────
   return (
-    <div className="bg-card rounded-xl p-6 sm:p-8 border border-border/20 shadow-sm">
+    <div className="bg-card rounded-xl p-6 sm:p-8 shadow-sm mt-6">
       {/* Header */}
       <div className="flex items-center justify-between mb-6 pb-4 border-b border-border/30">
         <div className="flex items-center gap-2.5">
@@ -167,7 +167,7 @@ export default function AddressesPage() {
             </span>
           )}
         </div>
-        <Button variant="primary" size="sm" onClick={handleAddClick}>
+        <Button neo={false} variant="primary" size="sm" onClick={handleAddClick}>
           <Plus className="w-4 h-4" />
           Tambah Alamat
         </Button>
@@ -185,7 +185,7 @@ export default function AddressesPage() {
       {!isLoading && loadError && (
         <div className="flex flex-col items-center gap-3 py-16 text-center">
           <p className="text-sm text-danger font-medium">{loadError}</p>
-          <Button variant="outline" size="sm" onClick={() => void loadAddresses()}>
+          <Button neo={false} variant="outline" size="sm" onClick={() => void loadAddresses()}>
             Coba Lagi
           </Button>
         </div>
@@ -205,7 +205,7 @@ export default function AddressesPage() {
               Tambahkan alamat pengiriman agar kamu bisa langsung checkout tanpa hambatan.
             </p>
           </div>
-          <Button variant="primary" onClick={handleAddClick}>
+          <Button neo={false} variant="primary" onClick={handleAddClick}>
             <Plus className="w-4 h-4" />
             Tambah Alamat Pertama
           </Button>
@@ -252,7 +252,7 @@ export default function AddressesPage() {
               Alamat <span className="font-semibold text-foreground">{deletingAddress.label}</span> akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.
             </p>
             <div className="flex justify-end gap-2">
-              <Button
+              <Button neo={false}
                 variant="outline"
                 size="sm"
                 onClick={() => setDeletingAddress(null)}
@@ -260,7 +260,7 @@ export default function AddressesPage() {
               >
                 Batal
               </Button>
-              <Button
+              <Button neo={false}
                 variant="danger-solid"
                 size="sm"
                 onClick={() => void confirmDelete()}
@@ -284,7 +284,7 @@ export default function AddressesPage() {
       {toast && (
         <div
           role="status"
-          className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl border-2 border-foreground neo-shadow animate-in fade-in slide-in-from-bottom-4 duration-200 ${
+          className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-200 ${
             toast.type === "error" ? "bg-danger-bg text-danger" : "bg-card text-foreground"
           }`}
         >
