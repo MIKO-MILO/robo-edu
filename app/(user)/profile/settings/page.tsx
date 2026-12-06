@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { Loader2, CheckCircle2, AlertCircle, Eye, EyeOff } from "@/components/ui/icons";
@@ -36,7 +36,7 @@ function PasswordField({
           onChange={onChange}
           placeholder={placeholder}
           autoComplete={name === "currentPassword" ? "current-password" : "new-password"}
-          className={`w-full bg-primary-100/30 border rounded-md px-3 py-2 pr-10 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
+          className={`w-full bg-card border rounded-md px-3 py-2 pr-10 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
             error ? "border-red-400 focus-visible:ring-red-400" : "border-primary-300"
           }`}
         />
@@ -118,7 +118,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="bg-card border-2 border-foreground rounded-3xl overflow-hidden p-8">
+    <div className="bg-card rounded-3xl overflow-hidden p-8 mt-6">
       <h2 className="text-xl font-bold font-heading mb-1 text-foreground">
         Password &amp; Keamanan
       </h2>
@@ -173,7 +173,6 @@ export default function SettingsPage() {
             type="submit"
             variant="primary"
             size="default"
-
             disabled={saveState === "saving"}
             className="px-8"
           >

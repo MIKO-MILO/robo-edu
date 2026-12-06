@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { User, Lock, Bell, LogOut, ShoppingCart, MapPin, CrownIcon, MessageSquareWarning, Star } from "@/components/ui/icons";
+import { User, Lock, LogOut, ShoppingCart, MapPin, CrownIcon, MessageSquareWarning, Star } from "@/components/ui/icons";
 import clsx from "clsx";
 
 export default function Sidebar() {
@@ -17,7 +17,6 @@ export default function Sidebar() {
     { href: "/profile/membership", label: "Program Membership", icon: CrownIcon },
     { href: "/profile/complaints", label: "Komplain Saya", icon: MessageSquareWarning },
     { href: "/profile/my-reviews", label: "Ulasan Saya", icon: Star },
-    { href: "/profile/notifications", label: "Notifications", icon: Bell },
   ];
 
   return (

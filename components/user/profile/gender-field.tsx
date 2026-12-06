@@ -11,7 +11,7 @@ export function GenderField({ label = "Gender" }: GenderFieldProps) {
         {(["Male", "Female"] as const).map((option) => (
           <label
             key={option}
-            className="flex flex-1 items-center gap-2 border border-primary-300 bg-primary-100/30 rounded-md px-4 py-2 cursor-pointer hover:bg-primary-100/50 transition-colors"
+            className="flex flex-1 items-center gap-2 border border-primary-300 bg-card rounded-md px-4 py-2 cursor-pointer hover:bg-primary-100/50 transition-colors"
           >
             <input
               type="radio"

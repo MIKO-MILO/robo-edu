@@ -43,6 +43,8 @@ const buttonVariants = cva(
 
         // Utility variants
         outline: "bg-transparent text-foreground",
+        "outline-thin": "bg-transparent text-foreground !border !border-border-strong hover:bg-muted/40",
+        "outline-blue": "bg-card text-foreground !border !border-primary hover:bg-primary-100/30",
         ghost: "bg-transparent text-foreground hover:bg-muted/60",
         link: "bg-transparent text-primary underline-offset-4 hover:underline p-0 h-auto",
 

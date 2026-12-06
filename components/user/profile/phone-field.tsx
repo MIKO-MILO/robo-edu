@@ -19,11 +19,11 @@ export function PhoneField({
         {required && <span className="text-danger"> *</span>}
       </label>
       <div className="flex">
-        <div className="flex items-center gap-2 px-3 border border-r-0 border-primary-300 bg-primary-100/30 rounded-l-md text-sm shrink-0">
+        <div className="flex items-center gap-2 px-3 border border-r-0 border-primary-300 bg-card rounded-l-md text-sm shrink-0">
           <span className="w-5 h-3 bg-green-600 inline-block rounded-sm" />
           <span className="text-xs">▼</span>
         </div>
-        <Input placeholder={placeholder} className="rounded-l-none bg-primary-100/30 border-primary-300 focus-visible:ring-primary" />
+        <Input placeholder={placeholder} className="rounded-l-none bg-card border-primary-300 focus-visible:ring-primary" />
       </div>
     </div>
   );

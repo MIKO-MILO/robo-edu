@@ -181,8 +181,8 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-card border-2 border-foreground rounded-2xl neo-shadow overflow-hidden">
-      <div className="flex items-center gap-2.5 px-5 py-4 border-b-2 border-foreground bg-muted/30">
+    <div className="bg-card rounded-2xl shadow-sm overflow-hidden">
+      <div className="flex items-center gap-2.5 px-5 py-4 border-b border-border bg-muted/30">
         <span className="text-primary">{icon}</span>
         <h2 className="font-heading font-bold text-base text-foreground">
           {title}
@@ -214,17 +214,12 @@ function TrackingTimeline({ trackings }: { trackings: TrackingEntry[] }) {
                 aria-hidden="true"
               />
             )}
-            <div
-              className={`relative z-10 w-7 h-7 rounded-full border-2 border-foreground flex items-center justify-center shrink-0 ${
-                isFirst ? "bg-primary neo-shadow-icon" : "bg-muted"
-              }`}
-            >
-              <span
-                className={`block w-2.5 h-2.5 rounded-full ${
-                  isFirst ? "bg-primary-foreground" : "bg-muted-foreground/50"
-                }`}
-                aria-hidden="true"
-              />
+            <div className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
+              isFirst ? "bg-primary" : "bg-muted"
+            }`}>
+              <span className={`block w-2.5 h-2.5 rounded-full ${
+                isFirst ? "bg-primary-foreground" : "bg-muted-foreground/50"
+              }`} aria-hidden="true" />
             </div>
             <div className="flex flex-col gap-0.5 flex-1 pb-3">
               <p
@@ -353,9 +348,7 @@ export default function OrderDetailPage() {
           {error ?? "Pesanan tidak ditemukan."}
         </p>
         <Link href="/profile/orders">
-          <Button variant="outline" size="sm">
-            Kembali ke Riwayat Pesanan
-          </Button>
+          <Button variant="outline" size="sm">Kembali ke Riwayat Pesanan</Button>
         </Link>
       </div>
     );
@@ -378,7 +371,7 @@ export default function OrderDetailPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Link href="/profile/orders">
-            <Button variant="outline" size="sm" className="gap-1.5">
+            <Button variant="card" size="sm" className="gap-1.5">
               <ArrowLeft className="w-4 h-4" />
               Kembali
             </Button>
@@ -397,7 +390,7 @@ export default function OrderDetailPage() {
 
       {/* ── Banner Bayar Sekarang (hanya saat PENDING) ────────────── */}
       {order.status === "PENDING" && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-accent-orange/20 border-2 border-foreground rounded-2xl px-5 py-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-accent-orange/20 rounded-2xl px-5 py-4">
           <div className="flex items-center gap-3">
             <Clock className="w-5 h-5 text-amber-700 animate-pulse shrink-0" />
             <div>
@@ -423,7 +416,7 @@ export default function OrderDetailPage() {
 
       {/* ── Banner Konfirmasi Penerimaan (hanya saat DELIVERED) ─── */}
       {order.status === "DELIVERED" && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-accent-green/20 border-2 border-foreground rounded-2xl px-5 py-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-accent-green/20 rounded-2xl px-5 py-4">
           <div className="flex items-center gap-3">
             <PackageCheck className="w-5 h-5 text-emerald-700 shrink-0" />
             <div>
@@ -468,20 +461,24 @@ export default function OrderDetailPage() {
         order.status === "COMPLETED") && (
         <div className="flex flex-wrap gap-3">
           <Link href={`/profile/orders/${order.id}/complaint`}>
-            <Button variant="outline" size="sm" className="gap-2">
+            <Button variant="card" size="sm" className="gap-2">
               <MessageSquareWarning className="w-4 h-4 text-orange-500" />
               Ajukan Komplain
             </Button>
           </Link>
           <Link href={`/profile/orders/${order.id}/refund`}>
-            <Button variant="outline" size="sm" className="gap-2">
+            <Button variant="card" size="sm" className="gap-2">
               <RefreshCcw className="w-4 h-4 text-blue-500" />
               Ajukan Pengembalian
             </Button>
           </Link>
           {order.status === "COMPLETED" && (
             <Link href={`/profile/orders/${order.id}/review`}>
-              <Button variant="outline" size="sm" className="gap-2">
+              <Button
+                variant="card"
+                size="sm"
+                className="gap-2"
+              >
                 <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
                 Tulis Ulasan
               </Button>
@@ -528,7 +525,7 @@ export default function OrderDetailPage() {
             </div>
 
             {/* Ringkasan harga */}
-            <div className="mt-4 pt-4 border-t-2 border-foreground flex flex-col gap-2">
+            <div className="mt-4 pt-4 border-t border-border flex flex-col gap-2">
               <div className="flex justify-between font-body text-sm text-muted-foreground">
                 <span>Subtotal</span>
                 <span className="text-foreground">
@@ -584,7 +581,7 @@ export default function OrderDetailPage() {
               icon={<Truck className="w-4 h-4" />}
             >
               {/* Info kurir */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-muted rounded-xl border border-border mb-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-muted rounded-xl mb-4">
                 <div>
                   <p className="font-body text-xs text-muted-foreground uppercase tracking-wider mb-0.5">
                     Kurir
@@ -597,7 +594,7 @@ export default function OrderDetailPage() {
                   </p>
                 </div>
                 {order.shipment.tracking_number && (
-                  <div className="flex items-center gap-2 bg-card px-3 py-2 rounded-xl border border-border">
+                  <div className="flex items-center gap-2 bg-card px-3 py-2 rounded-xl">
                     <div>
                       <p className="font-body text-xs text-muted-foreground">
                         Nomor Resi
@@ -754,16 +751,13 @@ export default function OrderDetailPage() {
                       aria-hidden="true"
                     />
                   )}
-                  <div
-                    className={`relative z-10 w-6 h-6 rounded-full border-2 border-foreground flex items-center justify-center shrink-0 ${
-                      step.done ? "bg-accent-green" : "bg-muted"
-                    }`}
-                  >
-                    {step.done ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-foreground" />
-                    ) : (
-                      <span className="w-2 h-2 rounded-full bg-border" />
-                    )}
+                  <div className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
+                    step.done ? "bg-accent-green" : "bg-muted"
+                  }`}>
+                    {step.done
+                      ? <CheckCircle2 className="w-3.5 h-3.5 text-foreground" />
+                      : <span className="w-2 h-2 rounded-full bg-border" />
+                    }
                   </div>
                   <div className="pb-2">
                     <p
@@ -783,7 +777,7 @@ export default function OrderDetailPage() {
               {/* Cancelled */}
               {order.cancelled_at && (
                 <div className="flex items-start gap-3 mt-1">
-                  <div className="w-6 h-6 rounded-full border-2 border-foreground bg-accent-peach flex items-center justify-center shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-accent-peach flex items-center justify-center shrink-0">
                     <AlertCircle className="w-3.5 h-3.5 text-foreground" />
                   </div>
                   <div>

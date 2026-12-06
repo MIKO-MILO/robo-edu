@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { AlertCircle, RefreshCcw } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,7 @@ export default function ProfileResellerPage() {
   // ── Error state ────────────────────────────────────────────────
   if (error || !data) {
     return (
-      <div className="rounded-3xl bg-white border border-[#C7C4BB] shadow-sm p-8 flex flex-col items-center gap-4 text-center">
+      <div className="rounded-3xl bg-white shadow-sm p-8 flex flex-col items-center gap-4 text-center">
         <div className="flex size-12 items-center justify-center rounded-2xl bg-danger-bg">
           <AlertCircle className="size-6 text-danger" />
         </div>
@@ -79,13 +79,13 @@ function MembershipPageSkeleton() {
       {/* Grid skeleton */}
       <div className="grid grid-cols-3 gap-3">
         {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="rounded-2xl bg-white border border-[#C7C4BB] h-20 animate-pulse" />
+          <div key={i} className="rounded-2xl bg-white h-20 animate-pulse" />
         ))}
       </div>
       {/* Benefit skeleton */}
-      <div className="rounded-2xl bg-white border border-[#C7C4BB] h-28 animate-pulse" />
+      <div className="rounded-2xl bg-white h-28 animate-pulse" />
       {/* Table skeleton */}
-      <div className="rounded-2xl bg-white border border-[#C7C4BB] overflow-hidden">
+      <div className="rounded-2xl bg-white overflow-hidden">
         <div className="h-12 bg-muted/40 animate-pulse" />
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="h-14 border-t border-[#C7C4BB]/60 animate-pulse bg-muted/10" />

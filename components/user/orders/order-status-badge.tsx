@@ -18,42 +18,42 @@ interface StatusConfig {
 const STATUS_CONFIGS: Record<OrderStatus, StatusConfig> = {
   PENDING: {
     label: "Menunggu Pembayaran",
-    bgClass: "bg-accent-yellow text-foreground border-foreground",
+    bgClass: "bg-accent-yellow text-foreground border-warning",
     dotColor: "bg-amber-600",
   },
   PAID: {
     label: "Sudah Dibayar",
-    bgClass: "bg-accent-soft-blue text-foreground border-foreground",
+    bgClass: "bg-accent-soft-blue text-foreground border-info",
     dotColor: "bg-blue-600",
   },
   PROCESSING: {
     label: "Sedang Diproses",
-    bgClass: "bg-accent-soft-blue text-foreground border-foreground",
+    bgClass: "bg-accent-soft-blue text-foreground border-info",
     dotColor: "bg-blue-600",
   },
   SHIPPED: {
     label: "Sedang Dikirim",
-    bgClass: "bg-accent-purple text-foreground border-foreground",
+    bgClass: "bg-accent-purple text-foreground border-primary",
     dotColor: "bg-indigo-600",
   },
   DELIVERED: {
     label: "Pesanan Tiba",
-    bgClass: "bg-accent-green text-foreground border-foreground",
+    bgClass: "bg-accent-green text-foreground border-success",
     dotColor: "bg-emerald-600",
   },
   COMPLETED: {
     label: "Pesanan Selesai",
-    bgClass: "bg-accent-green text-foreground border-foreground",
+    bgClass: "bg-accent-green text-foreground border-success",
     dotColor: "bg-emerald-600",
   },
   CANCELLED: {
     label: "Dibatalkan",
-    bgClass: "bg-accent-peach text-foreground border-foreground",
+    bgClass: "bg-accent-peach text-foreground border-danger",
     dotColor: "bg-rose-600",
   },
   REFUNDED: {
     label: "Pengembalian Dana",
-    bgClass: "bg-accent-peach text-foreground border-foreground",
+    bgClass: "bg-accent-peach text-foreground border-danger",
     dotColor: "bg-rose-600",
   },
 };
@@ -61,14 +61,14 @@ const STATUS_CONFIGS: Record<OrderStatus, StatusConfig> = {
 export function OrderStatusBadge({ status, className }: OrderStatusBadgeProps) {
   const config = STATUS_CONFIGS[status] || {
     label: status,
-    bgClass: "bg-muted text-foreground border-foreground",
+    bgClass: "bg-muted text-foreground border-border-strong",
     dotColor: "bg-gray-600",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-body font-bold border-2 shrink-0 select-none shadow-[1px_1px_0px_0px_#3D2900]",
+        "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-body font-bold shrink-0 select-none",
         config.bgClass,
         className
       )}

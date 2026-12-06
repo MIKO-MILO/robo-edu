@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useCallback, useEffect, useState, Suspense } from "react";
 import Link from "next/link";
@@ -101,7 +101,7 @@ function ComplaintsContent() {
   }
 
   return (
-    <main className="w-full flex-1 min-w-0">
+    <main className="w-full flex-1 min-w-0 md:-mt-6">
       <div className="flex flex-col gap-6">
         {/* Header */}
         <header className="flex items-center justify-between gap-4">
@@ -135,7 +135,7 @@ function ComplaintsContent() {
         {/* Empty */}
         {!isLoading && !loadError && rows.length === 0 && (
           <div className="flex flex-col items-center gap-4 py-20 text-center">
-            <div className="p-4 rounded-full bg-muted border-2 border-foreground">
+            <div className="p-4 rounded-full bg-muted">
               <InboxIcon className="w-8 h-8 text-muted-foreground" />
             </div>
             <div>
@@ -158,7 +158,7 @@ function ComplaintsContent() {
                 href={`/profile/complaints/${complaint.id}`}
                 className="block"
               >
-                <div className="bg-card border-2 border-foreground rounded-2xl px-5 py-4 hover:border-primary hover:shadow-sm transition-all group">
+                <div className="bg-card rounded-2xl px-5 py-4 hover:border-primary hover:shadow-sm transition-all group">
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     {/* Subject + product info */}
                     <div className="flex-1 min-w-0">

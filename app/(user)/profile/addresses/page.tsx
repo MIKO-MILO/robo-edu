@@ -157,7 +157,7 @@ export default function AddressesPage() {
 
   // ── Render ────────────────────────────────────────────────────────────
   return (
-    <div className="bg-card rounded-xl p-6 sm:p-8 border border-border/20 shadow-sm">
+    <div className="bg-card rounded-xl p-6 sm:p-8 shadow-sm mt-6">
       {/* Header */}
       <div className="flex items-center justify-between mb-6 pb-4 border-b border-border/30">
         <div className="flex items-center gap-2.5">
@@ -288,7 +288,7 @@ export default function AddressesPage() {
       {toast && (
         <div
           role="status"
-          className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl border-2 border-foreground neo-shadow animate-in fade-in slide-in-from-bottom-4 duration-200 ${
+          className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-200 ${
             toast.type === "error" ? "bg-danger-bg text-danger" : "bg-card text-foreground"
           }`}
         >

@@ -102,10 +102,10 @@ export function OrderTrackingModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-lg border-2 border-foreground bg-card p-6 sm:p-7 rounded-3xl neo-shadow">
-        <DialogHeader className="gap-1 border-b-2 border-foreground pb-4 text-left">
+      <DialogContent className="max-w-lg border border-border-strong bg-card p-6 sm:p-7 rounded-3xl [&>button]:border-0 [&>button]:shadow-none">
+        <DialogHeader className="gap-1 border-b border-border-strong pb-4 text-left">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-accent-soft-blue border-2 border-foreground neo-shadow-icon">
+            <div className="p-2 rounded-xl bg-accent-soft-blue border-2 border-foreground">
               <Truck className="w-5 h-5 text-foreground stroke-[2.5]" />
             </div>
             <div>
@@ -120,7 +120,7 @@ export function OrderTrackingModal({
         </DialogHeader>
 
         {/* Courier & Resi Info Card */}
-        <div className="bg-muted p-4 rounded-2xl border-2 border-foreground flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+        <div className="bg-card p-4 rounded-2xl border border-primary flex flex-col sm:flex-row justify-between sm:items-center gap-3">
           <div>
             <p className="font-body text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Kurir & Layanan
@@ -172,7 +172,7 @@ export function OrderTrackingModal({
                 <div
                   className={`relative z-10 w-7 h-7 rounded-full border-2 border-foreground flex items-center justify-center shrink-0 ${
                     isFirst
-                      ? "bg-accent-green text-foreground neo-shadow-icon"
+                      ? "bg-accent-green text-foreground"
                       : "bg-muted text-muted-foreground"
                   }`}
                 >
@@ -213,7 +213,7 @@ export function OrderTrackingModal({
         </div>
 
         <div className="pt-2 border-t border-foreground/10 flex justify-end">
-          <Button variant="card" onClick={onClose} size="default" className="w-full sm:w-auto">
+          <Button variant="outline-thin" onClick={onClose} size="default" className="w-full sm:w-auto">
             Tutup
           </Button>
         </div>

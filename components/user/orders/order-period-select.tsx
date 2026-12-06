@@ -36,7 +36,7 @@ export function OrderPeriodSelect({
         value={value}
         onChange={(e) => onChange(e.target.value as OrderPeriod)}
         aria-label="Filter periode waktu pesanan"
-        className="appearance-none w-full sm:w-auto bg-card border-2 border-foreground hover:border-foreground/80 px-4 py-2.5 pr-10 rounded-xl font-body font-bold text-sm text-foreground cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary neo-shadow neo-shadow-hover transition-all"
+        className="appearance-none w-full sm:w-auto bg-card px-3.5 py-1.5 pr-8 rounded-xl font-body font-bold text-xs text-foreground cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary shadow-sm transition-all"
       >
         {PERIOD_OPTIONS.map((opt) => (
           <option key={opt.value} value={opt.value} className="bg-card text-foreground py-1">

@@ -370,49 +370,50 @@ function OrdersContent() {
   }
 
   return (
-    <main className="w-full flex-1 min-w-0">
-      <div className="w-full flex flex-col gap-6 sm:gap-8">
-        {/* ── Header ──────────────────────────────────────────────── */}
-        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <h1 className="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-foreground tracking-tight">
-              Riwayat Pesanan
-            </h1>
-            {!isLoading && (
-              <span
-                aria-label={`${meta.total} total pesanan`}
-                className="bg-card text-foreground font-heading font-bold text-sm px-3.5 py-1 rounded-full border-2 border-foreground neo-shadow-icon"
-              >
-                {meta.total}
-              </span>
-            )}
-          </div>
+<main className="w-full flex-1 min-w-0 md:-mt-16">
+  {/* Ubah gap-3 menjadi gap-1 atau gap-0 di sini */}
+  <div className="w-full flex flex-col gap-1"> 
+    {/* ── Header ──────────────────────────────────────────────── */}
+    <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+      <div className="flex items-center gap-3">
+        <h1 className="font-heading font-bold text-xl sm:text-2xl text-foreground tracking-tight">
+          Riwayat Pesanan
+        </h1>
+        {!isLoading && (
+          <span
+            aria-label={`${meta.total} total pesanan`}
+            className="bg-card text-foreground font-heading font-bold text-sm px-3.5 py-1 rounded-full"
+          >
+            {meta.total}
+          </span>
+        )}
+      </div>
 
-          {/* Search */}
-          <div className="relative w-full sm:w-72">
-            <Search className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              placeholder="Cari pesanan atau produk..."
-              value={searchQuery}
-              onChange={(e) => handleSearchChange(e.target.value)}
-              className="w-full bg-card border-2 border-foreground pl-10 pr-4 py-2 rounded-xl text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary neo-shadow-icon transition-all"
-            />
-          </div>
-        </header>
+      {/* Search */}
+      <div className="relative w-full sm:w-72">
+        <Search className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <input
+          type="text"
+          placeholder="Cari pesanan atau produk..."
+          value={searchQuery}
+          onChange={(e) => handleSearchChange(e.target.value)}
+          className="w-full bg-card pl-10 pr-4 py-2 rounded-xl text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all"
+        />
+      </div>
+    </header>
 
-        {/* ── Filter Tabs & Controls Row ──────────────────── */}
-        <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-muted/30 p-2 sm:p-3 rounded-2xl border-2 border-foreground">
-          {/* Status Tabs */}
-          <OrderStatusTabs
-            activeTab={activeTab}
-            onTabChange={handleTabChange}
-            counts={tabCounts}
-          />
-          <div className="flex items-center gap-2 self-start lg:self-auto shrink-0">
-            <OrderPeriodSelect value={period} onChange={setPeriod} />
-          </div>
-        </div>
+    {/* ── Filter Tabs & Controls Row ──────────────────── */}
+    <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-muted/30 p-2 sm:p-3 rounded-2xl">
+      {/* Status Tabs */}
+      <OrderStatusTabs
+        activeTab={activeTab}
+        onTabChange={handleTabChange}
+        counts={tabCounts}
+      />
+      <div className="flex items-center gap-2 self-start lg:self-auto shrink-0">
+        <OrderPeriodSelect value={period} onChange={setPeriod} />
+      </div>
+    </div>
 
         {/* ── Loading ──────────────────────────────────────────────── */}
         {isLoading && (
@@ -427,7 +428,7 @@ function OrdersContent() {
           <div className="flex flex-col items-center gap-4 py-16 text-center">
             <AlertCircle className="w-10 h-10 text-red-400" />
             <p className="font-body text-sm text-muted-foreground">{loadError}</p>
-            <Button variant="outline" size="sm" onClick={() => void fetchOrders(activeTab, currentPage)}>
+            <Button variant="outline-thin" size="sm" onClick={() => void fetchOrders(activeTab, currentPage)}>
               Coba Lagi
             </Button>
           </div>
@@ -535,9 +536,9 @@ function OrdersContent() {
       {toastMessage && (
         <div
           role="status"
-          className="fixed bottom-6 right-6 z-50 bg-card border-2 border-foreground px-5 py-3.5 rounded-2xl neo-shadow flex items-center gap-3 animate-in fade-in slide-in-from-bottom-4 duration-200"
+          className="fixed bottom-6 right-6 z-50 bg-card px-5 py-3.5 rounded-2xl shadow-sm flex items-center gap-3 animate-in fade-in slide-in-from-bottom-4 duration-200"
         >
-          <div className="p-1 rounded-full bg-accent-green border border-foreground">
+          <div className="p-1 rounded-full bg-accent-green">
             <CheckCircle className="w-4 h-4 text-foreground" />
           </div>
           <span className="font-body font-bold text-sm text-foreground">{toastMessage}</span>
@@ -552,7 +553,7 @@ export default function OrdersPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-background py-16 px-4 flex flex-col items-center justify-center">
-          <div className="p-4 rounded-3xl bg-card border-2 border-foreground neo-shadow flex items-center gap-3">
+          <div className="p-4 rounded-3xl bg-card shadow-sm flex items-center gap-3">
             <Loader2 className="w-6 h-6 text-primary animate-spin" />
             <span className="font-heading font-bold text-base text-foreground">
               Memuat Riwayat Pesanan...

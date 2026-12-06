@@ -114,7 +114,7 @@ export function OrderCard({
   return (
     <article
       aria-labelledby={`order-${order.id}-title`}
-      className="w-full bg-card border-2 border-foreground rounded-3xl overflow-hidden flex flex-col transition-all"
+      className="w-full bg-card shadow-sm rounded-3xl overflow-hidden flex flex-col transition-all"
     >
       {/* ── Order Header Bar ──────────────────────────────── */}
       <div className="bg-muted border-b-2 border-foreground p-4 sm:px-6 flex flex-wrap justify-between items-start sm:items-center gap-4 text-xs font-body">
@@ -293,7 +293,7 @@ export function OrderCard({
               src={firstItem?.image_url}
               alt={firstItem?.product_name_snapshot || "Produk RoboEdu"}
               size="full"
-              className="rounded-2xl border-2 border-foreground neo-shadow-icon"
+              className="rounded-2xl shadow-sm"
             />
           </div>
 

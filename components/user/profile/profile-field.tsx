@@ -20,7 +20,7 @@ export function ProfileField({
         {required && <span className="text-danger"> *</span>}
       </label>
       <Input
-        className={`bg-primary-100/30 border-primary-300 focus-visible:ring-primary ${className ?? ""}`}
+        className={`bg-card border-primary-300 focus-visible:ring-primary ${className ?? ""}`}
         {...props}
       />
     </div>

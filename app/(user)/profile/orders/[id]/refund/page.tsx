@@ -309,7 +309,7 @@ export default function RefundPage() {
       {/* Form */}
       <form
         onSubmit={(e) => void handleSubmit(e)}
-        className="bg-card border-2 border-foreground rounded-2xl p-6 flex flex-col gap-5"
+        className="bg-card rounded-2xl p-6 flex flex-col gap-5"
       >
         {/* Produk yang dikembalikan */}
         <div className="flex flex-col gap-2">
@@ -320,7 +320,7 @@ export default function RefundPage() {
             {order.order_items.map((item) => (
               <label
                 key={item.id}
-                className="flex items-center gap-3 cursor-pointer p-3 rounded-xl border-2 border-foreground/20 hover:border-primary transition-colors"
+                className="flex items-center gap-3 cursor-pointer p-3 rounded-xl hover:border-primary transition-colors"
               >
                 <input
                   type="checkbox"
@@ -381,7 +381,7 @@ export default function RefundPage() {
             rows={5}
             disabled={isSubmitting}
             placeholder="Jelaskan kondisi produk dan alasan pengembalian secara detail..."
-            className="bg-background border-2 border-foreground rounded-xl px-3 py-2.5 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-none disabled:opacity-60"
+            className="bg-background rounded-xl px-3 py-2.5 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-none disabled:opacity-60"
           />
         </div>
 
@@ -410,8 +410,8 @@ export default function RefundPage() {
                     att.uploadError
                       ? "border-red-300 bg-red-50"
                       : att.isUploading
-                        ? "border-foreground/40 bg-muted/30 animate-pulse"
-                        : "border-foreground bg-muted/20",
+                        ? "border-border/60 bg-muted/30 animate-pulse"
+                        : "border-border bg-muted/20",
                   ].join(" ")}
                 >
                   <div className="shrink-0">
@@ -437,7 +437,7 @@ export default function RefundPage() {
                       type="button"
                       onClick={() => removeAttachment(att.localId)}
                       disabled={isSubmitting}
-                      className="shrink-0 w-6 h-6 rounded-full bg-muted border border-border flex items-center justify-center hover:bg-red-100 hover:border-red-300 hover:text-red-600 transition-colors disabled:opacity-60"
+                      className="shrink-0 w-6 h-6 rounded-full bg-muted flex items-center justify-center hover:bg-red-100 hover:border-red-300 hover:text-red-600 transition-colors disabled:opacity-60"
                       aria-label="Hapus lampiran"
                     >
                       <X className="w-3 h-3" />
@@ -454,7 +454,7 @@ export default function RefundPage() {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isSubmitting || anyUploading}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-dashed border-foreground hover:bg-muted transition-colors text-sm font-body text-muted-foreground disabled:opacity-60 cursor-pointer w-full justify-center"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-dashed border-border hover:bg-muted transition-colors text-sm font-body text-muted-foreground disabled:opacity-60 cursor-pointer w-full justify-center"
             >
               <Upload className="w-4 h-4" />
               Tambah Lampiran
